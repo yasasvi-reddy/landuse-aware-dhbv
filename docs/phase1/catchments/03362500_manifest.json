@@ -1,0 +1,236 @@
+{
+ "bbox_wsen": [
+  -86.1963,
+  39.3372,
+  -85.4728,
+  39.9866
+ ],
+ "files": {
+  "basin.geojson": {
+   "bytes": 49637,
+   "sha256": "468d82d0e366d374a864ebc40af850fe31c2f884852ede2a20a5f9e33e15178c",
+   "source": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-03362500/basin"
+  },
+  "gagesii_attributes.json": {
+   "bytes": 599,
+   "sha256": "128a563fd20155b45f0fc61becc6d89efdcd0dd8aa15f8e3406c87fb94a9f037",
+   "source": "GAGES-II Sept 2011 conterm tables (data/raw/gagesii)"
+  },
+  "nlcd/Annual_NLCD_LndCov_1985.tif": {
+   "bytes": 778952,
+   "sha256": "9e1a3659dec92dbc09c93364199e8e4222c7943cfc06859837420b5e176b14e5",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1985_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1986.tif": {
+   "bytes": 777734,
+   "sha256": "b670cb5c4120c513304eb72a0bfb4dcd8e4d5000a494f963669b75ae215f636d",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1986_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1987.tif": {
+   "bytes": 778690,
+   "sha256": "dbb4a61f969700ffd6f74bcd3ccc2793b13c7fb1c8189bb0100a2f4e93fdd7de",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1987_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1988.tif": {
+   "bytes": 777258,
+   "sha256": "45f83eec2492ffa466a8de1bb129f740bdfdb7ee630490225e0be8fa46489b38",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1988_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1989.tif": {
+   "bytes": 779212,
+   "sha256": "d6c4a1415f13388dff236cd987ce658bb596d3872305208a82d57ceb78e680cd",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1989_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1990.tif": {
+   "bytes": 779332,
+   "sha256": "5349369cc7eb24df27ef374e65e7797f3d94e9be83695ff542e06d6828b08e92",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1990_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1991.tif": {
+   "bytes": 781316,
+   "sha256": "2431e1b91c2d2249c591198581c8dbff4932ecc55ba6bdd53e9bd0a26279125f",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1991_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1992.tif": {
+   "bytes": 781018,
+   "sha256": "daab0d0694513a1f9dd3ea485bb7025ed4028e18cfa4668ff2410ce343463755",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1992_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1993.tif": {
+   "bytes": 782384,
+   "sha256": "e0c4fa5312495dd8e5a996c33447aedd139f311f5a51700faa912b2c8b0349d6",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1993_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1994.tif": {
+   "bytes": 785946,
+   "sha256": "ad516dfbf712f3b11b551d8daec96fc718bf5d55f6a68d2d901a42dcad160faa",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1994_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1995.tif": {
+   "bytes": 785716,
+   "sha256": "3f20fad60c432a836f840493bd215ebfd489cb946c842595f415039fe5645169",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1995_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1996.tif": {
+   "bytes": 791638,
+   "sha256": "a8b9cccf9b4ebd54335c927e339d12e1cc0eb2f764dded426ea479ab41496a47",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1996_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1997.tif": {
+   "bytes": 792306,
+   "sha256": "084ed01943377c68650bd76ec45ac9eb2087077b81ca75d604e5b8b17695abe2",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1997_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1998.tif": {
+   "bytes": 796024,
+   "sha256": "8dc75c0a7c298ca3de40eba2ec3b539cc8decbb1b19b44b726073f695913e7a0",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1998_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_1999.tif": {
+   "bytes": 802290,
+   "sha256": "f7699ffeefeb88bb718bec85f9901173e5040194912461cdb8493ac671010e60",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_1999_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2000.tif": {
+   "bytes": 804862,
+   "sha256": "d7defdd3ed08801cae266d8ba0a2333ebe19061673c691de369a0529de815a59",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2000_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2001.tif": {
+   "bytes": 806406,
+   "sha256": "19e1c99bc3bc0e568e0d71ea5dc6fca0f80cd8fc94b330a3a2b7027c947dd1f5",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2001_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2002.tif": {
+   "bytes": 813666,
+   "sha256": "afe31c01bd1fb71ef886a56f394e650d3999b3e7f2bb60a2419eb7b2e920a59b",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2002_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2003.tif": {
+   "bytes": 816218,
+   "sha256": "007c385af8685d22a99cbe105012f7784f53bfb3b9f135a99a3a1eb4e6d5d2de",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2003_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2004.tif": {
+   "bytes": 821440,
+   "sha256": "fac97b6306a7f1f2429318e379bee1f7c4dbd098ce90e86d336dcd60dfb83e0b",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2004_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2005.tif": {
+   "bytes": 824394,
+   "sha256": "3e0f64003c6e02c1d290c1f42b3e64f99634adee0161433791c9d9ea7f67f6e1",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2005_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2006.tif": {
+   "bytes": 828544,
+   "sha256": "b0aa5caa314c7ed9a98e01f982870ebc13ab9f82d2757698b56645bd419a68f8",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2006_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2007.tif": {
+   "bytes": 832048,
+   "sha256": "5ce75cb4e925ab025ce4787ee294e1e0da467521f7ca564a7c1626195e5e9660",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2007_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2008.tif": {
+   "bytes": 834928,
+   "sha256": "9253a9430e59e2ae71faf32598633c64ad4d391d8f6a277b3eee1651c469703d",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2008_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2009.tif": {
+   "bytes": 834858,
+   "sha256": "cc49b1d525fe1b45ed7d449e9cd15fdd7dbc3b2536a296dc51a33c49c9273a64",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2009_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2010.tif": {
+   "bytes": 835216,
+   "sha256": "b08d00463a243b2cbbc8fe1e35aa1b771cde6a045b3eadb9c7ece2abf0edb104",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2010_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2011.tif": {
+   "bytes": 836306,
+   "sha256": "eaca615d9fdd313b5c4bcb4c9876e71d119b5af031cc276d8a85ac1bf5522b57",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2011_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2012.tif": {
+   "bytes": 836246,
+   "sha256": "4612016345b14a1c496af5f2e08cafd12bb67965cebea0138eb87bbbee55e93e",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2012_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2013.tif": {
+   "bytes": 838026,
+   "sha256": "929ef11af70b9f0ae8903b6b1c34680b2dd926182e589a7e08b016cd32dcdccf",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2013_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2014.tif": {
+   "bytes": 838778,
+   "sha256": "281ad4e8908c6108f188fe4cb57fcb2cbb3d27333616b3dddf9ab83d67da7072",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2014_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2015.tif": {
+   "bytes": 841550,
+   "sha256": "11f405a4295794e9d52ea5c51fa7899e6d0c4cf64f7972a5a3ac3f46a482ced2",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2015_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2016.tif": {
+   "bytes": 847120,
+   "sha256": "d64a5b9e014107b391aa7e467bd10604d2e2d3371682448f6b9c912018f6ee67",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2016_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2017.tif": {
+   "bytes": 851414,
+   "sha256": "8d91c412a94cc7ddc27d9b072b4a9d3bcb205f7f54ac189ac9f965d642545b5e",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2017_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2018.tif": {
+   "bytes": 855020,
+   "sha256": "27f98cbcc734169a9edf4b443e5877a788e2eb67d170a9c2ed0c6660866b8259",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2018_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2019.tif": {
+   "bytes": 856932,
+   "sha256": "7a9dc19841baa6f371d5be62b9632b2bfbb532074792033dee7001a727cf36fc",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2019_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2020.tif": {
+   "bytes": 862144,
+   "sha256": "b012fdbafcfce5e1c0e2203c8f6444fec3207ed98a29286bf0f8536b3ae1a3fe",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2020_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2021.tif": {
+   "bytes": 865994,
+   "sha256": "91fdbebdb589750de15051e7ac55eb700e80afcaf6e4d63a35c8df35858a9753",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2021_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2022.tif": {
+   "bytes": 869764,
+   "sha256": "d5ea838efb26c400113e2c3497616b044c6ed37f099a3b3651dab10a15832f03",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2022_CU_C1V1.tif"
+  },
+  "nlcd/Annual_NLCD_LndCov_2023.tif": {
+   "bytes": 874284,
+   "sha256": "94fd1e72c48beb1b9c8060676a431f09aadb8955c2bb789a40e221537cacb2c5",
+   "source": "https://data.source.coop/kylebarron/usgs-landcover/annual-nlcd/c1/v1/cu/mosaic/Annual_NLCD_LndCov_2023_CU_C1V1.tif"
+  },
+  "nwis/dv_00060_00003.rdb": {
+   "bytes": 507387,
+   "sha256": "fae9071840563f413e7edbc6b2b6fa5f4eb449966e68b36965bb79f7bc2de8b7",
+   "source": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=03362500&parameterCd=00060&statCd=00003&startDT=1980-01-01&endDT=2023-12-31&siteStatus=all"
+  }
+ },
+ "staid": "03362500",
+ "steps": {
+  "basin": {
+   "completed_utc": "2026-11-13T09:50:01+00:00",
+   "free_gb_after": 20.59
+  },
+  "nlcd": {
+   "completed_utc": "2026-11-13T09:51:12+00:00",
+   "free_gb_after": 18.96,
+   "years": "1985-2023"
+  },
+  "nwis": {
+   "completed_utc": "2026-11-13T09:50:02+00:00",
+   "free_gb_after": 20.58
+  }
+ }
+}
