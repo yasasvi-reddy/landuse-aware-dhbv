@@ -1,7 +1,7 @@
 """Phase 0 smoke test: dMG (dmg 1.5.1 + hydrodl2 1.4.0) δHBV forward + backward on CPU/MPS with dummy data.
 
 No patches: uses dMG's own CPU-compatible LstmModel, hydrodl2's Hbv (HBV 1.0), and DplModel to wire them.
-Runs the static-parameter config (Feng et al. 2022 WRR) and a dynamic-parameter config (BETA, BETAET).
+Runs the static-parameter config (Feng et al. 2022 WRR) and the project's dynamic-parameter config (FC, K0).
 """
 import sys
 import time
@@ -49,5 +49,5 @@ def run(name, dynamic_params, device):
 devices = ["cpu"] + (["mps"] if torch.backends.mps.is_available() else [])
 results = [run(name, dy, dev)
            for dev in devices
-           for name, dy in [("static params", []), ("dynamic BETA+BETAET", ["parBETA", "parBETAET"])]]
+           for name, dy in [("static params", []), ("dynamic FC+K0 (project config)", ["parFC", "parK0"])]]
 sys.exit(0 if all(results) else 1)

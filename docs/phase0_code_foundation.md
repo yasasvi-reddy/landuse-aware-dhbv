@@ -91,19 +91,29 @@ import time, even for the model classes alone.
   (`x_phy`, `xc_nn_norm`), so we can build that dict from our own named input blocks without using dMG's
   CAMELS-oriented, hydra-configured loaders.
 
-## 4. Implication for Model B: needs a decision before Phase 3
+## 4. Dynamic parameters for Models A, B and C
 
 In **static-parameter** δHBV, only the LSTM's final time step sets the parameters, and they're held constant for
 the whole window. Adding annual land use as a dynamic gA input would then influence the parameters only through
 the land-use value at the end of the inversion window, and the parameters still couldn't change within a
 simulation. Land-use change during the test period would have essentially no route into the model.
 
-For "dynamic land use → parameters → streamflow" to be testable, Model A should be the **dynamic-parameter**
-δHBV (Feng et al. 2022 also published this variant; it's the dMG/dHBV 1.0 default with dynamic BETA and BETAET).
-Model B then really is "same architecture, wider input". One open question: BETA and BETAET are
-soil-nonlinearity/ET parameters. Parameters more clearly tied to land use (FC, K0, LP, PERC) are static by default,
-and making more of them dynamic would be an architectural change between A and B. If we do it, we should do it
-in A as well.
+For "dynamic land use → parameters → streamflow" to be testable, all three models use the **dynamic-parameter**
+δHBV. Model B is then really "same architecture, wider input".
+
+**Decision (2026-11-13): FC and K0 are dynamic in Models A, B and C. All other HBV parameters and routing stay
+static.** This departs from the published defaults (BETA and BETAET), so Model A is "Feng et al. 2022 dynamic-parameter
+δHBV with FC/K0 as the dynamic set", not a verbatim reproduction.
+
+- Rationale: these two parameters have the most direct physical link to land-use change. Impervious cover reduces
+  infiltration and storage capacity (FC, field capacity of the soil box) and speeds up fast-runoff generation
+  (K0, recession coefficient of the near-surface upper-zone outflow above UZL).
+- Deliberately excluded: LP and PERC. Keeping the dynamic set fixed and identical across A, B and C keeps the
+  comparison apples-to-apples; only the gA input width changes.
+- dMG config: `config["dynamic_params"]["Hbv"] = ["parFC", "parK0"]`. Verified with `smoke_dmg.py`: forward and
+  backward passes complete on CPU and MPS, and only FC and K0 vary over time in the descaled parameters while the
+  other 10 stay constant.
+- Because BETAET isn't dynamic, HBV runs in its original 12-parameter form, without the ET-shape parameter.
 
 ## 5. Hand-rolled fallback
 
