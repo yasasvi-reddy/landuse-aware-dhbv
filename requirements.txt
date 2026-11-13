@@ -1,0 +1,14 @@
+# Phase 0 environment (see docs/phase0_code_foundation.md). torch comes from the base interpreter.
+torch>=2.7
+dmg==1.5.1
+hydrodl2==1.4.0
+numpy
+pandas
+scipy
+matplotlib
+geopandas
+xarray
+zarr
+pydantic
+hydra-core
+omegaconf

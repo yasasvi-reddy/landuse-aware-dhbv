@@ -21,3 +21,6 @@ experiments/**/checkpoints/
 .DS_Store
 .vscode/
 .idea/
+
+# Third-party code cloned for inspection
+external/
