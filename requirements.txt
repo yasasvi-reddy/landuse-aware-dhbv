@@ -12,3 +12,9 @@ zarr
 pydantic
 hydra-core
 omegaconf
+networkx
+rasterio
+requests
+openpyxl
+h5netcdf
+netCDF4

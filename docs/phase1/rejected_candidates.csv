@@ -1,0 +1,10 @@
+STAID,rank,STANAME,STATE,overlap_completeness,dev_change_1985_2023,rejection_reason
+02266300,4,"REEDY CREEK NR VINELAND, FLA.",FL,1,30.63,"Reedy Creek FL nested set (with 02266480, 02266205, 02266496): NLDI vs GAGES-II area mismatch (ratios 0.78-1.40), lake/wetland-dominated flat terrain HBV handles poorly, and 02266496 has an 81% overlap record."
+05540500,19,"DU PAGE RIVER AT SHOREWOOD, IL",IL,1,23.83,"DuPage River IL nested set (with 05540095, 05540060): high density of major wastewater dischargers (NPDES 2.0-3.0 per 100 km2). Effluent grows with population and would be confounded with land-use effects on flow."
+05529000,49,"DES PLAINES RIVER NEAR DES PLAINES, IL",IL,1,14.92,"Des Plaines River IL nested set: smaller land-use change (12-15 pp), effluent present, and 05527950 has a 1734-day gap."
+05536290,87,"LITTLE CALUMET RIVER AT SOUTH HOLLAND, IL",IL,1,8.504,"Little Calumet / Thorn Creek IL nested set: already 37-66% developed by 1985, moderate change (4-16 pp), effluent present."
+05536000,104,"NORTH BRANCH CHICAGO RIVER AT NILES, IL",IL,1,5.842,"North Branch Chicago River IL nested set: ~82% developed in 1985 (little room for change), 05535000 area mismatch (1.80), 05536105 69% overlap record."
+08061540,3,"Rowlett Ck nr Sachse, TX",TX,1,46.54,Rowlett Creek TX (46.5 pp gain): its only network partners fail data checks (Walnut Ck area ratio 1.13; White Rock Ck 90% overlap with a 731-day gap; Village Ck 88%). It would have been an unconnected singleton from a fourth region.
+01451500,36,"Little Lehigh Creek near Allentown, PA",PA,1,18.78,"Little Lehigh Creek PA nested pair: carbonate karst baseflow, and the two basins are nearly identical (212 vs 254 km2), so the pair adds little."
+02335870,83,"SOPE CREEK NEAR MARIETTA, GA",GA,1,9.158,"Sope Creek GA (Atlanta network partner): 84% developed in 1985, only 9 pp change."
+05551200,6,"FERSON CREEK NEAR ST. CHARLES, IL",IL,1,27.77,"Ferson Creek IL (rank 6) and other Chicago-area singletons: only connected through a large, loose Illinois River network group dominated by effluent-affected basins. Not selected to avoid a fourth cluster."
