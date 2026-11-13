@@ -92,10 +92,19 @@ NLCD for all 39 years, is in `catchments/<STAID>.md`. Structured connectivity is
   each manifest.
 - **NWIS and Daymet start in 1980**, not 1985, to give HBV a warm-up period before the 1985-2023 analysis
   window. NLCD is 1985-2023 only.
-- **Daymet gridded download is blocked on NASA Earthdata Login.** ORNL THREDDS NCSS returns
-  `401 HTTP Basic: Access denied` without credentials. `download_catchment.py --steps daymet` is written
-  (bbox subset of prcp, tmax, tmin and dayl for 1980-2023; dayl is needed for Hamon PET) and will run once
-  credentials are available.
+- **Daymet is one single-pixel series per catchment, at the basin centroid,** not a gridded bounding-box subset.
+  HBV is lumped per catchment, so one forcing series per basin is the intended level of detail. The
+  single-pixel API (`daymet.ornl.gov/single-pixel/api`) needs no login. Every gridded route (THREDDS NCSS
+  per-year files and the all-years dataset, OPeNDAP, and pydaymet `get_bygeom`, which uses the same server) now
+  redirects to NASA Earthdata Login with a 401.
+  - Each file is `daymet/daymet_v4_point_1980_2023.csv`: prcp, tmax, tmin and dayl (dayl is needed for Hamon
+    PET), 16,060 daily rows with no missing values. Daymet omits Dec 31 in leap years; Phase 2 will need to
+    fill that day when aligning with NWIS.
+  - All 8 centroids fall inside their basins. Point coordinates, Daymet tile, cell elevation and Lambert
+    conformal x/y are recorded under `steps.daymet` in each manifest.
+  - One point represents larger basins less well than small ones, especially for convective summer rain in
+    Sugar Creek (1222 km²) and Sweetwater Creek (618 km²).
+  - Requests ran under `caffeinate -i`, spaced 5 s apart.
 
 ## Disk log
 
