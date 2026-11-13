@@ -7,16 +7,18 @@ Writes to data/raw/<STAID>/:
   gagesii_attributes.json           GAGES-II attributes used in screening
   nwis/dv_00060_00003.rdb           USGS NWIS daily mean discharge (cfs), DAYMET_START..END, as served
   nlcd/Annual_NLCD_LndCov_<yr>.tif  Annual NLCD C1V1 land cover, 1985-2023, windowed COG read of the basin bbox
-  daymet/daymet_v4_daily_na_<var>_<yr>.nc  Daymet V4R1 via ORNL THREDDS NCSS, bbox subset (needs Earthdata Login)
+  daymet/daymet_v4_point_1980_2023.csv  Daymet V4R1 single-pixel series at the basin centroid (no login needed)
   manifest.json                     file list, sizes, sha256, source URLs, bbox
 
 Forcing and streamflow start in 1980 (Daymet's first year) so the model has a warm-up period before 1985.
+Daymet is one 1-km cell at the basin centroid: HBV is lumped per catchment, so one forcing series per basin is
+the intended level of detail (see docs/phase1/README.md).
 Free disk space is checked before each step against a conservative size estimate; the step aborts if it won't fit.
 """
 import argparse
 import hashlib
+import io
 import json
-import os
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,13 +28,12 @@ import pandas as pd
 import rasterio
 from rasterio.windows import from_bounds
 
-from common import (DOCS, END, NLCD_COG, NLCD_NODATA, NLDI, NWIS_DV, RAW, YEARS, free_bytes, get, load_gagesii,
+from common import (DAYMET_PIXEL, DOCS, END, NLCD_COG, NLCD_NODATA, NLDI, NWIS_DV, RAW, YEARS, free_bytes, get, load_gagesii,
                     require_space)
 
 DAYMET_START = "1980-01-01"
 DAYMET_YEARS = list(range(1980, 2024))
 DAYMET_VARS = ["prcp", "tmax", "tmin", "dayl"]  # dayl is needed for Hamon PET
-DAYMET_NCSS = "https://thredds.daac.ornl.gov/thredds/ncss/grid/ornldaac/2129/daymet_v4_daily_na_{var}_{year}.nc"
 BBOX_BUFFER_DEG = 0.02  # ~2 km, so edge Daymet cells (1 km) and NLCD pixels touching the boundary are kept
 
 
@@ -133,44 +134,35 @@ def step_nlcd(c):
     c.step_done("nlcd", years=f"{YEARS[0]}-{YEARS[-1]}")
 
 
-def earthdata_session():
-    """requests session authenticated for NASA Earthdata (EARTHDATA_TOKEN env var, else ~/.netrc urs entry)."""
-    import requests
-    s = requests.Session()
-    token = os.environ.get("EARTHDATA_TOKEN")
-    if token:
-        s.headers["Authorization"] = f"Bearer {token}"
-    # with a ~/.netrc 'machine urs.earthdata.nasa.gov' entry, requests re-sends credentials on the URS redirect
-    return s
-
-
 def step_daymet(c):
-    w, s, e, n = c.bbox
-    ncells = (e - w) * 111 * np.cos(np.radians((s + n) / 2)) * (n - s) * 111  # ~1 km cells
-    est = int(ncells * 365 * 4 * len(DAYMET_VARS) * len(DAYMET_YEARS))  # float32, uncompressed upper bound
-    require_space(est, f"{c.staid} Daymet (~{ncells:.0f} cells x {len(DAYMET_VARS)} vars x {len(DAYMET_YEARS)} yrs)")
-    sess = earthdata_session()
-    (c.dir / "daymet").mkdir(exist_ok=True)
-    for var in DAYMET_VARS:
-        for year in DAYMET_YEARS:
-            out = c.dir / "daymet" / f"daymet_v4_daily_na_{var}_{year}.nc"
-            if f"daymet/{out.name}" in c.manifest["files"]:
-                continue
-            url = DAYMET_NCSS.format(var=var, year=year)
-            params = {"var": ["lat", "lon", var], "north": n, "west": w, "east": e, "south": s,
-                      "horizStride": 1, "time_start": f"{year}-01-01T12:00:00Z",
-                      "time_end": f"{year}-12-31T12:00:00Z", "timeStride": 1, "accept": "netcdf4"}
-            r = sess.get(url, params=params, timeout=300)
-            if r.status_code == 401:
-                raise SystemExit("Daymet THREDDS returned 401: Earthdata Login credentials missing or rejected.")
-            r.raise_for_status()
-            if not r.content.startswith(b"\x89HDF"):
-                raise SystemExit(f"Daymet {var} {year}: unexpected response {r.content[:200]!r}")
-            out.write_bytes(r.content)
-            c.record(out, r.url)
-            c.save()
-        print(f"  Daymet {var}: {len(DAYMET_YEARS)} years")
-    c.step_done("daymet", vars=DAYMET_VARS, years=f"{DAYMET_YEARS[0]}-{DAYMET_YEARS[-1]}")
+    """One Daymet single-pixel request at the basin centroid, all variables, 1980-2023."""
+    require_space(5e6, f"{c.staid} Daymet point series")
+    basin = c.basin
+    pt = gpd.GeoSeries([basin], crs="EPSG:4326").to_crs("EPSG:5070").centroid.to_crs("EPSG:4326").iloc[0]
+    inside = basin.contains(pt)
+    if not inside:  # concave basin: centroid falls outside, use the nearest point guaranteed inside instead
+        pt = basin.representative_point()
+    params = {"lat": round(pt.y, 5), "lon": round(pt.x, 5), "vars": ",".join(DAYMET_VARS),
+              "start": DAYMET_START, "end": END}
+    r = get(DAYMET_PIXEL, params=params, timeout=300)
+    lines = r.text.splitlines()
+    hdr = next((i for i, ln in enumerate(lines) if ln.startswith("year,yday")), None)
+    if hdr is None:
+        raise SystemExit(f"Daymet single-pixel: unexpected response {r.text[:300]!r}")
+    d = pd.read_csv(io.StringIO("\n".join(lines[hdr:])))
+    expected = 365 * len(DAYMET_YEARS)  # Daymet drops Dec 31 in leap years
+    if len(d) != expected or d.isna().any().any():
+        raise SystemExit(f"Daymet single-pixel: {len(d)} rows (expected {expected}), {int(d.isna().sum().sum())} NaN")
+    out = c.dir / "daymet" / "daymet_v4_point_1980_2023.csv"
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(r.text)
+    c.record(out, r.url)
+    meta = {ln.split(":")[0].strip(): ln.split(":", 1)[1].strip() for ln in lines[:hdr] if ":" in ln}
+    c.step_done("daymet", point_lat=params["lat"], point_lon=params["lon"],
+                point_is="basin centroid" if inside else "representative point (centroid outside basin)",
+                daymet_tile=meta.get("Tile"), daymet_elevation=meta.get("Elevation"),
+                daymet_xy_lcc=meta.get("X & Y on Lambert Conformal Conic"), rows=len(d))
+    print(f"  Daymet point ({params['lat']}, {params['lon']}): {len(d)} rows, vars {DAYMET_VARS}")
 
 
 STEPS = {"basin": step_basin, "nwis": step_nwis, "nlcd": step_nlcd, "daymet": step_daymet}

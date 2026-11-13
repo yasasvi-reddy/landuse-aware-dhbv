@@ -102,7 +102,17 @@ def summarize(staid):
     md += ["", f"Change 1985→2023: {lc.developed_pct.iloc[-1] - lc.developed_pct.iloc[0]:+.1f} percentage points.", "",
            "## Forcing (Daymet V4R1)", ""]
     if daymet_files:
-        md.append(f"{len(daymet_files)} files on disk (vars × years, 1980-2023).")
+        st = man["steps"]["daymet"]
+        text = (c_dir / daymet_files[0]).read_text().splitlines()
+        hdr = next(i for i, ln in enumerate(text) if ln.startswith("year,yday"))
+        d = pd.read_csv(io.StringIO("\n".join(text[hdr:])))
+        tmean = (d["tmax (deg c)"] + d["tmin (deg c)"]) / 2
+        md += [f"Single 1-km cell at the {st['point_is']} ({st['point_lat']}, {st['point_lon']}); Daymet tile "
+               f"{st['daymet_tile']}, cell elevation {st['daymet_elevation']}. "
+               f"{st['rows']} daily rows, {d.year.min()}-{d.year.max()}, no missing values "
+               "(Daymet omits Dec 31 in leap years).", "",
+               f"Mean annual precipitation {d['prcp (mm/day)'].sum() / d.year.nunique():.0f} mm; "
+               f"mean daily temperature {tmean.mean():.1f} °C; variables: prcp, tmax, tmin, dayl."]
     else:
         md.append("**Not downloaded yet.** ORNL THREDDS subsetting requires NASA Earthdata Login. "
                   f"Single-pixel availability check over 1985-2023: {sel.daymet_completeness:.4f}.")
