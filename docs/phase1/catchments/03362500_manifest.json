@@ -11,10 +11,80 @@
    "sha256": "468d82d0e366d374a864ebc40af850fe31c2f884852ede2a20a5f9e33e15178c",
    "source": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-03362500/basin"
   },
-  "daymet/daymet_v4_point_1980_2023.csv": {
-   "bytes": 552416,
-   "sha256": "d3724e1938e81db2b5a97a76f11cb2862a342e29bdee42ce5f9b9fe7d4b3679a",
-   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.66213&lon=-85.92287&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  "daymet/daymet_v4_basin_forcing_1980_2023.csv": {
+   "bytes": 616215,
+   "sha256": "41af7bc13ba8e088db0554b91f5bf9f626f40e3b4bd3717a8bf56ff3eb92d296",
+   "source": "derived: mean of 14 points on a 10.1 km grid inside the basin (points/*.csv)"
+  },
+  "daymet/points/point_00.csv": {
+   "bytes": 552579,
+   "sha256": "473f94e6d406c1e17806ba8a724c464cc48f2c6286a6bab939f873e1683424bd",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.41325&lon=-86.13243&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_01.csv": {
+   "bytes": 552432,
+   "sha256": "24443b6ab5231017e8a3b5c46fe72097a05a1f181172b447e43bf410a0a5fd3e",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.50306&lon=-86.12012&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_02.csv": {
+   "bytes": 552437,
+   "sha256": "ca325359be1827774654edad06f5034d4987a9aa79eb5bc98e588c70955405d0",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.59287&lon=-86.10778&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_03.csv": {
+   "bytes": 552467,
+   "sha256": "4c18092d52405de69edc7da868a7cb3720da56682ed8f7e648eb1cb06336302b",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.40384&lon=-86.01447&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_04.csv": {
+   "bytes": 552369,
+   "sha256": "380bcb4103d819229f7c6dd3b535fc7c7bf69b00e35eb760fd51f48380e4258e",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.49363&lon=-86.00202&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_05.csv": {
+   "bytes": 552399,
+   "sha256": "36fb3d2dcb291f30ccffabb7c4f7a7942d85796cb319e7ae57d08d75a217dc79",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.58343&lon=-85.98953&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_06.csv": {
+   "bytes": 552401,
+   "sha256": "f4e1c0d164f9783e057fc3b7f67c1a18c12c462654e14ef3c4c12f57e3a547da",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.67324&lon=-85.97701&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_07.csv": {
+   "bytes": 552400,
+   "sha256": "ad7670641ad959198f26fc75508f4149a83ca26c71318a0db2afec406d91ff8a",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.76304&lon=-85.96447&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_08.csv": {
+   "bytes": 552390,
+   "sha256": "964e5633b6e11df10d5dcfb33ed2ca15181bb258e52385c930cf24c17ebf1422",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.57388&lon=-85.87131&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_09.csv": {
+   "bytes": 552422,
+   "sha256": "8e3f2b8bf5448779da60fee750185e91a549192412a9b4d3e1df6134f2eb1ed1",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.66367&lon=-85.85865&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_10.csv": {
+   "bytes": 552401,
+   "sha256": "df4b4387fd3ab2c487d8db05b93ee87e120edbd3c9e0fe8024662be8e5e8ad7e",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.75346&lon=-85.84595&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_11.csv": {
+   "bytes": 552412,
+   "sha256": "da43728d2e565e0ccddb39ddb70a53d09b2157b59175f52300fcafcc63972646",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.84326&lon=-85.83323&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_12.csv": {
+   "bytes": 552410,
+   "sha256": "231100931883ff92bdf505b54c6796a2dfcda4da25c8be8c6c9fb0cb9c9119f1",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.92334&lon=-85.7017&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_13.csv": {
+   "bytes": 552458,
+   "sha256": "29919ecedb623eae36c69e5868b2d285117048fe7c75df085b375541a2c6cdb5",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.91352&lon=-85.58296&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
   },
   "gagesii_attributes.json": {
    "bytes": 599,
@@ -229,14 +299,111 @@
    "free_gb_after": 20.59
   },
   "daymet": {
-   "completed_utc": "2026-11-13T22:12:11+00:00",
-   "daymet_elevation": "238 meters",
-   "daymet_tile": "11568",
-   "daymet_xy_lcc": "1148673.99 -203601.01",
-   "free_gb_after": 15.77,
-   "point_is": "basin centroid",
-   "point_lat": 39.66213,
-   "point_lon": -85.92287,
+   "completed_utc": "2026-11-14T03:35:13+00:00",
+   "forcing_file": "daymet/daymet_v4_basin_forcing_1980_2023.csv",
+   "free_gb_after": 15.94,
+   "method": "mean of 14 points on a 10.1 km grid inside the basin",
+   "n_points": 14,
+   "points": [
+    {
+     "elevation": "270 meters",
+     "lat": 39.41325,
+     "lon": -86.13243,
+     "tile": "11567",
+     "xy_lcc": "1136102.65 -232505.27"
+    },
+    {
+     "elevation": "238 meters",
+     "lat": 39.50306,
+     "lon": -86.12012,
+     "tile": "11567",
+     "xy_lcc": "1135523.59 -222940.43"
+    },
+    {
+     "elevation": "244 meters",
+     "lat": 39.59287,
+     "lon": -86.10778,
+     "tile": "11567",
+     "xy_lcc": "1134944.29 -213376.32"
+    },
+    {
+     "elevation": "227 meters",
+     "lat": 39.40384,
+     "lon": -86.01447,
+     "tile": "11567",
+     "xy_lcc": "1145842.82 -231876.32"
+    },
+    {
+     "elevation": "220 meters",
+     "lat": 39.49363,
+     "lon": -86.00202,
+     "tile": "11568",
+     "xy_lcc": "1145262.06 -222312.37"
+    },
+    {
+     "elevation": "230 meters",
+     "lat": 39.58343,
+     "lon": -85.98953,
+     "tile": "11568",
+     "xy_lcc": "1144681.67 -212747.97"
+    },
+    {
+     "elevation": "246 meters",
+     "lat": 39.67324,
+     "lon": -85.97701,
+     "tile": "11568",
+     "xy_lcc": "1144100.83 -203183.23"
+    },
+    {
+     "elevation": "256 meters",
+     "lat": 39.76304,
+     "lon": -85.96447,
+     "tile": "11568",
+     "xy_lcc": "1143519.06 -193620.38"
+    },
+    {
+     "elevation": "232 meters",
+     "lat": 39.57388,
+     "lon": -85.87131,
+     "tile": "11568",
+     "xy_lcc": "1154419.1 -212117.49"
+    },
+    {
+     "elevation": "246 meters",
+     "lat": 39.66367,
+     "lon": -85.85865,
+     "tile": "11568",
+     "xy_lcc": "1153836.5 -202553.64"
+    },
+    {
+     "elevation": "259 meters",
+     "lat": 39.75346,
+     "lon": -85.84595,
+     "tile": "11568",
+     "xy_lcc": "1153254.4 -192990.34"
+    },
+    {
+     "elevation": "263 meters",
+     "lat": 39.84326,
+     "lon": -85.83323,
+     "tile": "11568",
+     "xy_lcc": "1152670.96 -183426.82"
+    },
+    {
+     "elevation": "279 meters",
+     "lat": 39.92334,
+     "lon": -85.7017,
+     "tile": "11568",
+     "xy_lcc": "1161819.59 -173232.33"
+    },
+    {
+     "elevation": "310 meters",
+     "lat": 39.91352,
+     "lon": -85.58296,
+     "tile": "11568",
+     "xy_lcc": "1171551.15 -172597.61"
+    }
+   ],
    "rows": 16060
   },
   "nlcd": {
