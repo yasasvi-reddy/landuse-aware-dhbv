@@ -11,7 +11,12 @@
    "sha256": "86b497c5ceae3608353ea7022708dcd306ccdea47e43207d1941ede82327ea7a",
    "source": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-03362000/basin"
   },
-  "daymet/daymet_v4_point_1980_2023.csv": {
+  "daymet/daymet_v4_basin_forcing_1980_2023.csv": {
+   "bytes": 616223,
+   "sha256": "422828d0b6bf10b675bf046d147c57b376382b8ddd8daf913d19e1951689d03b",
+   "source": "derived: basin centroid (points/*.csv)"
+  },
+  "daymet/points/point_00.csv": {
    "bytes": 552425,
    "sha256": "310c9733c30fbc26a7d1fc08f64f7114c098e22bf0a02b3ececf7f653db77e34",
    "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=39.50117&lon=-86.07624&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
@@ -229,14 +234,20 @@
    "free_gb_after": 20.75
   },
   "daymet": {
-   "completed_utc": "2026-11-13T22:12:02+00:00",
-   "daymet_elevation": "230 meters",
-   "daymet_tile": "11567",
-   "daymet_xy_lcc": "1139113.41 -222539.88",
-   "free_gb_after": 15.78,
-   "point_is": "basin centroid",
-   "point_lat": 39.50117,
-   "point_lon": -86.07624,
+   "completed_utc": "2026-11-14T03:33:46+00:00",
+   "forcing_file": "daymet/daymet_v4_basin_forcing_1980_2023.csv",
+   "free_gb_after": 15.95,
+   "method": "basin centroid",
+   "n_points": 1,
+   "points": [
+    {
+     "elevation": "230 meters",
+     "lat": 39.50117,
+     "lon": -86.07624,
+     "tile": "11567",
+     "xy_lcc": "1139113.41 -222539.88"
+    }
+   ],
    "rows": 16060
   },
   "nlcd": {
