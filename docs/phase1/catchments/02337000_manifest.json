@@ -11,10 +11,40 @@
    "sha256": "c8ec01a69ec7084a0ba9e61a78d8c15b9c1e6e6766dc70182918ad4181d53038",
    "source": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-02337000/basin"
   },
-  "daymet/daymet_v4_point_1980_2023.csv": {
-   "bytes": 553327,
-   "sha256": "d117d657f482564bceb241d076a2a158c26b91274eb0b0f41317befd85a90e8b",
-   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.84502&lon=-84.73389&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  "daymet/daymet_v4_basin_forcing_1980_2023.csv": {
+   "bytes": 617047,
+   "sha256": "ae63543125607abe85f98e56118ce4c2ffa9541baaaba1aa49ea7cf06753d3e9",
+   "source": "derived: mean of 6 points on a 10.2 km grid inside the basin (points/*.csv)"
+  },
+  "daymet/points/point_00.csv": {
+   "bytes": 553355,
+   "sha256": "95dae8d0fdef8ee83fd1e99b34d00e5be7c5219c180d2f157b27032f77b39da6",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.7758&lon=-84.91903&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_01.csv": {
+   "bytes": 553379,
+   "sha256": "5b54a0301e1a1b9cc13c04ee73012b84a78f527d51707b0c8a9855e5ad36c597",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.76509&lon=-84.80855&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_02.csv": {
+   "bytes": 553320,
+   "sha256": "037c1353072c900568276b1b77b5c9e7467710f063c710583810c48212f3749a",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.85602&lon=-84.79547&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_03.csv": {
+   "bytes": 553318,
+   "sha256": "5444c6baa2e2a042d3fb3297078d4faf15818b733c72f40337fde26471c93451",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.8452&lon=-84.68489&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_04.csv": {
+   "bytes": 553189,
+   "sha256": "99da719a046cfd16e9c8847dd00c205ea0c8c554a94420a2ce4d122daec0a82e",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.9361&lon=-84.67165&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+  },
+  "daymet/points/point_05.csv": {
+   "bytes": 553212,
+   "sha256": "028dd93657f60926ea54b020e69d4c021ed23ed6681e75f5f8761043ea12a2d8",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=33.92516&lon=-84.56097&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
   },
   "gagesii_attributes.json": {
    "bytes": 599,
@@ -229,14 +259,55 @@
    "free_gb_after": 20.91
   },
   "daymet": {
-   "completed_utc": "2026-11-13T22:11:43+00:00",
-   "daymet_elevation": "284 meters",
-   "daymet_tile": "11028",
-   "daymet_xy_lcc": "1357437.55 -795918.26",
-   "free_gb_after": 15.78,
-   "point_is": "basin centroid",
-   "point_lat": 33.84502,
-   "point_lon": -84.73389,
+   "completed_utc": "2026-11-14T03:33:26+00:00",
+   "forcing_file": "daymet/daymet_v4_basin_forcing_1980_2023.csv",
+   "free_gb_after": 15.95,
+   "method": "mean of 6 points on a 10.2 km grid inside the basin",
+   "n_points": 6,
+   "points": [
+    {
+     "elevation": "325 meters",
+     "lat": 33.7758,
+     "lon": -84.91903,
+     "tile": "11028",
+     "xy_lcc": "1342490.01 -806210.54"
+    },
+    {
+     "elevation": "313 meters",
+     "lat": 33.76509,
+     "lon": -84.80855,
+     "tile": "11028",
+     "xy_lcc": "1352424.14 -805554.94"
+    },
+    {
+     "elevation": "318 meters",
+     "lat": 33.85602,
+     "lon": -84.79547,
+     "tile": "11028",
+     "xy_lcc": "1351809.18 -795759.14"
+    },
+    {
+     "elevation": "287 meters",
+     "lat": 33.8452,
+     "lon": -84.68489,
+     "tile": "11028",
+     "xy_lcc": "1361742.04 -795100.63"
+    },
+    {
+     "elevation": "332 meters",
+     "lat": 33.9361,
+     "lon": -84.67165,
+     "tile": "11028",
+     "xy_lcc": "1361126.23 -785308.5"
+    },
+    {
+     "elevation": "322 meters",
+     "lat": 33.92516,
+     "lon": -84.56097,
+     "tile": "11028",
+     "xy_lcc": "1371058.02 -784648.09"
+    }
+   ],
    "rows": 16060
   },
   "nlcd": {
