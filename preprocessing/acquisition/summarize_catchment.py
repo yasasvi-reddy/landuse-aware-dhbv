@@ -80,10 +80,15 @@ def summarize(staid):
           f"{sel.nldi_area_km2:.1f} km² (ratio {sel.area_ratio_nldi_gages:.3f}). "
           f"Bounding box (W, S, E, N, incl. ~2 km buffer): {man['bbox_wsen']}.", "",
           "## Connectivity (within the selected set)", "",
+          (f"Nested relations from the NHDPlus HR trace (HU4 {sel.hu4}, snapped {sel.snap_dist_m} m from the gauge, "
+           f"HR/GAGES-II area ratio {sel.hr_area_ratio}). See docs/phase1/topology_verification.md."
+           if isinstance(sel.hu4, str) else
+           "Not traced with NHDPlus HR (its HU4 holds no other selected gauge); isolation is from NLDI."), "",
           "| Relationship | Catchments |", "|---|---|",
           f"| Nested: contains (upstream) | {lst(sel.nested_upstream_selected)} |",
           f"| Nested: lies inside (downstream) | {lst(sel.nested_downstream_selected)} |",
           f"| Shared river network (≤100 km downstream) | {lst(sel.shared_network_selected)} |",
+          f"| NHDPlus HR: next selected gauge downstream | {lst(sel.hr_downstream_selected)} |",
           f"| nested_group / network_group (screening ids) | {sel.nested_group} / {sel.network_group} |", "",
           "## Streamflow (USGS NWIS daily mean discharge, 00060)", "",
           f"Record on disk: {q['first']} to {q['last']}.", "",
@@ -103,12 +108,10 @@ def summarize(staid):
            "## Forcing (Daymet V4R1)", ""]
     if daymet_files:
         st = man["steps"]["daymet"]
-        text = (c_dir / daymet_files[0]).read_text().splitlines()
-        hdr = next(i for i, ln in enumerate(text) if ln.startswith("year,yday"))
-        d = pd.read_csv(io.StringIO("\n".join(text[hdr:])))
+        d = pd.read_csv(c_dir / st["forcing_file"])
         tmean = (d["tmax (deg c)"] + d["tmin (deg c)"]) / 2
-        md += [f"Single 1-km cell at the {st['point_is']} ({st['point_lat']}, {st['point_lon']}); Daymet tile "
-               f"{st['daymet_tile']}, cell elevation {st['daymet_elevation']}. "
+        pts = "; ".join(f"({p['lat']}, {p['lon']})" for p in st["points"])
+        md += [f"Forcing: {st['method']}. Point(s): {pts}. "
                f"{st['rows']} daily rows, {d.year.min()}-{d.year.max()}, no missing values "
                "(Daymet omits Dec 31 in leap years).", "",
                f"Mean annual precipitation {d['prcp (mm/day)'].sum() / d.year.nunique():.0f} mm; "

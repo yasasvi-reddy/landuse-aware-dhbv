@@ -7,4 +7,12 @@ STAID,rank,STANAME,STATE,overlap_completeness,dev_change_1985_2023,rejection_rea
 08061540,3,"Rowlett Ck nr Sachse, TX",TX,1,46.54,Rowlett Creek TX (46.5 pp gain): its only network partners fail data checks (Walnut Ck area ratio 1.13; White Rock Ck 90% overlap with a 731-day gap; Village Ck 88%). It would have been an unconnected singleton from a fourth region.
 01451500,36,"Little Lehigh Creek near Allentown, PA",PA,1,18.78,"Little Lehigh Creek PA nested pair: carbonate karst baseflow, and the two basins are nearly identical (212 vs 254 km2), so the pair adds little."
 02335870,83,"SOPE CREEK NEAR MARIETTA, GA",GA,1,9.158,"Sope Creek GA (Atlanta network partner): 84% developed in 1985, only 9 pp change."
-05551200,6,"FERSON CREEK NEAR ST. CHARLES, IL",IL,1,27.77,"Ferson Creek IL (rank 6) and other Chicago-area singletons: only connected through a large, loose Illinois River network group dominated by effluent-affected basins. Not selected to avoid a fourth cluster."
+05540060,143,"KRESS CREEK AT WEST CHICAGO, IL",IL,0.978,23.93,DuPage chain (Kress Cr -> W Br Warrenville -> W Br Naperville -> Shorewood): all but Kress Cr exceed the effluent cap (NPDES 2.0-2.95). Kress Cr alone would be an isolated basin nested in rejected ones.
+05535070,99,"SKOKIE RIVER NEAR HIGHLAND PARK, IL",IL,1,7.071,"North Branch Chicago chain: Highland Park exceeds the effluent cap (1.94), Albany Ave has 69% overlap, Lake Forest fails both area checks (NLDI 1.80, HR 1.63). The remaining Deerfield -> Niles pair has little change (~82% developed by 1985)."
+05536215,106,"THORN CREEK AT GLENWOOD, IL",IL,1,4.381,Thorn Cr at Glenwood: NPDES 1.54 exceeds the effluent cap (would otherwise extend the Calumet cluster).
+05536235,76,"DEER CREEK NEAR CHICAGO HEIGHTS, IL",IL,1,9.927,Deer Cr nr Chicago Heights: NPDES 1.68 exceeds the effluent cap.
+05527950,172,"MILL CREEK AT OLD MILL CREEK, IL",IL,0.8783,16.62,Mill Cr at Old Mill Creek: 88% overlap (1734-day gap); also fails both area checks.
+04087030,135,"MENOMONEE RIVER AT MENOMONEE FALLS, WI",WI,0.9971,11.01,Menomonee River pair: 17-21% estimated flows and modest change (7-11 pp); Root River pair preferred.
+08181480,7,"Leon Ck at IH 35 at San Antonio, TX",TX,1,27.76,"Leon Cr TX (rank 7): crosses the Edwards Aquifer recharge zone (losing stream), poorly suited to HBV."
+05539000,8,"HICKORY CREEK AT JOLIET, IL",IL,1,27.7,Hickory Cr IL (rank 8): NPDES 1.43 exceeds the effluent cap.
+06893300,15,"INDIAN C AT OVERLAND PARK, KS",KS,1,25.85,Indian Cr KS (rank 15): NPDES 1.46 exceeds the effluent cap.

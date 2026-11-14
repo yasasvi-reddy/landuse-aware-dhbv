@@ -148,15 +148,30 @@ class HU4Network:
                 "hr_totda_km2": round(float(best.TotDASqKm), 1), "hr_area_ratio": round(float(best.area_ratio), 3),
                 "gnis_name": best.GNIS_Name}
 
+
+
+class CombinedNetwork:
+    """Flow tables of several HU4s joined, so traces cross HU4 boundaries (NHDPlusIDs are globally unique;
+    HydroSeq is only unique within a VPU, so divergence resolution uses the HU4 the flowline belongs to)."""
+
+    def __init__(self, nets):
+        self.down, self.home = {}, {}
+        for net in nets.values():
+            self.down.update(net.down)
+            self.home.update(dict.fromkeys(net.vaa.index, net))
+        self.path_length = pd.concat([n.vaa.PathLength for n in nets.values()])
+        self.path_length = self.path_length[~self.path_length.index.duplicated()]
+
     def downstream_path(self, nid):
-        """Flowline ids from nid (exclusive) to the end of the network, following the main path."""
+        """Flowline ids from nid (exclusive) to the end of the loaded network, following the main path."""
         path, cur = [], nid
         for _ in range(MAX_STEPS):
             nxt = self.down.get(cur)
             if not nxt:
                 break
             if len(nxt) > 1:
-                main = self.hs_to_id.get(self.vaa.at[cur, "DnHydroSeq"]) if cur in self.vaa.index else None
+                net = self.home.get(cur)
+                main = net.hs_to_id.get(net.vaa.at[cur, "DnHydroSeq"]) if net is not None else None
                 cur = main if main in nxt else nxt[0]
             else:
                 cur = nxt[0]
@@ -184,31 +199,36 @@ def trace(gauges):
             r = net.snap(g.at[s, "LNG_GAGE"], g.at[s, "LAT_GAGE"], g.at[s, "DRAIN_SQKM"])
             snaps[s] = {"hu4": hu4, **(r or {"nhdplusid": None})}
 
+    net = CombinedNetwork(nets)
+    snapped = {o: snaps[o]["nhdplusid"] for o in gauges if snaps[o].get("nhdplusid")}
     rows = []
     for s in gauges:
         sn = snaps[s]
-        row = {"STAID": s, **sn, "hr_downstream_gauge": "", "hr_path_km": np.nan, "trace_note": ""}
-        if sn.get("nhdplusid") is None:
+        row = {"STAID": s, **sn, "hr_downstream_gauge": "", "hr_path_km": np.nan, "hr_all_downstream_gauges": "",
+               "trace_note": ""}
+        if s not in snapped:
             row["trace_note"] = "no HR flowline within snap radius"
             rows.append(row)
             continue
-        net = nets[sn["hu4"]]
-        same_hu4 = [o for o in gauges if o != s and snaps[o]["hu4"] == sn["hu4"] and snaps[o].get("nhdplusid")]
         # Gauges on the same flowline: the one with more drainage area is downstream.
-        same_line = [o for o in same_hu4 if snaps[o]["nhdplusid"] == sn["nhdplusid"]
-                     and g.at[o, "DRAIN_SQKM"] > g.at[s, "DRAIN_SQKM"]]
-        if same_line:
-            first = min(same_line, key=lambda o: g.at[o, "DRAIN_SQKM"])
-            row.update(hr_downstream_gauge=first, hr_path_km=0.0, trace_note="same HR flowline")
-        else:
-            by_id = {snaps[o]["nhdplusid"]: o for o in same_hu4}
-            path = net.downstream_path(sn["nhdplusid"])
-            hit = next((n for n in path if n in by_id), None)
-            if hit is not None:
-                pl = net.vaa.PathLength
-                row.update(hr_downstream_gauge=by_id[hit],
-                           hr_path_km=round(float(pl.get(sn["nhdplusid"], np.nan) - pl.get(hit, np.nan)), 1))
-            row["trace_steps"] = len(path)
+        same_line = sorted((o for o, n in snapped.items() if o != s and n == snapped[s]
+                            and g.at[o, "DRAIN_SQKM"] > g.at[s, "DRAIN_SQKM"]), key=lambda o: g.at[o, "DRAIN_SQKM"])
+        path = net.downstream_path(snapped[s])
+        by_id = {}
+        for o, n in snapped.items():
+            if o != s and n != snapped[s]:
+                by_id.setdefault(n, []).append(o)
+        hits = same_line + [o for n in path if n in by_id
+                            for o in sorted(by_id[n], key=lambda o: g.at[o, "DRAIN_SQKM"])]
+        if hits:
+            first = hits[0]
+            km = 0.0 if first in same_line else float(net.path_length.get(snapped[s], np.nan)
+                                                      - net.path_length.get(snapped[first], np.nan))
+            row.update(hr_downstream_gauge=first, hr_path_km=round(km, 1),
+                       hr_all_downstream_gauges=";".join(hits),
+                       trace_note="same HR flowline" if first in same_line else "")
+        row["trace_steps"] = len(path)
+        row["trace_end_hu4"] = net.home[path[-1]].hu4 if path and path[-1] in net.home else ""
         rows.append(row)
     out = pd.DataFrame(rows).set_index("STAID")
     out.attrs["elapsed_s"] = time.time() - t0
