@@ -8,12 +8,13 @@ Writes to data/raw/<STAID>/:
   nwis/dv_00060_00003.rdb           USGS NWIS daily mean discharge (cfs), DAYMET_START..END, as served
   nlcd/Annual_NLCD_LndCov_<yr>.tif  Annual NLCD C1V1 land cover, 1985-2023, windowed COG read of the basin bbox
   daymet/points/point_NN.csv        Daymet V4R1 single-pixel series (no login needed), as served
-  daymet/daymet_v4_basin_forcing_1980_2023.csv  centroid series (<=500 km2) or mean of 5-12 points inside the basin
+  daymet/daymet_v4_basin_forcing_1980_2023.csv  centroid series (<=500 km2) or mean of grid points inside the basin
   manifest.json                     file list, sizes, sha256, source URLs, bbox
 
 Forcing and streamflow start in 1980 (Daymet's first year) so the model has a warm-up period before 1985.
 Daymet: HBV is lumped, so each basin gets one forcing series: the centroid cell for basins <= 500 km2, otherwise the
-mean of ~1 point per 100 km2 (5-12) on a regular grid inside the basin, requests spaced 5 s apart.
+mean of a regular grid of points inside the basin, at least ~1 per 100 km2 (target 5-12; the grid can yield a
+few more), requests spaced 5 s apart.
 Free disk space is checked before each step against a conservative size estimate; the step aborts if it won't fit.
 """
 import argparse
@@ -139,6 +140,8 @@ def step_nlcd(c):
 
 MULTIPOINT_AREA_KM2 = 500  # above this, average several Daymet cells instead of using the centroid alone
 KM2_PER_POINT = 100
+# target = clip(area / 100 km2, 5, 12); the regular grid is shrunk until at least `target` points fall inside the
+# basin, so the realized count can exceed the target (e.g. 14 for a 1222 km2 basin, 12 for 943 km2).
 MIN_POINTS, MAX_POINTS = 5, 12
 REQUEST_SPACING_S = 5
 
@@ -186,7 +189,7 @@ def fetch_daymet_point(pt):
 
 def step_daymet(c):
     """Daymet single-pixel series: centroid for basins <= 500 km2, else the mean of several points inside."""
-    require_space(5e6 * MAX_POINTS, f"{c.staid} Daymet point series")
+    require_space(5e6 * 2 * MAX_POINTS, f"{c.staid} Daymet point series")
     ddir = c.dir / "daymet"
     for k in [k for k in c.manifest["files"] if k.startswith("daymet/")]:  # replace any earlier Daymet pull
         (c.dir / k).unlink(missing_ok=True)
