@@ -4,8 +4,8 @@ Main comparison set: 19 catchments. Scripts: `experiments/step_change_screen.py`
 Water-Data Reports (2005; `record_ratings.csv`). Tables: `step_change_screen.csv`, `water_balance_train.csv`,
 `parameter_bounds_longcr_suwanee.csv`.
 
-**Outcome: neither check is clean. Multi-seed training is on hold pending decisions** (Youngs Cr, Pheasant Branch;
-see the end of this page).
+**Outcome: neither check was clean. Decisions were taken on 2026-11-15 (end of this page). Pheasant Branch still
+fails to close after the contributing-area correction, so multi-seed training is on hold.**
 
 ## 1. Uniform step-change screen
 
@@ -158,3 +158,15 @@ Share of component-days within 2% of a bound, and share of days on which the mea
 2. **Pheasant Branch (05427948):** water balance hard to close (likely non-contributing drainage area). Keep with a
    caveat, or exclude?
 3. **FC bound:** keep at [50, 1000] (recommended), or revise for every catchment and model?
+
+## Decisions (2026-11-15) and follow-up
+
+| # | Item | Decision |
+|---|---|---|
+| 1 | **Youngs Cr** | **Kept with a caveat.** Excluding a catchment because its runoff rose with urbanization would select against the hypothesis. The step may be partly growth in wastewater effluent (5% of flow); the two cannot be separated. |
+| 2 | **FC bound** | **Kept at [50, 1000] everywhere.** Baseline recorded: Suwanee's FC sits at the ceiling on 68% of days under Model A. |
+| 3 | **Pheasant Branch** | USGS contributing area 17.08 mi² (44.2 km²) vs GAGES-II 46.9 km². Now used for runoff depth and the area attribute; dataset rebuilt. Corrected: Q 107 mm/yr, RR 0.111, (P − Q)/PET 0.928, **Fu ω 8.0**. **Still fails to close** (ω = 4 would need ~24 km² effective area). Decision pending. |
+
+**Other drainage-area discrepancies (flagged, not acted on):** NWIS total area vs GAGES-II differs for Youngs Cr
+(277.1 km² vs 260.4 km², +6%) and Buffalo Cr (50.8 km² vs 58.1 km², -13%; NHDPlus HR agrees with NWIS). Their mm-runoff may be biased by the
+same percentage.

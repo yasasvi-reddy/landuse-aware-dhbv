@@ -71,6 +71,9 @@ of the set.
 **3. Suwanee Cr (02334885): FC pinned at its upper bound** (~1000 mm), underestimated variability (α 0.69) and
 −13% volume in test. Test NSE is still 0.69.
 
+- **Baseline for Models B-D:** FC is at the ceiling on 68% of days (72% of component-days). Bounds stay at
+  [50, 1000] for every catchment and model; read any FC movement at Suwanee under B-D with that in mind.
+
 **4. Hickory Cr: test NSE is higher than train** (0.79 vs 0.63, a −0.15 gap). Not a problem in itself; train-test
 gaps run both ways (median −0.02), reflecting differences between climate periods.
 
