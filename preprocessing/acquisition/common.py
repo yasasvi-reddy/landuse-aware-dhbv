@@ -93,3 +93,35 @@ def load_gagesii():
     for c in ("CLASS", "ACTIVE09", "STANAME", "STATE"):
         df[c] = df[c].astype(str).str.strip()
     return df.set_index("STAID")
+
+
+def load_nwis(staid):
+    """Daily NWIS discharge for a gauge with its USGS qualifier, one row per date.
+
+    Reads data/raw/<staid>/nwis/ (1980-2023) if downloaded, else the screening cache (1985-2023). Returns columns:
+      q_cfs           daily mean discharge (cfs), any approval status (NaN where NWIS has no numeric value)
+      qualifier       USGS qualifier of that value, e.g. "A" (approved), "A:e" (approved, estimated)
+      estimated       True where the qualifier contains "e": USGS-estimated (interpolated / modeled, mostly ice)
+      q_cfs_measured  q_cfs with estimated days set to NaN
+
+    Training-target policy (docs/phase1/README.md): models are trained and evaluated on q_cfs_measured only;
+    estimated days are treated as missing, never as ground truth.
+    """
+    import io
+    path = RAW / staid / "nwis" / "dv_00060_00003.rdb"
+    text = path.read_text() if path.exists() else (CACHE / "nwis_dv" / f"{staid}.rdb").read_text()
+    lines = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
+    df = pd.read_csv(io.StringIO("\n".join([lines[0]] + lines[2:])), sep="\t", dtype=str)
+    vcols = [c for c in df.columns if c.endswith("_00060_00003")]
+    q = pd.Series(float("nan"), index=df.index)
+    qual = pd.Series("", index=df.index)
+    for c in vcols:  # take value and qualifier from the same time series (first one with a numeric value)
+        v = pd.to_numeric(df[c], errors="coerce")
+        take = q.isna() & v.notna()
+        q[take] = v[take]
+        qual[take] = df.loc[take, c + "_cd"].fillna("")
+    out = pd.DataFrame({"q_cfs": q.values, "qualifier": qual.values}, index=pd.to_datetime(df["datetime"]))
+    out = out[~out.index.duplicated()]
+    out["estimated"] = out.qualifier.str.contains("e", regex=False)
+    out["q_cfs_measured"] = out.q_cfs.where(~out.estimated)
+    return out
