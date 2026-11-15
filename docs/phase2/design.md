@@ -111,8 +111,12 @@ Daymet has 365 days every year and omits Dec 31 in leap years. That day is fille
 ## 6. Streamflow target
 
 - **Units.** Discharge is converted to mm/day:
-  `q_mm = q_cfs · 0.0283168 · 86400 / (DRAIN_SQKM · 10⁶) · 1000`, using the GAGES-II drainage area (the USGS
-  published value).
+  `q_mm = q_cfs · 0.0283168 · 86400 / (A · 10⁶) · 1000`.
+- **Area A.** The GAGES-II drainage area by default. Where USGS publishes a *contributing* drainage area more than
+  2% smaller, A is the contributing area (rule added 2026-11-15; `definitions.CONTRIBUTING_AREA_KM2`).
+  - Of the 21 selected gauges, only Pheasant Branch (05427948) qualifies: 44.2 vs 46.9 km².
+  - The same area is used for the static `log_area_km2` attribute.
+  - Each file records `runoff_area_km2` and `runoff_area_source`.
 - **What's stored.**
   - `q_mm`: all values.
   - `q_mm_measured`: estimated days set to NaN. **This is the training and evaluation target** (Phase 1

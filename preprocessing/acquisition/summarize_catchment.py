@@ -21,6 +21,29 @@ OUT = DOCS / "catchments"
 # Confounds that could not be quantified and are a real risk to land-use attribution for that catchment.
 # Rendered as a prominent section of the catchment summary; see docs/phase1/README.md for the analysis.
 RISK_NOTES = {
+    "03362000": [
+        "**Disclosed caveat (decision 2026-11-15).** Its annual runoff ratio steps up after WY2001 (0.36 -> 0.47, "
+        "Pettitt p = 0.003) at flat precipitation, and the step is not shared by neighbouring Buck Cr (difference "
+        "p = 0.002). This meets the statistical criteria of the uniform step-change screen "
+        "(docs/phase3/pre_training_checks.md). It is kept because the rise is in the direction urbanization predicts "
+        "(urban 11.6% -> 25.9%): excluding a catchment because its runoff rose with urbanization would select against "
+        "the hypothesis itself. Part of the rise may be growth in wastewater effluent (Franklin WWTP, 5.0% of mean "
+        "flow in 2010-2023), and land-use and effluent contributions cannot be fully separated.",
+    ],
+    "02334885": [
+        "**Baseline note for Models B-D (2026-11-15).** Under Model A (run1), FC sits at its upper bound "
+        "(1,000 mm): 72% of component-days, and the component mean is at the bound on 68% of days. The bound is "
+        "kept at [50, 1000] for every catchment and model. Any FC movement here under the land-use models must be "
+        "read knowing that FC is already saturated at the ceiling in the static baseline.",
+    ],
+    "05427948": [
+        "**Water balance does not close plausibly (open decision 2026-11-15).** Runoff depth now uses the USGS "
+        "contributing drainage area (17.08 mi2 = 44.2 km2; total 18.3 mi2, GAGES-II 46.9 km2). Corrected training "
+        "period: P 963, PET 922, Q 107 mm/yr, RR 0.111, P - Q = 856 mm = 93% of PET, Fu omega 8.0, outside the "
+        "usual 1.5-4. Reaching omega = 4 would need an effective contributing area of about 24 km2, roughly half the "
+        "published one. Likely causes: glacial, internally drained depressions beyond the published non-contributing "
+        "area, and/or groundwater leaving the basin. Not verified.",
+    ],
     "02146750": [
         "**Excluded from the primary Model A/B/C comparison (decision 2026-11-15); reported separately.** The annual "
         "runoff ratio steps from 0.43 to 0.32 after WY1998 (Pettitt p < 0.001) at flat precipitation. The step is "

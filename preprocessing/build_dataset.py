@@ -17,8 +17,8 @@ import xarray as xr
 sys.path.insert(0, str(Path(__file__).resolve().parent / "acquisition"))
 from common import DOCS as PHASE1_DOCS, RAW, get, load_gagesii, load_nwis  # noqa: E402
 
-from definitions import (CATEGORIES, CFS_TO_M3S, DATE_END, DATE_START, HAMON_KPEC, NLCD_FIRST_YEAR,  # noqa: E402
-                         STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
+from definitions import (CATEGORIES, CFS_TO_M3S, CONTRIBUTING_AREA_KM2, DATE_END, DATE_START,  # noqa: E402
+                         HAMON_KPEC, NLCD_FIRST_YEAR, STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
 import pet_calibration  # noqa: E402
 from landuse import annual_landuse, backfill_years, category_rasters  # noqa: E402
 from pet import hamon_pet  # noqa: E402
@@ -77,7 +77,7 @@ def climate_attributes(w):
 
 def static_block(staid, g, w, annual):
     a = g.loc[staid]
-    s = {"log_area_km2": float(np.log10(a.DRAIN_SQKM)), "elev_mean_m": a.ELEV_MEAN_M_BASIN, "slope_pct": a.SLOPE_PCT,
+    s = {"log_area_km2": float(np.log10(runoff_area(staid, g))), "elev_mean_m": a.ELEV_MEAN_M_BASIN, "slope_pct": a.SLOPE_PCT,
          "compactness": a.BAS_COMPACTNESS, "awc": a.AWCAVE, "permeability": a.PERMAVE, "clay_pct": a.CLAYAVE,
          "sand_pct": a.SANDAVE, "rock_depth": a.ROCKDEPAVE, "water_table_depth": a.WTDEPAVE, "topwet": a.TOPWET}
     s.update(climate_attributes(w))
@@ -100,6 +100,12 @@ def gagesii_static():
                       read("hydro", ["TOPWET"])], axis=1)
 
 
+def runoff_area(staid, g):
+    """Drainage area (km2) for runoff depth and the area attribute: USGS contributing area where it differs materially
+    from GAGES-II DRAIN_SQKM (definitions.CONTRIBUTING_AREA_KM2), else DRAIN_SQKM."""
+    return float(CONTRIBUTING_AREA_KM2.get(staid, g.at[staid, "DRAIN_SQKM"]))
+
+
 def daily_from_annual(annual, cols, dates):
     return annual[cols].reindex(dates.year).set_axis(dates)
 
@@ -115,12 +121,15 @@ def build(staid, sel, g):
                                                          "transition_censored"]
     lu = daily_from_annual(annual, lu_cols, dates)
     lag = daily_from_annual(annual, lag_cols, dates)
-    tg = target(staid, float(g.at[staid, "DRAIN_SQKM"]))
+    tg = target(staid, runoff_area(staid, g))
     st = static_block(staid, g, w, annual)
 
     r = sel.loc[staid]
     attrs = {"staid": staid, "name": r.STANAME, "cluster": r.cluster, "drain_sqkm_gagesii": float(g.at[staid,
-             "DRAIN_SQKM"]), "nested_upstream_selected": str(r.nested_upstream_selected or ""),
+             "DRAIN_SQKM"]), "runoff_area_km2": runoff_area(staid, g),
+             "runoff_area_source": "USGS contributing drainage area" if staid in CONTRIBUTING_AREA_KM2
+             else "GAGES-II DRAIN_SQKM",
+             "nested_upstream_selected": str(r.nested_upstream_selected or ""),
              "nested_downstream_selected": str(r.nested_downstream_selected or ""),
              "effluent_pct_of_mean_flow": float(r.effluent_pct_of_mean_flow),
              "daymet_method": man["steps"]["daymet"]["method"], "design": "docs/phase2/design.md",

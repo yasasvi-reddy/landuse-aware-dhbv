@@ -33,6 +33,12 @@ TEST = ("2004-10-01", "2023-09-30")    # WY2005-2023
 # Section 6: discharge conversion
 CFS_TO_M3S = 0.0283168
 
+# Section 6: drainage area used for runoff depth. Default GAGES-II DRAIN_SQKM; where USGS publishes a contributing
+# drainage area materially (> 2%) smaller than it, the contributing area is used instead (decision 2026-11-15).
+CONTRIBUTING_AREA_KM2 = {
+    "05427948": 17.08 * 2.589988,  # Pheasant Branch at Middleton, WI: USGS contrib_drain_area_va 17.08 mi2 (total 18.3)
+}
+
 # Section 7: static land-use snapshot year for Model A
 STATIC_LANDUSE_YEAR = 2006
 

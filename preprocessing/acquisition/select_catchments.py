@@ -37,7 +37,8 @@ SELECTED = {
                             "Compromise: largest basin selected (1222 km2), weakest land-use signal of the set."),
     "03361850": ("indiana", "Nested inside 03362500. 17 pp developed gain, complete record."),
     "03362000": ("indiana", "Nested inside 03362500. 14 pp developed gain. Compromise: 12% of daily flows estimated "
-                            "(likely winter ice)."),
+                            "(likely winter ice). CAVEAT: runoff-ratio step up after WY2001, possibly part effluent "
+                            "growth; kept because it is in the urbanization direction (see catchment summary)."),
     # ---- Expansion round: clusters with a >= 3-level chain (HR-verified) ----
     # Upper Des Plaines, IL/WI: Russell -> Gurnee -> Des Plaines, plus Buffalo Cr -> Des Plaines.
     "05527800": ("des_plaines", "Chain head: Russell -> Gurnee -> Des Plaines. 12.3 pp developed gain, complete "
