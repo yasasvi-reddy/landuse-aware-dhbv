@@ -3,66 +3,161 @@
 Run date: 2026-11-13. Scripts: `preprocessing/acquisition/`. Raw data: `data/raw/<STAID>/` (gitignored; each
 folder has a sha256 `manifest.json`, copied to `catchments/<STAID>_manifest.json`).
 
-## Selected catchments (22)
+## Selected catchments (20)
 
-The first round selected 8 catchments in 3 clusters; the expansion round (below) added 14. Connectivity is from the
-NHDPlus HR trace (`topology_verification.md`), which agrees with the NLDI flags on all 53 pool gauges it covered.
+Final as of 2026-11-14. The first round selected 8; the expansion round brought it to 22; the data-quality
+resolutions below removed the 3 effluent-dominated Calumet gauges and added Hickory Creek. Connectivity is from
+the NHDPlus HR trace (`topology_verification.md`), which agrees with the NLDI flags on all 53 pool gauges it
+covered.
 
 ### Five counts per cluster (`cluster_metrics.csv`)
 
 | Cluster | 1. Catchments | 2. Directed edges | 3. Multi-level chain (counts as a cluster) | 4. Connected | 5. Nested pairs |
 |---|---|---|---|---|---|
 | des_plaines (IL/WI) | 4 | 3 | **yes**: 05527800 → 05528000 → 05529000 | 4 | 4 |
-| calumet (IL/IN) | 4 | 3 | **yes**: 05536255 → 05536275 → 05536290 | 4 | 4 |
 | indiana | 3 | 2 | no (two tributaries into one outlet) | 3 | 2 |
 | charlotte | 3 | 1 | no | 2 | 1 |
 | root_river (WI) | 2 | 1 | no | 2 | 1 |
 | atlanta | 2 | 0 | no (shared network only) | 0 | 0 |
 | fox_river (IL) | 2 | 0 | no (shared network only) | 0 | 0 |
-| isolated_tx | 1 | 0 | no | 0 | 0 |
-| isolated_wi | 1 | 0 | no | 0 | 0 |
-| **Total** | **22** | **10** | **2 clusters** | **15** | **12** |
+| isolated: calumet (Butterfield Cr), hickory, tx, wi | 4 × 1 | 0 | no | 0 | 0 |
+| **Total** | **20** | **7** | **1 cluster** | **11** | **8** |
 
-Every nested (upstream ⊂ downstream) pair, including transitive ones, is listed in `nested_pairs.csv`. Use it for
-incremental drainage area, and never split a pair across train and test:
+Every nested (upstream ⊂ downstream) pair is in `nested_pairs.csv`. Use it for incremental drainage area, and
+never split a pair across train and test:
 
 - des_plaines: 05527800⊂05528000, 05527800⊂05529000, 05528000⊂05529000, 05528500⊂05529000
-- calumet: 05536255⊂05536275, 05536255⊂05536290, 05536275⊂05536290, 05536195⊂05536290
 - indiana: 03361850⊂03362500, 03362000⊂03362500
 - charlotte: 02146600⊂02146750
 - root_river: 04087220⊂04087240
 
 ### Catchments
 
-| Cluster | STAID | Name | km² | NWIS 1985-2023 (longest gap, % est.) | Developed 1985→2023 | Daymet points |
-|---|---|---|---|---|---|---|
-| charlotte | 02146750 | McAlpine Cr below McMullen | 238 | 1.000 (0 d, 2.0%) | +27.3 pp | 1 |
-| charlotte | 02146600 | McAlpine Cr at Sardis Rd | 100 | 1.000 (0 d, 1.6%) | +20.8 | 1 |
-| charlotte | 02142900 | Long Cr nr Paw Creek | 43 | 0.998 (30 d, 3.8%) | +43.8 | 1 |
-| atlanta | 02334885 | Suwanee Cr | 122 | 1.000 (0 d, 1.4%) | +50.9 | 1 |
-| atlanta | 02337000 | Sweetwater Cr | 618 | 1.000 (0 d, 1.3%) | +24.5 | 6 |
-| indiana | 03362500 | Sugar Cr nr Edinburgh | 1222 | 1.000 (0 d, 5.9%) | +8.5 | 14 |
-| indiana | 03361850 | Buck Cr at Acton | 204 | 1.000 (0 d, 8.1%) | +17.3 | 1 |
-| indiana | 03362000 | Youngs Cr | 260 | 1.000 (0 d, 12.0%) | +14.4 | 1 |
-| des_plaines | 05527800 | Des Plaines R at Russell | 318 | 1.000 (0 d, 12.5%) | +12.3 | 1 |
-| des_plaines | 05528000 | Des Plaines R nr Gurnee | 604 | 1.000 (0 d, 2.3%) | +13.5 | 8 |
-| des_plaines | 05529000 | Des Plaines R nr Des Plaines | 943 | 1.000 (0 d, 6.4%) | +14.9 | 12 |
-| des_plaines | 05528500 | Buffalo Cr nr Wheeling | 58 | 1.000 (1 d, 11.9%) | +9.5 | 1 |
-| calumet | 05536255 | Butterfield Cr at Flossmoor | 60 | 1.000 (0 d, 9.4%) | +15.6 | 1 |
-| calumet | 05536275 | Thorn Cr at Thornton | 268 | 1.000 (0 d, 3.1%) | +10.1 | 1 |
-| calumet | 05536290 | Little Calumet R at South Holland | 558 | 1.000 (0 d, 6.2%) | +8.5 | 6 |
-| calumet | 05536195 | Little Calumet R at Munster | 254 | 1.000 (0 d, 16.1%) | +7.2 | 1 |
-| root_river | 04087220 | Root R nr Franklin | 128 | 1.000 (0 d, 19.1%) | +11.0 | 1 |
-| root_river | 04087240 | Root R at Racine | 491 | 1.000 (0 d, 7.8%) | +9.5 | 1 |
-| fox_river | 05551200 | Ferson Cr nr St. Charles | 134 | 1.000 (0 d, 12.6%) | +27.8 | 1 |
-| fox_river | 05551700 | Blackberry Cr nr Yorkville | 182 | 1.000 (0 d, 10.3%) | +23.8 | 1 |
-| isolated_tx | 08061540 | Rowlett Cr nr Sachse | 311 | 1.000 (0 d, 0.7%) | +46.5 | 1 |
-| isolated_wi | 05427948 | Pheasant Branch at Middleton | 47 | 1.000 (0 d, 1.6%) | +24.4 | 1 |
+| Cluster | STAID | Name | km² | NWIS any value / measured-only (1985-2023) | % estimated | Effluent % of mean flow | Developed 1985→2023 | Daymet pts |
+|---|---|---|---|---|---|---|---|---|
+| charlotte | 02146750 | Mcalpine Cr Below Mcmullen Cr Nr P | 238 | 1.000 / **0.980** | 2.0 | 0.0 | +27.3 pp | 1 |
+| charlotte | 02146600 | Mcalpine Cr At Sardis Road Near Ch | 100 | 1.000 / **0.984** | 1.6 | 0.0 | +20.8 pp | 1 |
+| charlotte | 02142900 | Long Creek Near Paw Creek, Nc | 43 | 0.998 / **0.960** | 3.8 | 0.0 | +43.8 pp | 1 |
+| atlanta | 02334885 | Suwanee Creek At Suwanee, Ga | 122 | 1.000 / **0.986** | 1.4 | 3.2 | +50.9 pp | 1 |
+| atlanta | 02337000 | Sweetwater Creek Near Austell, Ga | 618 | 1.000 / **0.987** | 1.3 | 0.4 | +24.5 pp | 6 |
+| indiana | 03362500 | Sugar Creek Near Edinburgh, In | 1222 | 1.000 / **0.941** | 5.9 | 3.5 | +8.5 pp | 14 |
+| indiana | 03361850 | Buck Creek At Acton, Ind. | 204 | 1.000 / **0.919** | 8.1 | 2.3 | +17.3 pp | 1 |
+| indiana | 03362000 | Youngs Creek Near Edinburgh Ind | 260 | 1.000 / **0.880** | 12.0 | 5.0 | +14.4 pp | 1 |
+| des_plaines | 05527800 | Des Plaines River At Russell, Il | 318 | 1.000 / **0.875** | 12.5 | 0.0 | +12.3 pp | 1 |
+| des_plaines | 05528000 | Des Plaines River Near Gurnee, Il | 604 | 1.000 / **0.977** | 2.3 | 9.1 | +13.5 pp | 8 |
+| des_plaines | 05529000 | Des Plaines River Near Des Plaines | 943 | 1.000 / **0.936** | 6.4 | **11.8** (disclosed) | +14.9 pp | 12 |
+| des_plaines | 05528500 | Buffalo Creek Near Wheeling, Il | 58 | 1.000 / **0.881** | 11.9 | 0.0 | +9.5 pp | 1 |
+| isolated_calumet | 05536255 | Butterfield Creek At Flossmoor, Il | 60 | 1.000 / **0.906** | 9.4 | 0.0 | +15.6 pp | 1 |
+| root_river | 04087220 | Root River Near Franklin, Wi | 128 | 1.000 / **0.809** | 19.1 | 0.0 | +11.0 pp | 1 |
+| root_river | 04087240 | Root River At Racine, Wi | 491 | 1.000 / **0.922** | 7.8 | 0.0 | +9.5 pp | 1 |
+| fox_river | 05551200 | Ferson Creek Near St. Charles, Il | 134 | 1.000 / **0.874** | 12.6 | 0.4 | +27.8 pp | 1 |
+| fox_river | 05551700 | Blackberry Creek Near Yorkville, I | 182 | 1.000 / **0.897** | 10.3 | 5.3 | +23.8 pp | 1 |
+| isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | 0.0 | +46.5 pp | 1 |
+| isolated_wi | 05427948 | Pheasant Branch At Middleton, Wi | 47 | 1.000 / **0.984** | 1.6 | 0.0 | +24.4 pp | 1 |
+| isolated_hickory | 05539000 | Hickory Creek At Joliet, Il | 279 | 1.000 / **0.878** | 12.2 | **11.2** (disclosed) | +27.7 pp | 1 |
 
-All 22 have 39 of 39 Annual NLCD years with full basin coverage, and complete 1980-2023 Daymet forcing.
-Per-catchment detail is in `catchments/<STAID>.md`. Structured connectivity is in `selected_catchments.csv`
-(`nested_upstream_selected`, `nested_downstream_selected`, `hr_downstream_selected`,
-`shared_network_selected`).
+- **"Measured-only"** excludes USGS-estimated days and is the figure that reflects real data availability. The
+  "any value" figure is what earlier versions of this README reported as completeness.
+- **Effluent** is wastewater as a share of mean streamflow, 2010-2023 (see the data-quality resolutions below).
+- All 20 have 39 of 39 Annual NLCD years with full basin coverage, and complete 1980-2023 Daymet forcing.
+- Per-catchment detail is in `catchments/<STAID>.md`, and all of these columns are in `selected_catchments.csv`.
+- The removed Calumet catchments' docs are in `catchments/rejected/`, and their raw data in `data/raw/_rejected/`.
+
+## Data-quality resolutions (2026-11-14)
+
+### 1. Wastewater effluent, measured volumetrically
+
+**Method.** The earlier screen used GAGES-II `NPDES_MAJ_DENS` (major dischargers per 100 km²). That counts
+plants, not volume. It's replaced by effluent as a percentage of mean streamflow (`effluent_fraction.py`):
+
+1. Find NPDES permits in each basin (EPA ECHO facility search, point-in-polygon).
+2. Take each plant's monthly-average effluent flow (parameter 50050, "Effluent Gross", MO AVG) from its Discharge
+   Monitoring Reports, 2010-2023. DMRs start around 2009.
+3. Sum across plants (main outfall only) and divide by NWIS mean flow over the same years.
+
+**Rule:**
+
+- **> 15%**: rejected. Effluent is a first-order driver of flow.
+- **10-15%**: accepted, with the share disclosed.
+- **< 10%**: accepted.
+
+**Attribution check.** Plants are located by facility address, which can differ from where they discharge. Every
+material plant was checked against its permitted receiving water (ECHO Detailed Facility Report), and a basin
+whose effluent would exceed measured flow in dry months is flagged automatically. Three misattributions were found
+and are excluded in code (`MISATTRIBUTED`):
+
+| Basin | Plant excluded | Reason |
+|---|---|---|
+| Suwanee Cr | Gwinnett County F. Wayne Hill WRC | discharges outside the basin; would have made effluent 70% of flow |
+| Kress Cr | West Chicago, St. Charles Westside | discharge to the W Br DuPage and Mill Creek |
+| Hickory Cr | Joliet Eastside STP | discharges to the Des Plaines R |
+
+**DuPage result: the rejection stands on the correct metric.**
+
+| Gauge | Effluent % of mean flow | Median month | Driest 10% of months |
+|---|---|---|---|
+| DuPage R at Shorewood (17 plants) | **27.4%** | 32% | 76% |
+| W Br DuPage nr Naperville | **25.5%** | 31% | 83% |
+| W Br DuPage nr Warrenville | **33.3%** | 41% | 107% |
+| Kress Cr | ~0% after attribution correction | | |
+
+- **The main DuPage gauges are about double the 15% bound.** The largest plants (Naperville Springbrook, Glenbard,
+  Woodridge-Greene Valley, Downers Grove) all discharge into the DuPage, so this doesn't hinge on attribution.
+- **Warrenville's dry-month share above 100%** suggests one or two plants near it discharge just below the gauge.
+  Even so, Naperville and Shorewood are well above 15% with or without them.
+- **Kress Cr is now clean** but would be an unconnected basin inside the rejected chain. It's eligible as an
+  isolated addition, but not added.
+
+**Consequences for the rest of the selection:**
+
+| Change | Gauges | Why |
+|---|---|---|
+| **Removed** | Calumet chain: Thorn Cr at Thornton 20.3%, Little Calumet at South Holland 21.3%, at Munster 26.6% | Thorn Creek Basin SD, Schererville and Dyer plants; also quarry dewatering at Thornton |
+| Kept, now unconnected | Butterfield Cr (0%) | no effluent of its own |
+| **Added** | Hickory Cr (11.2%, disclosed) | was rejected only on the density proxy; passes the volumetric rule |
+| Disclosed | Des Plaines R nr Des Plaines (11.8%; 16% in the median month) | in the 10-15% band |
+| Rejection confirmed | Thorn Cr at Glenwood 42.8%, Indian Cr KS 34.5% | over 15% |
+| Not added | Deer Cr 11.9% | unconnected, +9.9 pp, 15% estimated flows |
+| Still proxy-based | North Branch Chicago chain | not re-run volumetrically; it also fails on overlap and area |
+
+**Limitations:**
+
+- DMR history covers 2010-2023 only, so effluent shares in the 1980s-90s can't be measured this way. They were
+  probably lower for growing suburbs, which means effluent also trends upward with development.
+- Des Plaines R nr Des Plaines and Hickory Cr need this called out in the write-up.
+- Three small Root River permits had no DMRs available from ECHO. Their last-year average flow (0.9 MGD
+  combined) was used, which is under 1% of flow at Racine.
+
+### 2. USGS-estimated daily flows
+
+**The earlier completeness figures counted estimated days as present.** Any day with a numeric value counted,
+including qualifier `A:e` (approved, estimated). Measured-only completeness is now reported next to it for every
+catchment (table above):
+
+| Gauge group | Measured-only completeness, 1985-2023 |
+|---|---|
+| Root R nr Franklin (lowest) | 0.809 |
+| Ferson, Des Plaines at Russell, Hickory, Youngs, Buffalo, Blackberry | 0.87-0.90 |
+| Charlotte, Atlanta, Rowlett, Pheasant Branch | 0.96-0.99 |
+
+The estimated days are mostly December-March (up to 99% of a gauge's estimated days), i.e. ice-affected flow.
+
+**Decision: mask estimated days.** They are treated as missing in both training and evaluation, never as ground
+truth.
+
+- **Why:** estimated values are USGS hydrographer reconstructions (interpolation, regression on nearby gauges),
+  not measurements. Training on them would partly teach the model the USGS estimation method. That matters most
+  in exactly the cold-season periods where HBV's snow and soil parameters are being identified.
+- **Cost:**
+  - Less winter data for the northern gauges (up to 19% of days at Root R nr Franklin). Winter performance will be
+    evaluated on fewer days, which needs disclosing per catchment.
+  - Masking can bias metrics toward non-winter conditions; Phase 6 should report seasonal metrics.
+- **Implementation:**
+  - `common.load_nwis()` returns `q_cfs`, the qualifier, an `estimated` flag and `q_cfs_measured` (NaN on
+    estimated days). Phase 2 builds the training target from `q_cfs_measured`.
+  - dMG's losses (`RmseCombLoss`, `NseBatchLoss`, `KgeBatchLoss`) already drop NaN targets
+    (`mask = ~torch.isnan(target)`), so no model-side change is needed.
+  - The raw estimated values stay on disk, flagged, for an optional sensitivity run.
 
 ## Expansion round (Part 2, 2026-11-13)
 
@@ -70,41 +165,51 @@ Every addition passed the same rules (encoded in `select_catchments.py`):
 
 1. overlap completeness ≥ 0.95;
 2. NLDI or NHDPlus HR basin area within 10% of GAGES-II (at least one independent delineation agrees);
-3. major NPDES dischargers ≤ 1.0 per 100 km² (wastewater effluent grows with population and confounds land-use
-   effects; 1.0 sits just above Suwanee Creek's 0.82, accepted in round 1);
+3. wastewater effluent ≤ 15% of mean flow, with 10-15% disclosed. This was originally a proxy of ≤ 1.0 major
+   dischargers per 100 km², replaced on 2026-11-14 (see above);
 4. connectivity from the HR trace.
 
-Only 5 nested groups in the 186-gauge pool contain a chain of 3 or more levels: Upper Des Plaines, Calumet/Thorn,
-North Branch Chicago, DuPage, and Reedy Creek FL. Only the first two keep a 3-level chain after the rules above.
+**Chains.** Only 5 nested groups in the 186-gauge pool contain a chain of 3 or more levels: Upper Des Plaines,
+Calumet/Thorn, North Branch Chicago, DuPage, and Reedy Creek FL. **Only Upper Des Plaines keeps a 3-level chain**
+under the final rules:
+
+| Chain | Result |
+|---|---|
+| Calumet | lost to effluent on 2026-11-14 |
+| DuPage | effluent |
+| North Branch Chicago | overlap, area and change |
+| Reedy Creek FL | overlap and area |
+
 None of the three round-1 clusters has a chain, and no pool gauge extends one: the HR trace over all pool gauges in
 their HU4s found no further relations. They're kept for Models A/B/C but don't count toward the cluster total.
 
-Connected additions came first (Des Plaines, Calumet, then the Root River pair). Four unconnected basins with strong
-land-use signals and clean records were then added (Ferson and Blackberry Creeks, Rowlett Creek, Pheasant Branch).
-Data quality had not dropped off by 22, but the remaining candidates were either effluent-affected, lower-signal,
-or more isolated basins that wouldn't add connectivity, so I stopped there.
+**Order of additions.** Connected additions came first (Des Plaines, then the Root River pair). Unconnected basins
+with strong land-use signals and clean records were then added: Ferson and Blackberry Creeks, Rowlett Creek,
+Pheasant Branch, and Hickory Creek (2026-11-14).
 
-### Rejected in the expansion round (`rejected_candidates.csv`)
+### Rejected candidates (`rejected_candidates.csv`)
 
 | Candidate | Reason |
 |---|---|
-| DuPage chain (05540060 → 05540095 → 05540130 → 05540500) | NPDES 2.0-2.95 on all but Kress Cr; Kress Cr alone would sit isolated inside rejected basins |
-| North Branch Chicago chain (05535000 → 05535070 → 05536000 → 05536105) | Highland Park NPDES 1.94; Albany Ave 69% overlap; Lake Forest fails both area checks (NLDI 1.80, HR 1.63). The leftover Deerfield → Niles pair has little change (~82% developed by 1985) |
-| Reedy Creek FL chain | No gauge passes both overlap and area checks |
-| 05536215 Thorn Cr at Glenwood, 05536235 Deer Cr | NPDES 1.54 and 1.68 (they would otherwise extend the Calumet cluster) |
+| DuPage chain (05540060 → 05540095 → 05540130 → 05540500) | effluent 25-33% of mean flow; Kress Cr is clean but would sit unconnected inside the rejected chain |
+| Calumet chain (05536275, 05536290, 05536195) | effluent 20-27% of mean flow (removed 2026-11-14) |
+| 05536215 Thorn Cr at Glenwood | effluent 43% |
+| 06893300 Indian Cr KS | effluent 35% |
+| 05536235 Deer Cr | effluent 12% passes, but unconnected, weak signal (+9.9 pp), 15% estimated flows |
+| North Branch Chicago chain (05535000 → 05535070 → 05536000 → 05536105) | Albany Ave 69% overlap; Lake Forest fails both area checks (NLDI 1.80, HR 1.63); ~82% developed by 1985; Highland Park NPDES density 1.94 (not re-run volumetrically) |
+| Reedy Creek FL chain | no gauge passes both overlap and area checks |
 | 05527950 Mill Cr | 88% overlap (1,734-day gap); also fails both area checks |
 | 04087030 / 04087120 Menomonee River pair | 17-21% estimated flows, modest change (7-11 pp); Root River pair preferred |
 | 08181480 Leon Cr TX (rank 7) | crosses the Edwards Aquifer recharge zone (losing stream), poorly suited to HBV |
-| 05539000 Hickory Cr IL, 06893300 Indian Cr KS | NPDES 1.43 and 1.46 |
 
 ### Compromises in the expansion
 
-- **Chicago clusters were already heavily developed by 1985** (34-68% for Des Plaines and Calumet). Their 1985-2023
-  change (7-16 pp) is smaller than Charlotte's or Atlanta's.
-- **Several gauges have many estimated daily flows** (winter ice): Root R nr Franklin 19%, Little Calumet at
-  Munster 16%, Des Plaines at Russell 12.5%, Ferson 12.6%, Buffalo 11.9%.
-- **HR and NLDI disagree on some Chicago areas** (HR ratio 0.75-0.87 for Munster, South Holland and Buffalo; NLDI
-  0.96-1.02). Flat urban drainage is hard to delineate. The NLDI basins we use agree with GAGES-II.
+- **Chicago-area basins were already developed by 1985** (34-68% for Des Plaines). Their 1985-2023 change
+  (9.5-15 pp) is smaller than Charlotte's or Atlanta's.
+- **Several gauges have many estimated daily flows** (winter ice). These are masked in training; see the
+  data-quality resolutions above.
+- **HR and NLDI disagree on some flat Chicago areas** (Buffalo Cr: HR 0.87, NLDI 1.02). The NLDI basins we use
+  agree with GAGES-II.
 - **Rowlett Cr and Pheasant Branch weren't HR-traced.** Their HU4s (1203, 0709) contain no other selected gauge, so
   their isolation is from NLDI, which matched HR on every relation tested.
 - **Daymet forcing for basins over 500 km² is a multi-point mean** (6-14 points). The grid yields at least
@@ -150,9 +255,12 @@ or more isolated basins that wouldn't add connectivity, so I stopped there.
      deliberately loose (one Chicago-area group has 26 members); `nested` is the strong one.
 5. **Selection** (`select_catchments.py`, which also writes `rejected_candidates.csv` with reasons): nested sets
    were preferred where data were clean; the other criteria were strong 1985-2023 land-use change, minimal
-   wastewater-effluent influence (GAGES-II `NPDES_MAJ_DENS`), and NLDI/GAGES-II area agreement.
+   wastewater-effluent influence (GAGES-II `NPDES_MAJ_DENS` in round 1, since replaced by volumetric effluent
+   share; see the data-quality resolutions), and NLDI/GAGES-II area agreement.
 
-## Trade-offs and compromises
+## Trade-offs and compromises (round 1)
+
+These are the round-1 notes. The effluent statements were revised on 2026-11-14 (see the data-quality resolutions).
 
 - **Connectivity vs. data quality.** The largest nested sets were the Chicago-area DuPage, Des Plaines, Little
   Calumet and North Branch Chicago systems, plus Reedy Creek in Florida. They were rejected for wastewater
@@ -162,11 +270,12 @@ or more isolated basins that wouldn't add connectivity, so I stopped there.
 - **Atlanta is connected only through the shared network, not nested.** Suwanee Creek has the strongest
   land-use signal in the whole pool (+51 pp). It and Sweetwater Creek both drain to the Chattahoochee, but
   neither lies inside the other.
-- **Suwanee Creek has a major NPDES discharger in its basin** (density 0.82 per 100 km²). It was kept for its
-  signal; it should be checked in Phase 6 if its results stand out.
+- **Suwanee Creek's flagged NPDES discharger turned out to be misattributed.** The density was 0.82 per 100 km²,
+  but the large Gwinnett County plant discharges outside the basin. Measured effluent from the plant that does
+  discharge to the creek (Buford Southside) is 3.2% of mean flow.
 - **Indiana cluster:** Sugar Creek (1222 km²) has the weakest change of the set (+8.5 pp) and is the largest
   basin. It's kept because it nests both tributaries. Youngs Creek has 12% estimated daily flows (winter ice).
-  Small NPDES densities (0.16-0.49).
+  Effluent 2.3-5.0% of mean flow.
 - **Long Creek (02142900)** has one 30-day NWIS gap.
 - **Rowlett Creek TX (+46.5 pp)** was not selected. None of its network partners pass the data checks, so it
   would have been an unconnected singleton from a fourth region.
