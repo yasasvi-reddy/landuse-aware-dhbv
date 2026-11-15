@@ -23,7 +23,8 @@ SELECTED = {
                               "no major NPDES dischargers in basin."),
     "02146600": ("charlotte", "Nested inside 02146750 (excluded from the main comparison). 21 pp developed gain, "
                               "complete record. CAVEAT: smaller, non-significant runoff-ratio decline after WY1998 "
-                              "(0.34 -> 0.31, Pettitt p = 0.11); records rated 'good'. See docs/phase3/charlotte/."),
+                              "(0.34 -> 0.31, Pettitt p = 0.11); records rated 'good' (WDR 2002) but 'fair' (WDR 2005). "
+                              "See docs/phase3/charlotte/."),
     "02142900": ("charlotte", "Shared Catawba network with the McAlpine pair. Largest developed gain in the cluster "
                               "(44 pp). Compromise: one 30-day gap in NWIS record."),
     # Atlanta, GA (Chattahoochee): two tributaries joining the Chattahoochee, strongest change in the whole pool.

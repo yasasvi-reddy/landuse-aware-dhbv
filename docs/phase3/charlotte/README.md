@@ -5,7 +5,7 @@
 | Catchment | Decision |
 |---|---|
 | 02146750 | **excluded from the main comparison**, reported separately like Rowlett |
-| 02146600 (Sardis) | kept, with a disclosed caveat |
+| 02146600 (Sardis) | kept, with a disclosed caveat (records rated "good" in WDR 2002, "fair" in WDR 2005) |
 | 02142900 (Long Cr) | kept as a normal member |
 
 Main comparison set: **19 catchments**.
@@ -51,7 +51,8 @@ as a potential confound before any model comparison.
   735 ft upstream from effluent outfall."
 - **Gauge:** concrete control. The datum was lowered by 1 ft on **Oct. 1, 1977** (516.51 → 515.51 ft NAVD88).
 - **USGS remarks:** "Records **fair**. Records for periods of heavy overbank flow may be affected by variable
-  backwater not adequately defined." Sardis Rd's records are rated "good".
+  backwater not adequately defined." Sardis Rd's records are rated "good" in WDR 2002 but "fair" in WDR 2005 (corrected 2026-11-15; the first
+  version of this note said only "good").
 
 **No relocation or datum change around 1998 is documented** in the 2002 report. The 2004 report page could not be
 retrieved.

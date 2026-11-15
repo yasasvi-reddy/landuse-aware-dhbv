@@ -34,8 +34,8 @@ RISK_NOTES = {
     ],
     "02146600": [
         "**Disclosed caveat.** A smaller runoff-ratio decline after WY1998 (0.34 -> 0.31), not statistically "
-        "significant (Pettitt p = 0.11, Mann-Kendall p = 0.19). Records rated 'good', with a stable "
-        "stage-discharge relation. Kept in the main comparison. See docs/phase3/charlotte/.",
+        "significant (Pettitt p = 0.11, Mann-Kendall p = 0.19). Records rated 'good' in WDR 2002 but 'fair' in "
+        "WDR 2005; the stage-discharge relation is stable. Kept in the main comparison. See docs/phase3/charlotte/.",
     ],
     "08061540": [
         "**Unverified assumption, real risk to land-use attribution.** Rowlett Creek's flow includes water imported "
