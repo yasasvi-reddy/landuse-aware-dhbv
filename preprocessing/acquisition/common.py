@@ -41,6 +41,12 @@ def get(url, params=None, timeout=120, retries=4):
             r = _session.get(url, params=params, timeout=timeout)
             if r.status_code == 404:
                 return r
+            if r.status_code == 429:  # rate limited: honour Retry-After, else back off for at least 30 s
+                wait = float(r.headers.get("Retry-After") or 30 * (attempt + 1))
+                if attempt == retries - 1:
+                    r.raise_for_status()
+                time.sleep(wait)
+                continue
             r.raise_for_status()
             return r
         except requests.RequestException:

@@ -10,7 +10,7 @@ For each gauge:
      (skipped_permits_flow_mgd) so the cut is visible.
   3. Measured effluent flow from Discharge Monitoring Reports (ECHO effluent download), parameter 50050 "Flow, in
      conduit or thru treatment plant", monitoring location "Effluent Gross", statistical base "MO AVG" (monthly
-     average, MGD). Per permit, only the main outfall (the one with the largest mean flow) is counted. Secondary
+     average, MGD; Texas reports the same quantity as "DAILY AV"). Per permit, only the main outfall (the one with the largest mean flow) is counted. Secondary
      outfalls are mostly excess-flow/CSO outfalls whose monthly averages cover discharge days only and would
      overstate volume; their flow is reported separately (secondary_outfall_mgd) for transparency.
   4. Monthly basin effluent = sum over permits. A permit's missing months are filled with its own mean over the
@@ -31,7 +31,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from common import CACHE, DOCS, RAW, cached_text, get
+from common import CACHE, DOCS, RAW, cached_text, get, load_nwis
 
 ECHO_FAC = "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities"
 ECHO_DL = "https://echodata.epa.gov/echo/cwa_rest_services.get_download"
@@ -40,6 +40,26 @@ WINDOW = ("2010-01-01", "2023-12-31")
 MGD_TO_CFS = 1.547229
 QCOLS = "1,2,26,27,28,29,30,53,56,62,150"
 MIN_PERMIT_MGD = 0.05
+MONTHLY_MEAN_BASES = ("MO AVG", "DAILY AV", "30DA AVG")  # TX: DAILY AV, NC: 30DA AVG
+
+# Plants that discharge into a basin but whose ECHO facility point is outside it (wrong/merged FRS location), found
+# by the receiving-water scan (scan_missed_plants) and confirmed by review. {gauge: {npdes_id: reason}}.
+MISSED = {
+    "08061540": {"TX0047911": "NTMWD Rowlett Creek Regional WWTP, 1600 Los Rios Blvd, Plano (Census geocode inside "
+                              "the basin, 3.1 km from its edge, upstream of the gauge). ECHO's facility record "
+                              "carries the Wilson Creek RWWTP location, so the point-in-polygon search missed it"},
+}
+
+# Scan hits reviewed and NOT added (kept here so the review is reproducible):
+#   05528000 / 05529000, IL0030244 NSWRD Waukegan WRF: outfall 001 (Des Plaines R per permit) averages ~20 MGD
+#     (31 cfs) 2010-2023. With it, effluent upstream of Gurnee (~53 cfs) and Des Plaines (~87 cfs) would exceed
+#     those gauges' 1st-percentile flows (26 and 50 cfs), so it cannot discharge above either gauge.
+#   05528000: Libertyville, Mundelein, New Century, Diamond-Sylvan Lake discharge below the Gurnee gauge and are
+#     already counted (inside the polygon) for Des Plaines nr Des Plaines.
+#   02146600: Charlotte Water McAlpine Creek WWMF is downstream of both McAlpine gauges (see MISATTRIBUTED).
+#   02337000: GA0047201 Sweetwater Creek WPCP, 1.8 MGD: location vs gauge unresolved; <= 0.9% of mean flow.
+#   02142900: NC0086002 groundwater remediation system: negligible volume.
+#   08061540: TX0024686 City of Garland Rowlett Creek WWTP discharges below the gauge (toward Lake Ray Hubbard).
 
 # Plants whose facility point falls inside a basin but whose permitted receiving water is outside it (ECHO DFR
 # ICISWaterBodyNames / discharge HUC12), confirmed by review. {gauge: {npdes_id: reason}}. Exclusion is per gauge.
@@ -50,6 +70,9 @@ MISATTRIBUTED = {
                  "IL0026808": "St. Charles Westside WWTF discharges to Mill Creek (Fox River basin)"},
     "05539000": {"IL0022519": "Joliet Eastside STP discharges to the Des Plaines River, not Hickory Cr; with it, "
                               "effluent would exceed measured flow in dry months (163%)"},
+    "02146750": {"NC0024970": "Charlotte Water McAlpine Creek WWMF (facility point 320 m from the gauge): its "
+                              "outfall must be downstream, since gauge flow 2010-2023 has a median of 29 cfs and is "
+                              "below the plant's own minimum monthly output (34 MGD = 53 cfs) on most days"},
 }
 WORKERS = 4
 
@@ -96,8 +119,13 @@ def _dmr_monthly_flow(npdes_id):
     if not text.strip() or not text.startswith("activity_id"):
         return {}
     d = pd.read_csv(io.StringIO(text), dtype=str)
-    d = d[(d.monitoring_location_desc == "Effluent Gross") & (d.statistical_base_short_desc == "MO AVG")
-          & (d.dmr_unit_desc == "MGD")]
+    # Monthly average flow is reported as "MO AVG" by most states but "DAILY AV" (average daily flow over the
+    # month) by Texas and "30DA AVG" by North Carolina; all are the monthly mean. Use MO AVG where a permit reports
+    # several.
+    d = d[(d.monitoring_location_desc == "Effluent Gross") & (d.dmr_unit_desc == "MGD")
+          & d.statistical_base_short_desc.isin(MONTHLY_MEAN_BASES)]
+    if d.statistical_base_short_desc.nunique() > 1:
+        d = d[d.statistical_base_short_desc == MONTHLY_MEAN_BASES[0]]
     d["value"] = pd.to_numeric(d.dmr_value_nmbr, errors="coerce")
     d["month"] = pd.to_datetime(d.monitoring_period_end_date, format="%m/%d/%Y").dt.to_period("M")
     d = d.dropna(subset=["value"])
@@ -133,12 +161,18 @@ def effluent_fraction(staid):
     months = pd.period_range(WINDOW[0], WINDOW[1], freq="M")
     total = pd.Series(0.0, index=months)
     plants, secondary = [], 0.0
+    q_p25 = float(load_nwis(staid).q_cfs.loc[WINDOW[0]:WINDOW[1]].dropna().quantile(0.25))
     flow = pd.concat([pd.to_numeric(perms.get(c), errors="coerce") for c in
                       ("CWPTotalDesignFlowNmbr", "CWPActualAverageFlowNmbr")], axis=1).max(axis=1)
     relevant = (perms.CWPFacilityTypeIndicator == "POTW") | (perms.CWPMajorMinorStatusFlag == "M") | \
         (flow >= MIN_PERMIT_MGD)
     skipped_mgd = float(flow[~relevant].fillna(0).sum())
     perms = perms[relevant]
+    for pid, why in MISSED.get(staid, {}).items():  # add confirmed plants whose ECHO location is wrong
+        if pid not in set(perms.SourceID):
+            perms = pd.concat([perms, pd.DataFrame([{"SourceID": pid, "CWPName": why.split(",")[0],
+                                                     "CWPFacilityTypeIndicator": "POTW",
+                                                     "CWPMajorMinorStatusFlag": "M"}])], ignore_index=True)
     with ThreadPoolExecutor(WORKERS) as ex:
         dmrs = dict(zip(perms.SourceID, ex.map(dmr_monthly_flow, perms.SourceID)))
     unavailable, excluded = [], []
@@ -163,8 +197,11 @@ def effluent_fraction(staid):
         total += series.fillna(series.mean())
         secondary += sum(v for o, v in means.items() if o != main)
         water, huc12 = receiving_water(p.SourceID)
+        plant_cfs = float(series.median() * MGD_TO_CFS)
+        implausible = plant_cfs > q_p25  # a plant upstream of the gauge cannot exceed its low flows most days
         plants.append({"npdes_id": p.SourceID, "name": p.CWPName, "type": p.CWPFacilityTypeIndicator,
                        "receiving_water": water, "discharge_huc12": huc12,
+                       "implausible_upstream": bool(implausible),
                        "major": p.CWPMajorMinorStatusFlag, "mean_mgd": round(float(series.mean()), 3),
                        "dmr_month_coverage": round(float(coverage), 2)})
     q_mean, q_month = nwis_monthly_cfs(staid)
@@ -175,8 +212,11 @@ def effluent_fraction(staid):
     dry_pct = float(frac_month.reindex(dry_months).mean() * 100) if len(frac_month) else 0.0
     return {
         "STAID": staid,
-        "attribution_check": "effluent exceeds streamflow in dry months: check plant attribution" if dry_pct > 100
-        else "",
+        "attribution_check": "; ".join(x for x in [
+            "effluent exceeds streamflow in dry months: check plant attribution" if dry_pct > 100 else "",
+            "plant(s) larger than the gauge's 25th-percentile flow: "
+            + ",".join(p["npdes_id"] for p in plants if p["implausible_upstream"])
+            if any(p["implausible_upstream"] for p in plants) else ""] if x),
         "n_permits_dmr_checked": len(perms),
         "skipped_permits_flow_mgd": round(skipped_mgd, 3),
         "n_permits_with_flow_dmrs": len(plants),
@@ -189,6 +229,7 @@ def effluent_fraction(staid):
         "secondary_outfall_mgd": round(secondary, 2),
         "dmr_unavailable": "; ".join(unavailable),
         "excluded_misattributed": "; ".join(excluded),
+        "added_missed": "; ".join(f"{k}: {v}" for k, v in MISSED.get(staid, {}).items()),
         "plants": plants,
     }
 
