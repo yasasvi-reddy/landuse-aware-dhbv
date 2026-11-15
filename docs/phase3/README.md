@@ -87,3 +87,17 @@ gaps run both ways (median −0.02), reflecting differences between climate peri
 - **Static parameters come from the last step of each window,** as dMG and dPLHBV do, so even Model A's "static"
   HBV parameters vary between water years with the weather-driven LSTM state. FC and K0 vary daily
   (`parameter_check.csv`: FC's time standard deviation 14-108 mm across catchments).
+
+## Separately reported cases (excluded from the main comparison)
+
+Model A metrics come from run1, which was trained on the 20-catchment set that included 02146750 and 05427948 but
+not Rowlett Cr. The multi-seed runs use the 18-catchment main set and do not train on these three.
+
+| STAID | Catchment | Reason excluded | NSE train | NSE test | KGE test | β test | RMSE test |
+|---|---|---|---|---|---|---|---|
+| 08061540 | Rowlett Cr TX | imported-water confound | n/a | n/a | n/a | n/a | n/a |
+| 02146750 | McAlpine Cr below McMullen NC | gauge step change after WY1998 | 0.60 | 0.61 | 0.53 | 1.43 | 1.88 |
+| 05427948 | Pheasant Branch WI | water balance cannot close | 0.48 | 0.44 | 0.48 | 0.86 | 1.16 |
+
+Rowlett Cr was excluded before Model A was first trained, so it has no Model A metrics yet. It can be evaluated
+with a model trained on the main set, as an out-of-sample catchment.

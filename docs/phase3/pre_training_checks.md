@@ -170,3 +170,12 @@ Share of component-days within 2% of a bound, and share of days on which the mea
 **Other drainage-area discrepancies (flagged, not acted on):** NWIS total area vs GAGES-II differs for Youngs Cr
 (277.1 km² vs 260.4 km², +6%) and Buffalo Cr (50.8 km² vs 58.1 km², -13%; NHDPlus HR agrees with NWIS). Their mm-runoff may be biased by the
 same percentage.
+
+### Pheasant Branch: decision (2026-11-15)
+
+**Excluded from the main comparison; reported separately.**
+
+- **Rule, applied to all catchments:** a catchment is excluded if, after any verifiable drainage-area correction,
+  its training-period P − Q exceeds ~90% of PET. Its streamflow target is then not reconcilable with the forcing.
+- **Pheasant Branch:** 93% of PET (Fu ω 8.0). Every other main-set catchment is at 56-74%.
+- **Main comparison set: 18 catchments.**

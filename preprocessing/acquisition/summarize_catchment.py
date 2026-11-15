@@ -43,6 +43,9 @@ RISK_NOTES = {
         "usual 1.5-4. Reaching omega = 4 would need an effective contributing area of about 24 km2, roughly half the "
         "published one. Likely causes: glacial, internally drained depressions beyond the published non-contributing "
         "area, and/or groundwater leaving the basin. Not verified.",
+        "",
+        "**Decision (2026-11-15): excluded from the primary Model A/B/C comparison and reported separately.** Rule: "
+        "excluded if training-period P - Q exceeds ~90% of PET after any verifiable area correction.",
     ],
     "02146750": [
         "**Excluded from the primary Model A/B/C comparison (decision 2026-11-15); reported separately.** The annual "

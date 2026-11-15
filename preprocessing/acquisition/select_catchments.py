@@ -74,7 +74,14 @@ SELECTED = {
 }
 
 # Selected catchments kept in the dataset but excluded from the primary A/B/C comparison, reported separately.
+# Water-balance exclusion rule (2026-11-15): a catchment is excluded from the main comparison if, after any verifiable
+# drainage-area correction, its training-period P - Q exceeds ~90% of PET, i.e. the streamflow target cannot be
+# reconciled with the forcing (docs/phase3/pre_training_checks.md).
 EXCLUDED_FROM_MAIN = {
+    "05427948": "Water balance cannot close (decision 2026-11-15): after the USGS contributing-area correction "
+                "(44.2 km2), training-period P - Q = 856 mm = 93% of PET (Fu omega 8.0); reaching omega = 4 would need "
+                "~24 km2 effective area, half the published contributing area. The streamflow target is not "
+                "reconcilable with the forcing. Reported as a separate case.",
     "02146750": "Unexplained step change in the gauge record (decision 2026-11-15, docs/phase3/charlotte/): annual "
                 "runoff ratio 0.43 -> 0.32 after WY1998 (Pettitt p < 0.001) at flat precipitation, confined to the "
                 "138 km2 incremental area below 02146600, uniform across flow quantiles, not shared by the nested or "

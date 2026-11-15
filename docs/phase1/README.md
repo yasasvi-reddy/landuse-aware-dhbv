@@ -3,14 +3,15 @@
 Run date: 2026-11-13. Scripts: `preprocessing/acquisition/`. Raw data: `data/raw/<STAID>/` (gitignored; each
 folder has a sha256 `manifest.json`, copied to `catchments/<STAID>_manifest.json`).
 
-## Selected catchments (21; 19 in the main comparison)
+## Selected catchments (21; 18 in the main comparison)
 
-Two catchments are kept as separately reported cases and excluded from the primary A/B/C comparison:
+Three catchments are kept as separately reported cases and excluded from the primary A/B/C comparison:
 
 | Catchment | Reason | Details |
 |---|---|---|
 | **Rowlett Cr (08061540)** | imported-water confound | section 3 below |
 | **McAlpine Cr below McMullen Cr (02146750)** | unexplained step change in the gauge record after WY1998 | decision 2026-11-15, evidence in `docs/phase3/charlotte/` |
+| **Pheasant Branch (05427948)** | water balance cannot close: P − Q = 93% of PET after the contributing-area correction | decision 2026-11-15, `docs/phase3/pre_training_checks.md` |
 
 McAlpine Cr at Sardis Rd (02146600) stays in, with a disclosed caveat (a smaller, non-significant decline).
 
@@ -33,10 +34,10 @@ pool gauges it covered.
 | charlotte | 2 | 0 | no (its only edge went to the excluded 02146750) | 0 | 0 |
 | atlanta | 2 | 0 | no (shared network only) | 0 | 0 |
 | fox_river (IL) | 2 | 0 | no (shared network only) | 0 | 0 |
-| isolated: calumet (Butterfield Cr), hickory, kress, wi | 4 × 1 | 0 | no | 0 | 0 |
-| **Total (main set)** | **19** | **6** | **1 cluster** | **9** | **7** |
+| isolated: calumet (Butterfield Cr), hickory, kress | 3 × 1 | 0 | no | 0 | 0 |
+| **Total (main set)** | **18** | **6** | **1 cluster** | **9** | **7** |
 
-Counts over all 21 selected catchments (including the two excluded) are in `cluster_metrics_all_selected.csv`
+Counts over all 21 selected catchments (including the three excluded) are in `cluster_metrics_all_selected.csv`
 and `nested_pairs_all_selected.csv`.
 
 Every nested (upstream ⊂ downstream) pair in the main set is in `nested_pairs.csv`. Use it for incremental

@@ -6,6 +6,5 @@ des_plaines,4,3,True,05527800 -> 05528000 -> 05529000,4,4,05528500->05529000; 05
 isolated_calumet,1,0,False,05536255,0,0,
 root_river,2,1,False,04087220 -> 04087240,2,1,04087220->04087240
 fox_river,2,0,False,05551200,0,0,
-isolated_wi,1,0,False,05427948,0,0,
 isolated_hickory,1,0,False,05539000,0,0,
 isolated_kress,1,0,False,05540060,0,0,
