@@ -14,31 +14,28 @@ import pandas as pd
 import rasterio
 from rasterio.features import geometry_mask
 
-from common import DOCS, END, NLCD_DEVELOPED, NLCD_NODATA, RAW, START, YEARS
+from common import DOCS, END, NLCD_DEVELOPED, NLCD_NODATA, RAW, START, YEARS, load_nwis
 
 OUT = DOCS / "catchments"
 
 
-def nwis(c_dir):
-    text = (c_dir / "nwis" / "dv_00060_00003.rdb").read_text()
-    lines = [ln for ln in text.splitlines() if ln and not ln.startswith("#")]
-    df = pd.read_csv(io.StringIO("\n".join([lines[0]] + lines[2:])), sep="\t", dtype=str)
-    vcols = [c for c in df.columns if c.endswith("_00060_00003")]
-    q = pd.concat([pd.to_numeric(df[c], errors="coerce") for c in vcols], axis=1).bfill(axis=1).iloc[:, 0]
-    cd = df[[c + "_cd" for c in vcols]].bfill(axis=1).iloc[:, 0].fillna("")
-    s = pd.DataFrame({"q": q.values, "cd": cd.values}, index=pd.to_datetime(df["datetime"]))
-    s = s[~s.index.duplicated()]
+def nwis(staid):
+    s = load_nwis(staid)
     out = {}
     for label, (a, b) in {"1980-2023": ("1980-01-01", END), "1985-2023": (START, END)}.items():
         full = pd.date_range(a, b)
-        v = s.loc[a:b].dropna(subset=["q"])
-        present = full.isin(v.index)
+        w = s.loc[a:b]
+        present = full.isin(w.index[w.q_cfs.notna()])
         gaps = np.diff(np.flatnonzero(np.r_[True, present, True])) - 1
-        out[label] = {"completeness": len(v) / len(full), "longest_gap_days": int(gaps.max()),
-                      "pct_estimated": float(v.cd.str.contains("e").mean() * 100)}
-    v = s.dropna(subset=["q"])
+        out[label] = {"completeness": present.mean(),
+                      "measured_completeness": full.isin(w.index[w.q_cfs_measured.notna()]).mean(),
+                      "longest_gap_days": int(gaps.max()),
+                      "pct_estimated": float(w.estimated[w.q_cfs.notna()].mean() * 100)}
+    v = s.dropna(subset=["q_cfs"])
     out["first"], out["last"] = v.index.min().date().isoformat(), v.index.max().date().isoformat()
     out["missing_years_1985_2023"] = [y for y in YEARS if v.loc[str(y)].shape[0] < 300]
+    est = s[s.estimated].index
+    out["estimated_months"] = (pd.Series(est.month).value_counts(normalize=True).sort_index() * 100).round(0)
     return out
 
 
@@ -64,7 +61,7 @@ def summarize(staid):
     man = json.loads((c_dir / "manifest.json").read_text())
     sel = pd.read_csv(DOCS / "selected_catchments.csv", dtype={"STAID": str}).set_index("STAID").loc[staid]
     basin = gpd.read_file(c_dir / "basin.geojson").to_crs("EPSG:4326").geometry.iloc[0]
-    q = nwis(c_dir)
+    q = nwis(staid)
     lc = nlcd(c_dir, basin)
     daymet_files = sorted(k for k in man["files"] if k.startswith("daymet/"))
     sizes = {}
@@ -92,11 +89,23 @@ def summarize(staid):
           f"| nested_group / network_group (screening ids) | {sel.nested_group} / {sel.network_group} |", "",
           "## Streamflow (USGS NWIS daily mean discharge, 00060)", "",
           f"Record on disk: {q['first']} to {q['last']}.", "",
-          "| Window | Completeness | Longest gap (days) | % estimated |", "|---|---|---|---|"]
+          "`Completeness` counts every day with a value; `Measured` excludes USGS-estimated days (qualifier `e`), "
+          "which are treated as missing in training and evaluation.", "",
+          "| Window | Completeness (any value) | Measured-only completeness | Longest gap (days) | % estimated |",
+          "|---|---|---|---|---|"]
     for w in ("1980-2023", "1985-2023"):
         d = q[w]
-        md.append(f"| {w} | {d['completeness']:.4f} | {d['longest_gap_days']} | {d['pct_estimated']:.1f} |")
+        md.append(f"| {w} | {d['completeness']:.4f} | {d['measured_completeness']:.4f} | "
+                  f"{d['longest_gap_days']} | {d['pct_estimated']:.1f} |")
+    if len(q["estimated_months"]):
+        md += ["", "Estimated days by month (% of all estimated days): " + ", ".join(
+            f"{pd.Timestamp(2000, m, 1):%b} {v:.0f}" for m, v in q["estimated_months"].items() if v >= 1) + "."]
+    eff = sel.effluent_pct_of_mean_flow
+    eff_note = ("none reported by plants in the basin" if eff == 0 else
+                f"{eff:.1f}% of mean flow (median month {sel.effluent_median_monthly_pct:.1f}%, driest 10% of months "
+                f"{sel.effluent_dry_month_pct:.1f}%)" + (" — disclosed (10-15% band)" if eff >= 10 else ""))
     md += ["", f"Years in 1985-2023 with fewer than 300 days: {q['missing_years_1985_2023'] or 'none'}.", "",
+           f"Wastewater effluent, 2010-2023 plant DMRs: {eff_note}. See docs/phase1/effluent_fraction.csv.", "",
            "## Land cover (Annual NLCD C1V1, basin-masked)", "",
            f"Years on disk: {len(lc)} of {len(YEARS)} ({lc.index.min()}-{lc.index.max()}). "
            f"Minimum valid-pixel fraction inside basin: {lc.valid_frac.min():.4f}.", "",

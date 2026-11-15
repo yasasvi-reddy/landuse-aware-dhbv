@@ -4,17 +4,18 @@ Reads docs/phase1/screening_ranked.csv (screen_catchments.py) and docs/phase1/to
 (nhdplushr_topology.py); writes selected_catchments.csv, rejected_candidates.csv, cluster_metrics.csv and
 nested_pairs.csv in docs/phase1. The choices are made by hand from those tables; this file is the record of them.
 
-Selection rules applied to every addition in the expansion round (2026-11-13):
+Selection rules (expansion round 2026-11-13, effluent rule revised 2026-11-14):
   - overlap_completeness >= 0.95 (NWIS / Daymet / NLCD over 1985-2023)
   - drainage area: NLDI (NHDPlus V2) or NHDPlus HR basin area within 10% of GAGES-II DRAIN_SQKM
-  - NPDES_MAJ_DENS <= 1.0 major dischargers per 100 km2 (wastewater effluent grows with population and would be
-    confounded with land-use change; 1.0 sits just above Suwanee Creek's 0.82, accepted in the first round)
+  - wastewater effluent as a share of mean streamflow, 2010-2023 (effluent_fraction.py, from plant DMRs):
+    > 15% rejected (effluent is a first-order driver of flow); 10-15% accepted with the share disclosed;
+    < 10% accepted. This replaced the earlier NPDES_MAJ_DENS <= 1.0 proxy, which counts dischargers, not volume.
   - connectivity from the NHDPlus HR trace; a cluster counts only with a >= 3-level chain (A -> B -> C)
 """
 import pandas as pd
 
 from cluster_metrics import cluster_metrics, load_topology
-from common import DOCS
+from common import DOCS, load_nwis
 
 SELECTED = {
     # Charlotte, NC (Catawba basin): nested McAlpine pair + Long Creek on the same river network.
@@ -38,20 +39,16 @@ SELECTED = {
     # Upper Des Plaines, IL/WI: Russell -> Gurnee -> Des Plaines, plus Buffalo Cr -> Des Plaines.
     "05527800": ("des_plaines", "Chain head: Russell -> Gurnee -> Des Plaines. 12.3 pp developed gain, complete "
                                 "record. Compromise: 12% estimated flows (winter ice)."),
-    "05528000": ("des_plaines", "Chain middle. 13.5 pp developed gain, complete record, NPDES 0.66."),
-    "05529000": ("des_plaines", "Chain outlet; also receives Buffalo Cr. 14.9 pp gain, NPDES 0.85. 943 km2, so "
-                                "Daymet is a multi-point mean."),
+    "05528000": ("des_plaines", "Chain middle. 13.5 pp developed gain, complete record. Effluent 9.1% of mean flow "
+                                "(counts NSWRD Gurnee, whose outfall may be just below the gauge, so an upper bound)."),
+    "05529000": ("des_plaines", "Chain outlet; also receives Buffalo Cr. 14.9 pp gain. Disclosed: effluent is "
+                                "11.8% of mean flow (16% in the median month). 943 km2, so Daymet is a multi-point "
+                                "mean."),
     "05528500": ("des_plaines", "Nested inside 05529000. Already 68% developed in 1985 (+9.5 pp). HR area ratio "
                                 "0.87 but NLDI 1.02. Compromise: 12% estimated flows."),
-    # Calumet, IL/IN: Butterfield Cr -> Thorn Cr at Thornton -> Little Calumet at South Holland, plus Munster.
-    "05536255": ("calumet", "Chain head: Butterfield -> Thornton -> South Holland. +15.6 pp, no NPDES. NLDI 1.09 / "
-                            "HR 1.06."),
-    "05536275": ("calumet", "Chain middle. +10.1 pp, NPDES 0.75. Its basin also contains Thorn Cr at Glenwood and "
-                            "Deer Cr, which are not selected (effluent)."),
-    "05536290": ("calumet", "Chain outlet. +8.5 pp, NPDES 0.72. HR area ratio 0.87 but NLDI 0.96. 558 km2, so "
-                            "Daymet is a multi-point mean."),
-    "05536195": ("calumet", "Nested inside 05536290. +7.2 pp. HR area ratio 0.75 but NLDI 0.97. Compromise: 16% "
-                            "estimated flows."),
+    # Calumet chain rejected 2026-11-14 (effluent 20-27% of mean flow); Butterfield Cr has none, kept unconnected.
+    "05536255": ("isolated_calumet", "Unconnected after the Calumet chain was rejected (its downstream gauges carry "
+                                     "20-27% effluent). +15.6 pp, no effluent, complete record. NLDI 1.09 / HR 1.06."),
     # Root River, WI: connected pair (no chain, so it does not count as a cluster).
     "04087220": ("root_river", "Nested inside 04087240 (HR 39.8 km). +11.0 pp. Compromise: 19% estimated flows "
                                "(winter ice)."),
@@ -62,40 +59,43 @@ SELECTED = {
     "08061540": ("isolated_tx", "Isolated (NLDI; HU4 1203 not pulled for HR). Rank 3: +46.5 pp, complete record, "
                                 "0.7% estimated. NLDI area ratio 1.096."),
     "05427948": ("isolated_wi", "Isolated (NLDI; HU4 0709 not pulled for HR). +24.4 pp, complete record, 47 km2."),
+    # Added 2026-11-14: previously rejected on the NPDES-density proxy, passes the volumetric effluent rule.
+    "05539000": ("isolated_hickory", "Isolated (HR: no selected gauge up/downstream). Rank 8: +27.7 pp, complete "
+                                     "record. Disclosed: effluent 11.2% of mean flow (Joliet Eastside STP excluded: "
+                                     "it discharges to the Des Plaines R). 12% estimated flows."),
 }
 
 REJECTED = {
     "02266300": "Reedy Creek FL nested set (with 02266480, 02266205, 02266496): NLDI vs GAGES-II area mismatch "
                 "(ratios 0.78-1.40), lake/wetland-dominated flat terrain HBV handles poorly, and 02266496 has "
                 "an 81% overlap record.",
-    "05540500": "DuPage River IL nested set (with 05540095, 05540060): high density of major wastewater dischargers "
-                "(NPDES 2.0-3.0 per 100 km2). Effluent grows with population and would be confounded with "
-                "land-use effects on flow.",
-    "05529000": "Des Plaines River IL nested set: smaller land-use change (12-15 pp), effluent present, and "
-                "05527950 has a 1734-day gap.",
-    "05536290": "Little Calumet / Thorn Creek IL nested set: already 37-66% developed by 1985, moderate change "
-                "(4-16 pp), effluent present.",
+    "05540500": "DuPage River at Shorewood: wastewater effluent is 27.4% of mean flow (2010-2023 DMRs, 17 plants; "
+                "32% in the median month, 76% in the driest 10% of months). A first-order driver of flow.",
+    "05540095": "W Br DuPage nr Warrenville: effluent 33.3% of mean flow.",
+    "05540130": "W Br DuPage nr Naperville: effluent 25.5% of mean flow; also 90% overlap.",
     "05536000": "North Branch Chicago River IL nested set: ~82% developed in 1985 (little room for change), "
                 "05535000 area mismatch (1.80), 05536105 69% overlap record.",
-    "08061540": "Rowlett Creek TX (46.5 pp gain): its only network partners fail data checks (Walnut Ck area "
-                "ratio 1.13; White Rock Ck 90% overlap with a 731-day gap; Village Ck 88%). It would have been "
-                "an unconnected singleton from a fourth region.",
     "01451500": "Little Lehigh Creek PA nested pair: carbonate karst baseflow, and the two basins are nearly "
                 "identical (212 vs 254 km2), so the pair adds little.",
     "02335870": "Sope Creek GA (Atlanta network partner): 84% developed in 1985, only 9 pp change.",
     # ---- Expansion round ----
-    "05540060": "DuPage chain (Kress Cr -> W Br Warrenville -> W Br Naperville -> Shorewood): all but Kress Cr exceed "
-                "the effluent cap (NPDES 2.0-2.95). Kress Cr alone would be an isolated basin nested in rejected ones.",
-    "05535070": "North Branch Chicago chain: Highland Park exceeds the effluent cap (1.94), Albany Ave has 69% "
+    "05540060": "Kress Cr: effluent ~0% after correcting attribution (West Chicago and St. Charles plants discharge "
+                "elsewhere), but it would sit unconnected inside the rejected DuPage chain. Not added; eligible.",
+    "05535070": "North Branch Chicago chain (rejected on the NPDES proxy, not re-run volumetrically): Highland Park "
+                "NPDES 1.94, Albany Ave has 69% "
                 "overlap, Lake Forest fails both area checks (NLDI 1.80, HR 1.63). The remaining Deerfield -> Niles "
                 "pair has little change (~82% developed by 1985).",
-    "05536215": "Thorn Cr at Glenwood: NPDES 1.54 exceeds the effluent cap (would otherwise extend the Calumet cluster).",
-    "05536235": "Deer Cr nr Chicago Heights: NPDES 1.68 exceeds the effluent cap.",
+    "05536275": "Thorn Cr at Thornton: effluent 20.3% of mean flow (Thorn Creek Basin SD STP, University Park, "
+                "quarry dewatering).",
+    "05536290": "Little Calumet R at South Holland: effluent 21.3% of mean flow.",
+    "05536195": "Little Calumet R at Munster: effluent 26.6% of mean flow (Schererville, Dyer).",
+    "05536215": "Thorn Cr at Glenwood: effluent 42.8% of mean flow (Thorn Creek Basin SD STP).",
+    "05536235": "Deer Cr nr Chicago Heights: effluent 11.9% (passes), but unconnected inside the rejected Calumet "
+                "chain, modest change (+9.9 pp) and 15% estimated flows. Not added.",
     "05527950": "Mill Cr at Old Mill Creek: 88% overlap (1734-day gap); also fails both area checks.",
     "04087030": "Menomonee River pair: 17-21% estimated flows and modest change (7-11 pp); Root River pair preferred.",
     "08181480": "Leon Cr TX (rank 7): crosses the Edwards Aquifer recharge zone (losing stream), poorly suited to HBV.",
-    "05539000": "Hickory Cr IL (rank 8): NPDES 1.43 exceeds the effluent cap.",
-    "06893300": "Indian Cr KS (rank 15): NPDES 1.46 exceeds the effluent cap.",
+    "06893300": "Indian Cr KS (rank 15): effluent 34.5% of mean flow (Douglas L. Smith Middle Basin WWTP).",
 }
 
 
@@ -122,6 +122,15 @@ def main():
     sel["hr_downstream_selected"] = [next(iter(graph.successors(s)), "") for s in sel.index]
     for c in ("hr_area_ratio", "snap_dist_m", "hu4"):
         sel[c] = topo[c].reindex(sel.index)
+    # Data-quality disclosures: effluent share (effluent_fraction.py) and measured-only NWIS completeness.
+    eff = pd.read_csv(DOCS / "effluent_fraction.csv", dtype={"STAID": str}).set_index("STAID")
+    for c in ("effluent_pct_of_mean_flow", "median_monthly_pct", "dry_month_pct"):
+        sel[f"effluent_{c}" if not c.startswith("effluent") else c] = eff[c].reindex(sel.index)
+    full = pd.date_range("1985-01-01", "2023-12-31")
+    comp = {s_: load_nwis(s_).loc["1985":"2023"] for s_ in sel.index}
+    sel["nwis_completeness_any_1985_2023"] = [full.isin(d.index[d.q_cfs.notna()]).mean() for d in comp.values()]
+    sel["nwis_completeness_measured_1985_2023"] = [full.isin(d.index[d.q_cfs_measured.notna()]).mean()
+                                                   for d in comp.values()]
     sel.to_csv(DOCS / "selected_catchments.csv", float_format="%.4g")
     metrics.to_csv(DOCS / "cluster_metrics.csv")
     nested.to_csv(DOCS / "nested_pairs.csv", index=False)
