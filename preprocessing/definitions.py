@@ -1,9 +1,10 @@
 """Fixed Phase 2 definitions (docs/phase2/design.md). Change them there first, then here, then rerun."""
 
 # Section 1: Annual NLCD class -> functional category
-CATEGORIES = ("urban", "agriculture", "forest", "wetland_water", "other")
+CATEGORIES = ("urban", "developed_open", "agriculture", "forest", "wetland_water", "other")
 NLCD_TO_CATEGORY = {
-    21: "urban", 22: "urban", 23: "urban", 24: "urban",
+    22: "urban", 23: "urban", 24: "urban",  # developed low/medium/high intensity: >= 20% impervious
+    21: "developed_open",                    # developed open space: < 20% impervious (lawns, parks)
     81: "agriculture", 82: "agriculture",
     41: "forest", 42: "forest", 43: "forest",
     11: "wetland_water", 90: "wetland_water", 95: "wetland_water",
@@ -19,8 +20,15 @@ NLCD_FIRST_YEAR, NLCD_LAST_YEAR = 1985, 2023
 LAG_YEARS = 3
 MAJOR_TRANSITION_PP = 1.0  # gross 1-year category change, % of basin pixels
 
-# Section 4: Hamon PET (Lu et al. 2005)
-HAMON_KPEC = 1.2
+# Section 4: Hamon PET (Lu et al. 2005 form), monthly coefficients calibrated per catchment (pet_calibration.py)
+HAMON_KPEC = 1.2  # the fixed Lu et al. (2005) value; kept only for comparison with the calibrated coefficients
+GRIDMET_ETO = ("http://thredds.northwestknowledge.net:8080/thredds/ncss/agg_met_pet_1979_CurrentYear_CONUS.nc")
+GRIDMET_VAR = "daily_mean_reference_evapotranspiration_grass"
+
+# Temporal split (design.md section 9): common to all catchments, water years
+WARMUP = ("1980-01-01", "1985-09-30")
+TRAIN = ("1985-10-01", "2004-09-30")   # WY1986-2004
+TEST = ("2004-10-01", "2023-09-30")    # WY2005-2023
 
 # Section 6: discharge conversion
 CFS_TO_M3S = 0.0283168

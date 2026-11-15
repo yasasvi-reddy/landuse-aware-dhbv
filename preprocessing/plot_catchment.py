@@ -16,7 +16,7 @@ from blocks import PROCESSED, annual, catchment_attrs, load_blocks  # noqa: E402
 from definitions import CATEGORIES, MAJOR_TRANSITION_PP  # noqa: E402
 
 FIG = Path(__file__).resolve().parents[1] / "docs" / "phase2" / "figures"
-COLORS = {"urban": "#c0392b", "agriculture": "#d4a017", "forest": "#2e7d32", "wetland_water": "#1f78b4",
+COLORS = {"urban": "#c0392b", "developed_open": "#f1948a", "agriculture": "#d4a017", "forest": "#2e7d32", "wetland_water": "#1f78b4",
           "other": "#9e9e9e"}
 
 
@@ -31,14 +31,14 @@ def plot(staid):
                     colors=[COLORS[k] for k in CATEGORIES], alpha=0.85)
     ax[0].set_ylabel("% of basin")
     ax[0].set_ylim(0, 100)
-    ax[0].legend(loc="lower left", fontsize=8, ncol=5)
+    ax[0].legend(loc="lower left", fontsize=8, ncol=6)
     ax[0].set_title(f"{staid} {meta['name']} ({meta['cluster']}): Annual NLCD functional categories, 1985-2023")
 
     for k in CATEGORIES:
         ax[1].plot(nlcd.index, nlcd[f"change_3yr_{k}"], color=COLORS[k], label=k)
     ax[1].axhline(0, color="k", lw=0.6)
     ax[1].set_ylabel("3-yr change (pp)")
-    ax[1].legend(fontsize=8, ncol=5)
+    ax[1].legend(fontsize=8, ncol=6)
 
     ax[2].bar(nlcd.index, nlcd.change_magnitude_1yr, color="#555", alpha=0.5, label="gross 1-yr change (% pixels)")
     ax[2].plot(nlcd.index, nlcd.change_magnitude_3yr, color="k", label="gross 3-yr change magnitude (% pixels)")

@@ -15,10 +15,11 @@ import pandas as pd
 import xarray as xr
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "acquisition"))
-from common import DOCS as PHASE1_DOCS, RAW, load_gagesii, load_nwis  # noqa: E402
+from common import DOCS as PHASE1_DOCS, RAW, get, load_gagesii, load_nwis  # noqa: E402
 
-from definitions import (CATEGORIES, CFS_TO_M3S, DATE_END, DATE_START, NLCD_FIRST_YEAR,  # noqa: E402
-                         STATIC_LANDUSE_YEAR)
+from definitions import (CATEGORIES, CFS_TO_M3S, DATE_END, DATE_START, HAMON_KPEC, NLCD_FIRST_YEAR,  # noqa: E402
+                         STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
+import pet_calibration  # noqa: E402
 from landuse import annual_landuse, backfill_years, category_rasters  # noqa: E402
 from pet import hamon_pet  # noqa: E402
 
@@ -27,7 +28,7 @@ OUT = ROOT / "data" / "processed"
 DOCS = ROOT / "docs" / "phase2"
 
 
-def weather(staid, man):
+def weather(staid, man, basin_geom):
     d = pd.read_csv(RAW / staid / man["steps"]["daymet"]["forcing_file"])
     d["date"] = pd.to_datetime(d.year.astype(str), format="%Y") + pd.to_timedelta(d.yday - 1, unit="D")
     d = d.set_index("date").rename(columns={"prcp (mm/day)": "prcp", "tmax (deg c)": "tmax", "tmin (deg c)": "tmin",
@@ -37,9 +38,13 @@ def weather(staid, man):
     d = d.reindex(full).ffill()   # fill with Dec 30's values (design.md section 5)
     d["daymet_filled"] = filled.astype(np.int8)
     d["tmean"] = (d.tmax + d.tmin) / 2
-    d["pet"] = hamon_pet(d.tmean, d.dayl)
+    eto, n_cells, _ = pet_calibration.gridmet_eto(staid, basin_geom, get)
+    cal = pet_calibration.monthly_coefficients(d, eto)
+    cal["n_gridmet_cells"] = n_cells
+    d["pet"] = pet_calibration.apply(d, cal.coef)
     d.index.name = "date"
-    return d
+    fixed = pd.Series(hamon_pet(d.tmean, d.dayl, kpec=HAMON_KPEC), index=d.index)
+    return d, cal, fixed
 
 
 def target(staid, area_km2):
@@ -52,6 +57,8 @@ def target(staid, area_km2):
 
 
 def climate_attributes(w):
+    """CAMELS-style climate attributes over the TRAINING period only (design.md section 7)."""
+    w = w.loc[TRAIN[0]:TRAIN[1]]
     p, t = w.prcp, w.tmean
     years = w.index.year.nunique()
 
@@ -100,7 +107,7 @@ def daily_from_annual(annual, cols, dates):
 def build(staid, sel, g):
     man = json.loads((RAW / staid / "manifest.json").read_text())
     basin = gpd.read_file(RAW / staid / "basin.geojson").to_crs("EPSG:4326").geometry.iloc[0]
-    w = weather(staid, man)
+    w, cal, pet_fixed = weather(staid, man, basin)
     dates = w.index
     annual = backfill_years(annual_landuse(category_rasters(RAW / staid / "nlcd", basin)), dates.year.min())
     lu_cols = [f"pct_{k}" for k in CATEGORIES] + ["landuse_backfilled"]
@@ -116,7 +123,9 @@ def build(staid, sel, g):
              "DRAIN_SQKM"]), "nested_upstream_selected": str(r.nested_upstream_selected or ""),
              "nested_downstream_selected": str(r.nested_downstream_selected or ""),
              "effluent_pct_of_mean_flow": float(r.effluent_pct_of_mean_flow),
-             "daymet_method": man["steps"]["daymet"]["method"], "design": "docs/phase2/design.md"}
+             "daymet_method": man["steps"]["daymet"]["method"], "design": "docs/phase2/design.md",
+             "warmup": " to ".join(WARMUP), "train": " to ".join(TRAIN), "test": " to ".join(TEST),
+             "pet": "Hamon (Lu et al. 2005 form) x monthly coefficient calibrated to gridMET ETo over train"}
     attrs = {k: ("" if (isinstance(v, float) and np.isnan(v)) else v) for k, v in attrs.items()}
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -131,6 +140,7 @@ def build(staid, sel, g):
         "landuse_lag": xr.Dataset.from_dataframe(lag.rename_axis("date")),
         "target": xr.Dataset.from_dataframe(tg),
         "annual": xr.Dataset.from_dataframe(annual),
+        "pet_calibration": xr.Dataset.from_dataframe(cal),
     }
     for name, ds in blocks.items():
         ds.to_netcdf(path, group=name, mode="a", engine="netcdf4")
@@ -139,9 +149,14 @@ def build(staid, sel, g):
     return {"STAID": staid, "cluster": r.cluster, "days": len(dates),
             "weather_nan": int(w[["prcp", "tmax", "tmin", "dayl"]].isna().sum().sum()),
             "daymet_filled_days": int(w.daymet_filled.sum()),
-            "p_mean_mm_d": round(st.p_mean, 2), "pet_mean_mm_d": round(st.pet_mean, 2),
+            "p_mean_mm_d_train": round(st.p_mean, 2), "pet_mean_mm_d_train": round(st.pet_mean, 2),
+            "pet_fixed_k1.2_mm_yr": round(float(pet_fixed.loc[TRAIN[0]:TRAIN[1]].mean() * 365.25), 0),
+            "pet_calibrated_mm_yr": round(float(w.pet.loc[TRAIN[0]:TRAIN[1]].mean() * 365.25), 0),
+            "pet_cal_over_fixed": round(float(w.pet.loc[TRAIN[0]:TRAIN[1]].mean()
+                                              / pet_fixed.loc[TRAIN[0]:TRAIN[1]].mean()), 3),
+            "hamon_coef_min": round(float(cal.coef.min()), 2), "hamon_coef_max": round(float(cal.coef.max()), 2),
             "q_mean_mm_d": round(float(tg.q_mm.mean()), 2),
-            "runoff_ratio": round(float(tg.q_mm.mean() / st.p_mean), 3),
+            "runoff_ratio_train": round(float(tg.q_mm.loc[TRAIN[0]:TRAIN[1]].mean() / st.p_mean), 3),
             "q_measured_frac_1985_2023": round(float(tg.q_mm_measured.loc["1985":].notna().mean()), 3),
             "urban_1985": round(lu85.pct_urban, 1), "urban_2023": round(lu23.pct_urban, 1),
             "pct_sum_max_dev": round(float((annual[[f"pct_{k}" for k in CATEGORIES]].sum(axis=1) - 100).abs().max()),
