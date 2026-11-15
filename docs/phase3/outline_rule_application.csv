@@ -1,0 +1,19 @@
+STAID,cluster,original_outline_km2,gagesii_km2,usgs_km2,hr_km2,sources_agreeing_with_outline,n_agree,outcome,consistent_with_rule
+02146600,charlotte,111.4,100.2,100.0,100.2,none,0,rebuilt on NHDPlus HR,True
+02142900,charlotte,44.5,42.6,42.5,42.4,"GAGES-II, USGS, HR",3,kept,True
+02334885,atlanta,122.0,122.1,122.0,122.1,"GAGES-II, USGS, HR",3,kept,True
+02337000,atlanta,628.0,617.6,616.4,616.2,"GAGES-II, USGS, HR",3,kept,True
+03362500,indiana,1228.9,1221.9,1227.7,1224.9,"GAGES-II, USGS, HR",3,kept,True
+03361850,indiana,214.4,204.0,204.1,202.3,none,0,rebuilt on NHDPlus HR,True
+03362000,indiana,281.5,260.4,277.1,257.6,USGS,1,rebuilt on NHDPlus HR,True
+05527800,des_plaines,318.4,317.7,318.6,311.2,"GAGES-II, USGS, HR",3,kept,True
+05528000,des_plaines,606.5,603.8,600.9,569.7,"GAGES-II, USGS",2,kept,True
+05529000,des_plaines,949.4,943.1,932.4,890.6,"GAGES-II, USGS",2,kept,True
+05528500,des_plaines,59.1,58.1,50.8,50.5,GAGES-II,1,rebuilt on NHDPlus HR,True
+05536255,isolated_calumet,65.9,60.3,60.9,63.8,HR,1,kept,False
+04087220,root_river,130.9,128.1,127.4,125.7,"GAGES-II, USGS, HR",3,kept,True
+04087240,root_river,498.1,491.4,492.1,476.8,"GAGES-II, USGS, HR",3,kept,True
+05551200,fox_river,136.3,134.0,133.9,132.9,"GAGES-II, USGS, HR",3,kept,True
+05551700,fox_river,190.1,182.2,181.8,143.5,"GAGES-II, USGS",2,kept,True
+05539000,isolated_hickory,282.4,278.9,278.4,281.4,"GAGES-II, USGS, HR",3,kept,True
+05540060,isolated_kress,49.0,48.6,46.9,37.4,"GAGES-II, USGS",2,kept,True

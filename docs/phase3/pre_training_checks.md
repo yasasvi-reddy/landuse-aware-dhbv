@@ -353,3 +353,56 @@ written rule, Youngs Cr would be rebuilt. The decision list says keep. Its land 
 **Registered sensitivity check, for final evaluation (not run now):** rerun Kress Cr (05540060) under its NHDPlus HR
 outline and report whether the model ranking changes. Kress's urban change is outline-sensitive: +25.3 pp under the
 current outline vs +19.8 pp under HR.
+
+## Youngs Cr rebuilt; rule applied to all 18 (2026-11-15)
+
+**Youngs Cr (03362000)** was rebuilt on its NHDPlus HR outline under the rule (281.5 → 257.6 km²). The earlier
+"keep" listing was corrected by the user. Old vs new:
+
+| Measure | Old | New |
+|---|---|---|
+| Urban 1985 → 2023 (%) | 11.6 → 25.9 | 11.8 → 26.7 |
+| Major-transition years | 4 | 5 |
+| Training runoff ratio | 0.376 | 0.380 |
+| Fu ω | 2.28 | 2.26 |
+| Step screen | change after WY2001, Pettitt p = 0.003, RR 0.359 → 0.467, difference p = 0.002 | change after WY2001, p = 0.004, RR 0.363 → 0.470, difference p = 0.003 |
+| Step-change verdict | flag for review | flag for review (kept with its caveat, as decided) |
+| Effluent | 5.0% | 5.0% |
+
+- **Nesting:** 99.3% inside Sugar Cr's outline. Edges and `nested_pairs.csv` are unchanged.
+- **No other verdict changed.**
+
+### Rule application, all 18 main-set catchments (`outline_rule_application.csv`)
+
+A source "agrees" if the original outline is within 5% of its area. Areas in km².
+
+| STAID | Cluster | Original outline | GAGES-II | USGS | NHDPlus HR | Sources agreeing with outline | Outcome | Consistent with rule |
+|---|---|---|---|---|---|---|---|---|
+| 02146600 | charlotte | 111.4 | 100.2 | 100.0 | 100.2 | none | rebuilt on NHDPlus HR | yes |
+| 02142900 | charlotte | 44.5 | 42.6 | 42.5 | 42.4 | GAGES-II, USGS, HR | kept | yes |
+| 02334885 | atlanta | 122.0 | 122.1 | 122.0 | 122.1 | GAGES-II, USGS, HR | kept | yes |
+| 02337000 | atlanta | 628.0 | 617.6 | 616.4 | 616.2 | GAGES-II, USGS, HR | kept | yes |
+| 03362500 | indiana | 1228.9 | 1221.9 | 1227.7 | 1224.9 | GAGES-II, USGS, HR | kept | yes |
+| 03361850 | indiana | 214.4 | 204.0 | 204.1 | 202.3 | none | rebuilt on NHDPlus HR | yes |
+| 03362000 | indiana | 281.5 | 260.4 | 277.1 | 257.6 | USGS | rebuilt on NHDPlus HR | yes |
+| 05527800 | des_plaines | 318.4 | 317.7 | 318.6 | 311.2 | GAGES-II, USGS, HR | kept | yes |
+| 05528000 | des_plaines | 606.5 | 603.8 | 600.9 | 569.7 | GAGES-II, USGS | kept | yes |
+| 05529000 | des_plaines | 949.4 | 943.1 | 932.4 | 890.6 | GAGES-II, USGS | kept | yes |
+| 05528500 | des_plaines | 59.1 | 58.1 | 50.8 | 50.5 | GAGES-II | rebuilt on NHDPlus HR | yes |
+| 05536255 | isolated_calumet | 65.9 | 60.3 | 60.9 | 63.8 | HR | kept | **NO** |
+| 04087220 | root_river | 130.9 | 128.1 | 127.4 | 125.7 | GAGES-II, USGS, HR | kept | yes |
+| 04087240 | root_river | 498.1 | 491.4 | 492.1 | 476.8 | GAGES-II, USGS, HR | kept | yes |
+| 05551200 | fox_river | 136.3 | 134.0 | 133.9 | 132.9 | GAGES-II, USGS, HR | kept | yes |
+| 05551700 | fox_river | 190.1 | 182.2 | 181.8 | 143.5 | GAGES-II, USGS | kept | yes |
+| 05539000 | isolated_hickory | 282.4 | 278.9 | 278.4 | 281.4 | GAGES-II, USGS, HR | kept | yes |
+| 05540060 | isolated_kress | 49.0 | 48.6 | 46.9 | 37.4 | GAGES-II, USGS | kept | yes |
+
+- **Kress, Blackberry, Gurnee and Des Plaines nr Des Plaines** are kept: each outline agrees with GAGES-II and USGS.
+- **Butterfield Cr (05536255) is not yet consistent with the rule.**
+  - Its outline (65.9 km²) agrees only with NHDPlus HR (63.8, +3.3%).
+  - GAGES-II (60.3) and USGS (60.9) agree on about 60.6 km², and the outline differs from that by about 8.7%.
+  - Under the written rule it should be rebuilt on NHDPlus HR. The earlier check (outline vs HR only) didn't flag
+    it.
+  - **Caveat:** the HR outline is itself ~5.3% above the GAGES-II/USGS majority, so a rebuild would narrow the gap
+    but not close it.
+  - **Pending decision; the freeze is on hold.**

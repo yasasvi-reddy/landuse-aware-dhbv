@@ -40,17 +40,20 @@ RISK_NOTES = {
         "rebuild. Nesting in 05529000 is unchanged (99.9% inside its outline; edges and nested pairs unchanged).",
     ],
     "03362000": [
-        "**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 281.5 km2; NHDPlus HR gives 257.6 km2 (+9.3%), GAGES-II 260.4 km2, USGS total 277.1 km2. Kept per the explicit decision of 2026-11-15. Note: under the written outline-consistency rule it would qualify for a rebuild, because GAGES-II and NHDPlus HR agree (~259 km2) and the outline differs from them by ~8%, agreeing only with the older USGS figure. This conflict is pending confirmation. Land use is insensitive to it: max 0.9 pp difference, urban change +14.4 vs +14.9 pp under HR.",
+        "**Outline rebuilt under the outline-consistency rule (2026-11-15).** The NLDI outline (281.5 km2) disagreed "
+        "by >5% with the area GAGES-II (260.4) and NHDPlus HR (257.6) agree on (USGS 277.1). The outline is now the "
+        "union of NHDPlus HR catchments upstream of the snapped outlet (257.6 km2); the old one is kept as "
+        "basin_nldi.geojson. Land use, lag features, the Daymet centroid, the PET calibration, climate attributes "
+        "and runoff depth were recomputed (urban 11.6 -> 25.9% became 11.8 -> 26.7%; runoff ratio 0.376 -> 0.380). "
+        "Nesting in 03362500 unchanged (99.3% inside); edges and nested pairs unchanged.",
         "",
         "**Disclosed caveat (decision 2026-11-15).** Its annual runoff ratio steps up after WY2001 (0.36 -> 0.47, "
-        "Pettitt p = 0.003) at flat precipitation, and the step is not shared by neighbouring Buck Cr (difference "
-        "p = 0.002). This meets the statistical criteria of the uniform step-change screen "
-        "(docs/phase3/pre_training_checks.md). It is kept because the rise is in the direction urbanization predicts "
-        "(urban 11.6% -> 25.9%): excluding a catchment because its runoff rose with urbanization would select against "
-        "the hypothesis itself. Part of the rise may be growth in wastewater effluent (Franklin WWTP, 5.0% of mean "
-        "flow in 2010-2023), and land-use and effluent contributions cannot be fully separated.",
-        "",
-        "(See the outline caveat above for the drainage-area comparison.)",
+        "Pettitt p = 0.004) at flat precipitation, and the step is not shared by neighbouring Buck Cr (difference "
+        "p = 0.003). This meets the statistical criteria of the uniform step-change screen "
+        "(docs/phase3/pre_training_checks.md). It is kept because the rise is in the direction urbanization predicts: "
+        "excluding a catchment because its runoff rose with urbanization would select against the hypothesis itself. "
+        "Part of the rise may be growth in wastewater effluent (Franklin WWTP, 5.0% of mean flow in 2010-2023), and "
+        "land-use and effluent contributions cannot be fully separated.",
     ],
     "02334885": [
         "**Baseline note for Models B-D (2026-11-15).** Under Model A (run1), FC sits at its upper bound "

@@ -44,6 +44,8 @@ RUNOFF_AREA_KM2 = {
                        "with GAGES-II 100.2, USGS 100.0, NHDPlus HR 100.2)"),
     "03361850": (None, "NHDPlus HR outline area (outline-consistency rule: NLDI outline 214.4 km2 disagreed by >5% "
                        "with GAGES-II 204.0, USGS 204.1, NHDPlus HR 202.3)"),
+    "03362000": (None, "NHDPlus HR outline area (outline-consistency rule: NLDI outline 281.5 km2 disagreed by >5% "
+                       "with the majority GAGES-II 260.4 and NHDPlus HR 257.6; USGS 277.1)"),
 }
 
 # Section 7: static land-use snapshot year for Model A
