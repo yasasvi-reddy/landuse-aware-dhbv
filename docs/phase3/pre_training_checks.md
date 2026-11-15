@@ -179,3 +179,43 @@ same percentage.
   its training-period P − Q exceeds ~90% of PET. Its streamflow target is then not reconcilable with the forcing.
 - **Pheasant Branch:** 93% of PET (Fu ω 8.0). Every other main-set catchment is at 56-74%.
 - **Main comparison set: 18 catchments.**
+
+## Drainage-area check: Youngs Cr and Buffalo Cr (2026-11-15)
+
+**Decision rule (set by the user):**
+- If NHDPlus HR agrees with GAGES-II, keep GAGES-II and disclose the mismatch.
+- If NHDPlus HR agrees with USGS, stop and report. Switching would require rederiving land-use fractions and
+  nested-pair areas, which is an explicit decision.
+
+Table: `area_check_youngs_buffalo.csv`. All areas in km².
+
+| Gauge | GAGES-II | USGS NWIS total (c. 1970 / 1975) | NHDPlus HR snapped | NLDI polygon (used for land use and Daymet) | Runoff-depth change if switched to USGS | Fu ω under GAGES-II / USGS / HR |
+|---|---|---|---|---|---|---|
+| **Youngs Cr 03362000** | 260.4 | 277.1 (+6.4%) | **257.6 (−1.1%)** | 281.5 (+8.1%) | −6.0% | 2.28 / 2.42 / 2.25 |
+| **Buffalo Cr 05528500** | 58.1 | 50.8 (−12.6%) | **50.5 (−13.1%)** | 59.1 (+1.7%) | +14.5% | 2.26 / 2.04 / 2.03 |
+
+**USGS metadata:**
+
+- **Both USGS figures are *total* drainage areas.** NWIS lists no contributing area for either gauge.
+- **There is no delineation date** in the NWIS / Water Data API metadata. The water-data reports date the last
+  revisions:
+
+  | Gauge | Area in WDR 2005 | Last drainage-area revision |
+  |---|---|---|
+  | Youngs Cr | 107 mi² | WSP 2109, c. 1970 |
+  | Buffalo Cr | 19.6 mi² | WDR IL-75-1, 1975 |
+
+  Both are older, map-based delineations than GAGES-II (2011).
+
+**Outcome:**
+
+- **Youngs Cr: keep GAGES-II, with a disclosed caveat.** NHDPlus HR (257.6) agrees with GAGES-II (260.4) within
+  1.1%. The water balance closes under every area. Note also that the NLDI polygon used for land use and Daymet is
+  8% larger than the GAGES-II area.
+- **Buffalo Cr: STOP. NHDPlus HR (50.5) agrees with USGS (50.8), not with GAGES-II (58.1).**
+  - The water balance closes under either area: ω 2.26 with GAGES-II, 2.04 with USGS.
+  - Switching to ~50.6 km² would raise runoff depth by about 15%.
+  - The NLDI polygon (59.1 km²) that land-use fractions and Daymet use agrees with the *larger* figure. Switching
+    would therefore also mean rederiving the polygon and land use, and checking nested-pair areas (Buffalo Cr is
+    nested in 05529000).
+  - **Not switched; decision pending. Multi-seed training is on hold.**

@@ -29,6 +29,11 @@ RISK_NOTES = {
         "(urban 11.6% -> 25.9%): excluding a catchment because its runoff rose with urbanization would select against "
         "the hypothesis itself. Part of the rise may be growth in wastewater effluent (Franklin WWTP, 5.0% of mean "
         "flow in 2010-2023), and land-use and effluent contributions cannot be fully separated.",
+        "",
+        "**Drainage-area caveat (2026-11-15).** The runoff depth uses GAGES-II 260.4 km2, which NHDPlus HR confirms "
+        "(257.6 km2, -1.1%). Current USGS NWIS gives 107 mi2 = 277.1 km2 (+6.4%, total area, last revised in WSP "
+        "2109, c. 1970), and the NLDI polygon used for land use and Daymet is 281.5 km2 (+8.1%). The water balance "
+        "closes under any of these areas (Fu omega 2.25-2.45). Kept on GAGES-II per the decision rule.",
     ],
     "02334885": [
         "**Baseline note for Models B-D (2026-11-15).** Under Model A (run1), FC sits at its upper bound "
