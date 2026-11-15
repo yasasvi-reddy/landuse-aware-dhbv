@@ -1,0 +1,1151 @@
+{
+ "05540060": [],
+ "05540095": [
+  {
+   "npdes_id": "IL0026352",
+   "name": "CAROL STREAM WRC",
+   "type": "POTW",
+   "receiving_water": "KLEIN CREEK, KLEIN CREEK (DESPLAINES BASIN)",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 3.279,
+   "dmr_month_coverage": 0.11
+  },
+  {
+   "npdes_id": "IL0034479",
+   "name": "HANOVER PARK STP #1, VLLAGE OF",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF THE DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 1.275,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0036137",
+   "name": "MWRDGC HANOVER PARK WRP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 7.454,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0048721",
+   "name": "ROSELLE-J. BOTTERMAN STP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 0.771,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0026808",
+   "name": "ST. CHARLES WESTSIDE WWTF, CITY OF",
+   "type": "POTW",
+   "receiving_water": "MILL CREEK",
+   "discharge_huc12": "071200070105",
+   "major": "N",
+   "mean_mgd": 0.558,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0031739",
+   "name": "WEST BRANCH WATER RECLAMATION DISTRICT WWTF",
+   "type": "POTW",
+   "receiving_water": "SPRING BROOK",
+   "discharge_huc12": "071200040805",
+   "major": "M",
+   "mean_mgd": 6.786,
+   "dmr_month_coverage": 0.13
+  },
+  {
+   "npdes_id": "IL0023469",
+   "name": "WEST CHICAGO REGIONAL WASTEWATER TREATMENT PLANT",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 10.693,
+   "dmr_month_coverage": 0.02
+  }
+ ],
+ "05540130": [
+  {
+   "npdes_id": "IL0026352",
+   "name": "CAROL STREAM WRC",
+   "type": "POTW",
+   "receiving_water": "KLEIN CREEK, KLEIN CREEK (DESPLAINES BASIN)",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 3.279,
+   "dmr_month_coverage": 0.11
+  },
+  {
+   "npdes_id": "IL0034479",
+   "name": "HANOVER PARK STP #1, VLLAGE OF",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF THE DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 1.275,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0036137",
+   "name": "MWRDGC HANOVER PARK WRP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 7.454,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0048721",
+   "name": "ROSELLE-J. BOTTERMAN STP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 0.771,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0026808",
+   "name": "ST. CHARLES WESTSIDE WWTF, CITY OF",
+   "type": "POTW",
+   "receiving_water": "MILL CREEK",
+   "discharge_huc12": "071200070105",
+   "major": "N",
+   "mean_mgd": 0.558,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0031739",
+   "name": "WEST BRANCH WATER RECLAMATION DISTRICT WWTF",
+   "type": "POTW",
+   "receiving_water": "SPRING BROOK",
+   "discharge_huc12": "071200040805",
+   "major": "M",
+   "mean_mgd": 6.786,
+   "dmr_month_coverage": 0.13
+  },
+  {
+   "npdes_id": "IL0023469",
+   "name": "WEST CHICAGO REGIONAL WASTEWATER TREATMENT PLANT",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 10.693,
+   "dmr_month_coverage": 0.02
+  }
+ ],
+ "05540500": [
+  {
+   "npdes_id": "IL0021130",
+   "name": "BLOOMINGDALE-REEVES WRF, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040803",
+   "major": "M",
+   "mean_mgd": 2.63,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0032689",
+   "name": "BOLINGBROOK STP #1",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040804",
+   "major": "M",
+   "mean_mgd": 1.298,
+   "dmr_month_coverage": 0.04
+  },
+  {
+   "npdes_id": "IL0069744",
+   "name": "BOLINGBROOK STP #3, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "DUPAGE RIVER",
+   "discharge_huc12": "071200040806",
+   "major": "M",
+   "mean_mgd": 2.894,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0032735",
+   "name": "BOLINGBROOK WRF #2, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040804",
+   "major": "M",
+   "mean_mgd": 2.782,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0026352",
+   "name": "CAROL STREAM WRC",
+   "type": "POTW",
+   "receiving_water": "KLEIN CREEK, KLEIN CREEK (DESPLAINES BASIN)",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 3.279,
+   "dmr_month_coverage": 0.11
+  },
+  {
+   "npdes_id": "IL0031844",
+   "name": "DCDPW-WOODRIDGE-GREEN VALLEY STP",
+   "type": "POTW",
+   "receiving_water": "E BRANCH OF DUPAGE RIVER & CRABTREE CREEK, E BRNCH OF DUPAGE RVR & CRABTREE CRK",
+   "discharge_huc12": "071200040804",
+   "major": "M",
+   "mean_mgd": 8.617,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0028380",
+   "name": "DOWNERS GROVE S.D. - WASTEWATER TREATMENT CENTER",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH OF DUPAGE RIVER & ST JOSEPH CREEK, EAST EAST BRANCH OF DUPAGE RIVER & ST JOSEPH CREEK",
+   "discharge_huc12": "071200040804",
+   "major": "M",
+   "mean_mgd": 10.585,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0021547",
+   "name": "GLENBARD WASTEWATER AUTHORITY - MAIN WWTP",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH DUPAGE RIVER, EAST BRANCH OF DUPAGE RIVER, EAST BRANCH OF THE DUPAGE RIVER",
+   "discharge_huc12": "071200040803",
+   "major": "M",
+   "mean_mgd": 9.747,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0028967",
+   "name": "GLENDALE HEIGHTS - WWTP",
+   "type": "POTW",
+   "receiving_water": "ARMITAGE DITCH",
+   "discharge_huc12": "071200040803",
+   "major": "M",
+   "mean_mgd": 2.881,
+   "dmr_month_coverage": 0.13
+  },
+  {
+   "npdes_id": "IL0034479",
+   "name": "HANOVER PARK STP #1, VLLAGE OF",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF THE DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 1.275,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0036137",
+   "name": "MWRDGC HANOVER PARK WRP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 7.454,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0034061",
+   "name": "NAPERVILLE-SPRINGBROOK WRC",
+   "type": "POTW",
+   "receiving_water": "DUPAGE RIVER",
+   "discharge_huc12": "071200040805",
+   "major": "M",
+   "mean_mgd": 19.096,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0074373",
+   "name": "PLAINFIELD NORTH STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "DUPAGE RIVER",
+   "discharge_huc12": "071200040808",
+   "major": "M",
+   "mean_mgd": 4.964,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0048721",
+   "name": "ROSELLE-J. BOTTERMAN STP",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040801",
+   "major": "M",
+   "mean_mgd": 0.771,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0026808",
+   "name": "ST. CHARLES WESTSIDE WWTF, CITY OF",
+   "type": "POTW",
+   "receiving_water": "MILL CREEK",
+   "discharge_huc12": "071200070105",
+   "major": "N",
+   "mean_mgd": 0.558,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0031739",
+   "name": "WEST BRANCH WATER RECLAMATION DISTRICT WWTF",
+   "type": "POTW",
+   "receiving_water": "SPRING BROOK",
+   "discharge_huc12": "071200040805",
+   "major": "M",
+   "mean_mgd": 6.786,
+   "dmr_month_coverage": 0.13
+  },
+  {
+   "npdes_id": "IL0023469",
+   "name": "WEST CHICAGO REGIONAL WASTEWATER TREATMENT PLANT",
+   "type": "POTW",
+   "receiving_water": "WEST BRANCH OF DUPAGE RIVER",
+   "discharge_huc12": "071200040802",
+   "major": "M",
+   "mean_mgd": 10.693,
+   "dmr_month_coverage": 0.02
+  }
+ ],
+ "05536215": [
+  {
+   "npdes_id": "IL0035220",
+   "name": "INNOPHOS INC",
+   "type": "NON-POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "major": "N",
+   "mean_mgd": 0.108,
+   "dmr_month_coverage": 0.35
+  },
+  {
+   "npdes_id": "IL0027723",
+   "name": "THORN CREEK BASIN SD STP",
+   "type": "POTW",
+   "receiving_water": "THORN CREEK",
+   "discharge_huc12": "071200030204",
+   "major": "M",
+   "mean_mgd": 14.0,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "05536235": [
+  {
+   "npdes_id": "IL0024473",
+   "name": "AQUA ILLINOIS - UNIVERSITY PARK WWTF",
+   "type": "NON-POTW",
+   "receiving_water": "DEER CREEK",
+   "discharge_huc12": "071200030201",
+   "major": "M",
+   "mean_mgd": 1.991,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "05539000": [
+  {
+   "npdes_id": "IL0045403",
+   "name": "FRANKFORT NORTH STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "UNION DITCH",
+   "discharge_huc12": "071200040601",
+   "major": "M",
+   "mean_mgd": 1.276,
+   "dmr_month_coverage": 0.67
+  },
+  {
+   "npdes_id": "IL0020532",
+   "name": "FRANKFORT WEST WWTP",
+   "type": "POTW",
+   "receiving_water": "UNNAMED TRIBUTARY TO HICKORY CREEK",
+   "discharge_huc12": "071200040603",
+   "major": "M",
+   "mean_mgd": 1.097,
+   "dmr_month_coverage": 0.48
+  },
+  {
+   "npdes_id": "IL0072192",
+   "name": "FRANKFORT, VILLAGE OF - REGIONAL WWTP",
+   "type": "POTW",
+   "receiving_water": "HICKORY CREEK",
+   "discharge_huc12": "071200040601",
+   "major": "M",
+   "mean_mgd": 2.694,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0032778",
+   "name": "IAW - ARBURY HILLS STP",
+   "type": "NON-POTW",
+   "receiving_water": "HICKORY CREEK",
+   "discharge_huc12": "071200040601",
+   "major": "N",
+   "mean_mgd": 0.456,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0055981",
+   "name": "IL AMERICAN WTR COMPANY-OAK VALLEY WRF",
+   "type": "NON-POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "071200040602",
+   "major": "M",
+   "mean_mgd": 0.618,
+   "dmr_month_coverage": 0.4
+  },
+  {
+   "npdes_id": "IL0024201",
+   "name": "MOKENA, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "EAST BRANCH MARLEY CREEK, EAST BRANCH OF MARLEY CREEK",
+   "discharge_huc12": "071200040603",
+   "major": "M",
+   "mean_mgd": 2.039,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "IL0020559",
+   "name": "NEW LENOX STP #1, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "HICKORY CREEK, HICKORY CREEK TO DES PLAINES RIVER",
+   "discharge_huc12": "071200040603",
+   "major": "M",
+   "mean_mgd": 2.149,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0075957",
+   "name": "NEW LENOX STP #3, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "071200040602",
+   "major": "N",
+   "mean_mgd": 0.099,
+   "dmr_month_coverage": 0.84
+  },
+  {
+   "npdes_id": "IL0024422",
+   "name": "OAK HIGHLANDS-INGALLS PARK SD STP",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "major": "N",
+   "mean_mgd": 0.157,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "06893300": [
+  {
+   "npdes_id": "KS0119601",
+   "name": "JOCO DOUGLAS SMITH MIDDLE BASIN (WWTP)",
+   "type": "POTW",
+   "receiving_water": "INDIAN CR (1030010132)",
+   "discharge_huc12": "103001010102",
+   "major": "M",
+   "mean_mgd": 11.066,
+   "dmr_month_coverage": 0.87
+  }
+ ],
+ "02146750": [],
+ "02146600": [],
+ "02142900": [],
+ "02334885": [
+  {
+   "npdes_id": "GA0023167",
+   "name": "BUFORD, CITY OF (SOUTHSIDE WPCP)",
+   "type": "POTW",
+   "receiving_water": "N/A, SUWANEE CR, SUWANEE CREEK",
+   "discharge_huc12": "031300010904",
+   "major": "M",
+   "mean_mgd": 1.685,
+   "dmr_month_coverage": 0.38
+  }
+ ],
+ "02337000": [
+  {
+   "npdes_id": "GA0030350",
+   "name": "DOUGLASVILLE-DOUGLAS COUNTY WATER & SEWER AUTHORITY (NORTHSIDE WPCP)",
+   "type": "POTW",
+   "receiving_water": "GOTHARDS CREEK",
+   "discharge_huc12": "031300020203",
+   "major": "N",
+   "mean_mgd": 0.282,
+   "dmr_month_coverage": 0.24
+  },
+  {
+   "npdes_id": "GA0038890",
+   "name": "PAULDING COUNTY WATER SYSTEM (UPPER SWEETWATER WRF)",
+   "type": "POTW",
+   "receiving_water": "NOT APPLICABLE, SWEETWATER CR-CHATT RB, UNNAMED TRIBUTARY TO SWEETWATER CREEK, UT SWEETWATER CREEK - CHATTAHOOCHEE R",
+   "discharge_huc12": "031300020201",
+   "major": "N",
+   "mean_mgd": 0.099,
+   "dmr_month_coverage": 0.36
+  },
+  {
+   "npdes_id": "GA0027171",
+   "name": "VILLA RICA, CITY OF (NORTH SWEETWATER WPCP)",
+   "type": "POTW",
+   "receiving_water": "UNNAMED TRIBUTARY OF TOWN BRANCH, UNNAMMED TRIBUTARY OF TOWN BRANCH",
+   "discharge_huc12": "031300020201",
+   "major": "N",
+   "mean_mgd": 0.397,
+   "dmr_month_coverage": 0.38
+  }
+ ],
+ "03362500": [
+  {
+   "npdes_id": "IN0021300",
+   "name": "CUMBERLAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA BUCK CREEK",
+   "discharge_huc12": "051202040502",
+   "major": "M",
+   "mean_mgd": 1.006,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0050148",
+   "name": "DOE CREEK SEWER UTILITY",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE R/SUGAR/BUCK/DOE CRK",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.092,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0021181",
+   "name": "FRANKLIN WWTP, CITY OF",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR (E WHITE) VIA YOUNGS CR",
+   "discharge_huc12": "051202040604",
+   "major": "M",
+   "mean_mgd": 4.245,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0058009",
+   "name": "GEM UTILITIES, INC. NORTHERN WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA BUCK CR VIA DOE CREEK",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.169,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0059307",
+   "name": "IN-AMERICAN WATER CO - FRANKLIN",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE/YOUNGS/SUGAR/HURRICAN",
+   "discharge_huc12": "051202040602",
+   "major": "N",
+   "mean_mgd": 0.097,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0063398",
+   "name": "INDIANA AMERICAN WATER-JOHNSON COUNTY DISTRICT",
+   "type": "NON-POTW",
+   "receiving_water": "SUGAR CREEK",
+   "discharge_huc12": "051202040703",
+   "major": "N",
+   "mean_mgd": 0.113,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0061859",
+   "name": "NEW PALESTINE NORTH UTILITY WWTP",
+   "type": "POTW",
+   "receiving_water": "OR/E FK WHITE R/SUGAR CREEK",
+   "discharge_huc12": "051202040405",
+   "major": "N",
+   "mean_mgd": 0.032,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0042358",
+   "name": "NEW PALESTINE WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR TO DRIFTWOOD R TO E FK WHT",
+   "discharge_huc12": "051202040405",
+   "major": "N",
+   "mean_mgd": 0.394,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0020966",
+   "name": "NEW WHITELAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA YOUNGS CR VIA E GRASSY",
+   "discharge_huc12": "051202040601",
+   "major": "N",
+   "mean_mgd": 0.445,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0064807",
+   "name": "NINESTAR CONNECT - PHILADELPHIA WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "SUGAR CREEK",
+   "discharge_huc12": "051202040405",
+   "major": "N",
+   "mean_mgd": 0.002,
+   "dmr_month_coverage": 0.02
+  },
+  {
+   "npdes_id": "IN0036528",
+   "name": "SUGAR CREEK UTILITIES, INC.",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE R/DRIFTWOOD R/SUGAR C",
+   "discharge_huc12": "051202040405",
+   "major": "N",
+   "mean_mgd": 0.112,
+   "dmr_month_coverage": 0.61
+  },
+  {
+   "npdes_id": "IN0030040",
+   "name": "THE HOPE CENTER INDY ",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE R/SUGAR CRK/BREIER CR",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.003,
+   "dmr_month_coverage": 0.55
+  },
+  {
+   "npdes_id": "IN0003409",
+   "name": "TOPPAN PACKAGING, USA INC.",
+   "type": "NON-POTW",
+   "receiving_water": "SUGAR CR TO DRIFTWOOD RIVER, SUGAR CREEK",
+   "discharge_huc12": "051202040705",
+   "major": "N",
+   "mean_mgd": 6.375,
+   "dmr_month_coverage": 0.18
+  },
+  {
+   "npdes_id": "IN0059013",
+   "name": "WESTERN HANCOCK UTILITIES",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHT R/SUGAR CRK/BUCK CREEK",
+   "discharge_huc12": "051202040502",
+   "major": "N",
+   "mean_mgd": 0.447,
+   "dmr_month_coverage": 0.67
+  },
+  {
+   "npdes_id": "IN0021415",
+   "name": "WHITELAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA YOUNGS CR VIA BREWER D",
+   "discharge_huc12": "051202040603",
+   "major": "N",
+   "mean_mgd": 0.524,
+   "dmr_month_coverage": 0.77
+  }
+ ],
+ "03361850": [
+  {
+   "npdes_id": "IN0021300",
+   "name": "CUMBERLAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA BUCK CREEK",
+   "discharge_huc12": "051202040502",
+   "major": "M",
+   "mean_mgd": 1.006,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0050148",
+   "name": "DOE CREEK SEWER UTILITY",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE R/SUGAR/BUCK/DOE CRK",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.092,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0058009",
+   "name": "GEM UTILITIES, INC. NORTHERN WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA BUCK CR VIA DOE CREEK",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.169,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0030040",
+   "name": "THE HOPE CENTER INDY ",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHITE R/SUGAR CRK/BREIER CR",
+   "discharge_huc12": "051202040504",
+   "major": "N",
+   "mean_mgd": 0.003,
+   "dmr_month_coverage": 0.55
+  },
+  {
+   "npdes_id": "IN0059013",
+   "name": "WESTERN HANCOCK UTILITIES",
+   "type": "NON-POTW",
+   "receiving_water": "OR/E FK WHT R/SUGAR CRK/BUCK CREEK",
+   "discharge_huc12": "051202040502",
+   "major": "N",
+   "mean_mgd": 0.447,
+   "dmr_month_coverage": 0.67
+  }
+ ],
+ "03362000": [
+  {
+   "npdes_id": "IN0021181",
+   "name": "FRANKLIN WWTP, CITY OF",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR (E WHITE) VIA YOUNGS CR",
+   "discharge_huc12": "051202040604",
+   "major": "M",
+   "mean_mgd": 4.245,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0020966",
+   "name": "NEW WHITELAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA YOUNGS CR VIA E GRASSY",
+   "discharge_huc12": "051202040601",
+   "major": "N",
+   "mean_mgd": 0.445,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IN0021415",
+   "name": "WHITELAND WWTP",
+   "type": "POTW",
+   "receiving_water": "SUGAR CR VIA YOUNGS CR VIA BREWER D",
+   "discharge_huc12": "051202040603",
+   "major": "N",
+   "mean_mgd": 0.524,
+   "dmr_month_coverage": 0.77
+  }
+ ],
+ "05527800": [],
+ "05528000": [
+  {
+   "npdes_id": "IL0071366",
+   "name": "LCDPW - MILL CREEK WRF",
+   "type": "POTW",
+   "receiving_water": "MILL CREEK",
+   "discharge_huc12": "071200040202",
+   "major": "M",
+   "mean_mgd": 0.829,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0020796",
+   "name": "LINDENHURST SD STP",
+   "type": "POTW",
+   "receiving_water": "HASTINGS CREEK",
+   "discharge_huc12": "071200040201",
+   "major": "M",
+   "mean_mgd": 1.28,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0035092",
+   "name": "NSWRD-GURNEE WATER RECLAMATION FACILITY",
+   "type": "POTW",
+   "receiving_water": "DES PLAINES RIVER, DES PLAINES RVR",
+   "discharge_huc12": "040400020501",
+   "major": "M",
+   "mean_mgd": 14.475,
+   "dmr_month_coverage": 1.0
+  }
+ ],
+ "05529000": [
+  {
+   "npdes_id": "IL0022055",
+   "name": "LAKE COUNTY PUBLIC WORKS DEPARTMENT",
+   "type": "POTW",
+   "receiving_water": "APTAKISIC CREEK",
+   "discharge_huc12": "071200040503",
+   "major": "M",
+   "mean_mgd": 9.266,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "IL0071366",
+   "name": "LCDPW - MILL CREEK WRF",
+   "type": "POTW",
+   "receiving_water": "MILL CREEK",
+   "discharge_huc12": "071200040202",
+   "major": "M",
+   "mean_mgd": 0.829,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0022080",
+   "name": "LCDPW-DIAMOND-SYLVAN LAKE WRF",
+   "type": "POTW",
+   "receiving_water": "INDIAN CREEK TRIB TO DES PLAINES RV",
+   "discharge_huc12": "071200040501",
+   "major": "N",
+   "mean_mgd": 0.301,
+   "dmr_month_coverage": 0.31
+  },
+  {
+   "npdes_id": "IL0022071",
+   "name": "LCPWD-NEW CENTURY TOWN WRF",
+   "type": "POTW",
+   "receiving_water": "DES PLAINES RIVER",
+   "discharge_huc12": "071200040503",
+   "major": "M",
+   "mean_mgd": 3.146,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "IL0067881",
+   "name": "LEIDER GREENHOUSES",
+   "type": "NON-POTW",
+   "receiving_water": "APTAKISIC CREEK",
+   "discharge_huc12": "071200040503",
+   "major": "N",
+   "mean_mgd": 0.083,
+   "dmr_month_coverage": 0.26
+  },
+  {
+   "npdes_id": "IL0029530",
+   "name": "LIBERTYVILLE STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "DES PLAINES RIVER",
+   "discharge_huc12": "071200040503",
+   "major": "M",
+   "mean_mgd": 3.301,
+   "dmr_month_coverage": 0.62
+  },
+  {
+   "npdes_id": "IL0020796",
+   "name": "LINDENHURST SD STP",
+   "type": "POTW",
+   "receiving_water": "HASTINGS CREEK",
+   "discharge_huc12": "071200040201",
+   "major": "M",
+   "mean_mgd": 1.28,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0022501",
+   "name": "MUNDELEIN STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "DES PLAINES RIVER",
+   "discharge_huc12": "071200040503",
+   "major": "M",
+   "mean_mgd": 3.247,
+   "dmr_month_coverage": 0.2
+  },
+  {
+   "npdes_id": "IL0035092",
+   "name": "NSWRD-GURNEE WATER RECLAMATION FACILITY",
+   "type": "POTW",
+   "receiving_water": "DES PLAINES RIVER, DES PLAINES RVR",
+   "discharge_huc12": "040400020501",
+   "major": "M",
+   "mean_mgd": 14.475,
+   "dmr_month_coverage": 1.0
+  },
+  {
+   "npdes_id": "IL0024350",
+   "name": "UNIVERSITY OF ST MARY OF THE LAKE / MUNDELEIN SEMINARY STP",
+   "type": "NON-POTW",
+   "receiving_water": "ST MARYS LAKE",
+   "discharge_huc12": "070900050107",
+   "major": "N",
+   "mean_mgd": 0.016,
+   "dmr_month_coverage": 0.96
+  }
+ ],
+ "05528500": [],
+ "05536255": [],
+ "05536275": [
+  {
+   "npdes_id": "IL0024473",
+   "name": "AQUA ILLINOIS - UNIVERSITY PARK WWTF",
+   "type": "NON-POTW",
+   "receiving_water": "DEER CREEK",
+   "discharge_huc12": "071200030201",
+   "major": "M",
+   "mean_mgd": 1.991,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0035220",
+   "name": "INNOPHOS INC",
+   "type": "NON-POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "major": "N",
+   "mean_mgd": 0.108,
+   "dmr_month_coverage": 0.35
+  },
+  {
+   "npdes_id": "IL0001937",
+   "name": "MATERIAL SERVICE CORP-YARD 41",
+   "type": "NON-POTW",
+   "receiving_water": "THORN CREEK",
+   "discharge_huc12": "071200030204",
+   "major": "N",
+   "mean_mgd": 2.037,
+   "dmr_month_coverage": 0.15
+  },
+  {
+   "npdes_id": "IL0026794",
+   "name": "PARADISE RE LLC STP",
+   "type": "NON-POTW",
+   "receiving_water": "LANSING DRAINAGE DITCH",
+   "discharge_huc12": "071200030203",
+   "major": "N",
+   "mean_mgd": 0.042,
+   "dmr_month_coverage": 0.61
+  },
+  {
+   "npdes_id": "IL0027723",
+   "name": "THORN CREEK BASIN SD STP",
+   "type": "POTW",
+   "receiving_water": "THORN CREEK",
+   "discharge_huc12": "071200030204",
+   "major": "M",
+   "mean_mgd": 14.0,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "05536290": [
+  {
+   "npdes_id": "IL0050202",
+   "name": "AQUA ILLINOIS - PLUM CREEK STP",
+   "type": "NON-POTW",
+   "receiving_water": "PLUM CREEK",
+   "discharge_huc12": "071200030301",
+   "major": "N",
+   "mean_mgd": 0.218,
+   "dmr_month_coverage": 0.97
+  },
+  {
+   "npdes_id": "IL0024473",
+   "name": "AQUA ILLINOIS - UNIVERSITY PARK WWTF",
+   "type": "NON-POTW",
+   "receiving_water": "DEER CREEK",
+   "discharge_huc12": "071200030201",
+   "major": "M",
+   "mean_mgd": 1.991,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0031798",
+   "name": "AQUA ILLINOIS - WILLOWBROOK STP",
+   "type": "NON-POTW",
+   "receiving_water": "KLEMME CREEK",
+   "discharge_huc12": "071200030302",
+   "major": "N",
+   "mean_mgd": 0.419,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "IN0045985",
+   "name": "CCL DESIGN",
+   "type": "NON-POTW",
+   "receiving_water": "LITTLE CALUMET R VIA SCHERERVILLE D",
+   "discharge_huc12": "071200030304",
+   "major": "N",
+   "mean_mgd": 0.071,
+   "dmr_month_coverage": 0.23
+  },
+  {
+   "npdes_id": "IN0039331",
+   "name": "DYER WASTEWATER TREATMENT PLANT",
+   "type": "POTW",
+   "receiving_water": "DAM/LITTLE CALUMET/HART DIT/PLUM CR",
+   "discharge_huc12": "071200030304",
+   "major": "M",
+   "mean_mgd": 1.843,
+   "dmr_month_coverage": 0.58
+  },
+  {
+   "npdes_id": "IN0064910",
+   "name": "ENBRIDGE ENERGY LIMITED PARTNERSHIP  GRIFFITH TERMINAL",
+   "type": "NON-POTW",
+   "receiving_water": "CADY MARSH DITCH, UNNAMED TRIB TO CADY MARSH DITCH, UNNAMED TRIBUTARY, UNNAMED TRIBUTARY TO CADY MARSH DITCH, UNT TO CADY MARSH DITCH",
+   "discharge_huc12": "071200030303",
+   "major": "N",
+   "mean_mgd": 1.261,
+   "dmr_month_coverage": 0.18
+  },
+  {
+   "npdes_id": "IL0035220",
+   "name": "INNOPHOS INC",
+   "type": "NON-POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "major": "N",
+   "mean_mgd": 0.108,
+   "dmr_month_coverage": 0.35
+  },
+  {
+   "npdes_id": "IL0001937",
+   "name": "MATERIAL SERVICE CORP-YARD 41",
+   "type": "NON-POTW",
+   "receiving_water": "THORN CREEK",
+   "discharge_huc12": "071200030204",
+   "major": "N",
+   "mean_mgd": 2.037,
+   "dmr_month_coverage": 0.15
+  },
+  {
+   "npdes_id": "IL0026794",
+   "name": "PARADISE RE LLC STP",
+   "type": "NON-POTW",
+   "receiving_water": "LANSING DRAINAGE DITCH",
+   "discharge_huc12": "071200030203",
+   "major": "N",
+   "mean_mgd": 0.042,
+   "dmr_month_coverage": 0.61
+  },
+  {
+   "npdes_id": "IN0062821",
+   "name": "PEPSI BEVERAGES COMPANY MUNSTER OPERATIONS",
+   "type": "NON-POTW",
+   "receiving_water": "CALUMET R VIA STORM SEWER, CALUMET RIVER VIA STORM SEWER, LITTLE CALUMET RIVER",
+   "discharge_huc12": "071200030304",
+   "major": "N",
+   "mean_mgd": 0.044,
+   "dmr_month_coverage": 0.14
+  },
+  {
+   "npdes_id": "IN0024457",
+   "name": "SCHERERVILLE WWTP",
+   "type": "POTW",
+   "receiving_water": "LITTLE CALUMET R VIA SCHERERVILLE D",
+   "discharge_huc12": "071200030304",
+   "major": "M",
+   "mean_mgd": 5.459,
+   "dmr_month_coverage": 0.78
+  },
+  {
+   "npdes_id": "IL0027723",
+   "name": "THORN CREEK BASIN SD STP",
+   "type": "POTW",
+   "receiving_water": "THORN CREEK",
+   "discharge_huc12": "071200030204",
+   "major": "M",
+   "mean_mgd": 14.0,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "05536195": [
+  {
+   "npdes_id": "IL0050202",
+   "name": "AQUA ILLINOIS - PLUM CREEK STP",
+   "type": "NON-POTW",
+   "receiving_water": "PLUM CREEK",
+   "discharge_huc12": "071200030301",
+   "major": "N",
+   "mean_mgd": 0.218,
+   "dmr_month_coverage": 0.97
+  },
+  {
+   "npdes_id": "IL0031798",
+   "name": "AQUA ILLINOIS - WILLOWBROOK STP",
+   "type": "NON-POTW",
+   "receiving_water": "KLEMME CREEK",
+   "discharge_huc12": "071200030302",
+   "major": "N",
+   "mean_mgd": 0.419,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "IN0045985",
+   "name": "CCL DESIGN",
+   "type": "NON-POTW",
+   "receiving_water": "LITTLE CALUMET R VIA SCHERERVILLE D",
+   "discharge_huc12": "071200030304",
+   "major": "N",
+   "mean_mgd": 0.071,
+   "dmr_month_coverage": 0.23
+  },
+  {
+   "npdes_id": "IN0039331",
+   "name": "DYER WASTEWATER TREATMENT PLANT",
+   "type": "POTW",
+   "receiving_water": "DAM/LITTLE CALUMET/HART DIT/PLUM CR",
+   "discharge_huc12": "071200030304",
+   "major": "M",
+   "mean_mgd": 1.843,
+   "dmr_month_coverage": 0.58
+  },
+  {
+   "npdes_id": "IN0064910",
+   "name": "ENBRIDGE ENERGY LIMITED PARTNERSHIP  GRIFFITH TERMINAL",
+   "type": "NON-POTW",
+   "receiving_water": "CADY MARSH DITCH, UNNAMED TRIB TO CADY MARSH DITCH, UNNAMED TRIBUTARY, UNNAMED TRIBUTARY TO CADY MARSH DITCH, UNT TO CADY MARSH DITCH",
+   "discharge_huc12": "071200030303",
+   "major": "N",
+   "mean_mgd": 1.261,
+   "dmr_month_coverage": 0.18
+  },
+  {
+   "npdes_id": "IN0062821",
+   "name": "PEPSI BEVERAGES COMPANY MUNSTER OPERATIONS",
+   "type": "NON-POTW",
+   "receiving_water": "CALUMET R VIA STORM SEWER, CALUMET RIVER VIA STORM SEWER, LITTLE CALUMET RIVER",
+   "discharge_huc12": "071200030304",
+   "major": "N",
+   "mean_mgd": 0.044,
+   "dmr_month_coverage": 0.14
+  },
+  {
+   "npdes_id": "IN0024457",
+   "name": "SCHERERVILLE WWTP",
+   "type": "POTW",
+   "receiving_water": "LITTLE CALUMET R VIA SCHERERVILLE D",
+   "discharge_huc12": "071200030304",
+   "major": "M",
+   "mean_mgd": 5.459,
+   "dmr_month_coverage": 0.78
+  }
+ ],
+ "04087220": [],
+ "04087240": [],
+ "05551200": [
+  {
+   "npdes_id": "IL0045411",
+   "name": "ILLINOIS AMERICAN WATER COMPANY - FERSON CREEK STP",
+   "type": "NON-POTW",
+   "receiving_water": "FERSON CREEK",
+   "discharge_huc12": "071200070103",
+   "major": "N",
+   "mean_mgd": 0.135,
+   "dmr_month_coverage": 0.98
+  }
+ ],
+ "05551700": [
+  {
+   "npdes_id": "IL0036412",
+   "name": "YORKVILLE-BRISTOL SD STP",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "071200070202",
+   "major": "M",
+   "mean_mgd": 2.276,
+   "dmr_month_coverage": 0.98
+  }
+ ],
+ "08061540": [],
+ "05427948": []
+}
