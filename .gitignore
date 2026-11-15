@@ -24,3 +24,6 @@ experiments/**/checkpoints/
 
 # Third-party code cloned for inspection
 external/
+
+# Final trained models are committed (small): keep run model.pt files
+!experiments/runs/*/model.pt

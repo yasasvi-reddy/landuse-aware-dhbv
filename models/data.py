@@ -1,0 +1,99 @@
+"""Assemble model-ready arrays from the Phase 2 named blocks (shared by Models A, B, C).
+
+    d = CatchmentData(staids, model="A")
+    d.x_phy        [T, B, 3]  raw HBV forcing: prcp (mm/d), tmean (deg C), pet (mm/d)
+    d.xc_nn        [T, B, F]  normalized NN inputs: dynamic block variables, then static attributes tiled over time
+    d.y            [T, B]     measured streamflow (mm/d); USGS-estimated days are NaN
+    d.dates        DatetimeIndex of length T (1980-01-01 .. 2023-12-31)
+
+Normalization statistics come from the TRAINING period only (and, for static attributes, across the training
+catchments). They are returned by .stats and saved with each run.
+"""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "preprocessing"))
+from blocks import load_blocks  # noqa: E402
+from definitions import MODEL_BLOCKS, TEST, TRAIN, WARMUP  # noqa: E402
+
+PHYS_VARS = ("prcp", "tmean", "pet")
+# NN dynamic inputs per block. Weather follows dPLHBV (P, T, PET); land-use blocks are added for Models B and C.
+NN_DYNAMIC = {
+    "weather": ("prcp", "tmean", "pet"),
+    "landuse": ("pct_urban", "pct_developed_open", "pct_agriculture", "pct_forest", "pct_wetland_water", "pct_other"),
+    "landuse_lag": ("change_3yr_urban", "change_3yr_developed_open", "change_3yr_agriculture", "change_3yr_forest",
+                    "change_3yr_wetland_water", "change_3yr_other", "change_magnitude_3yr",
+                    "years_since_major_transition", "transition_censored"),
+}
+# Skewed, non-negative rainfall-like variables get hydroDL's log-sqrt transform before z-scoring.
+LOG_SQRT = {"prcp", "pet"}
+
+
+def main_comparison_staids():
+    sel = pd.read_csv(ROOT / "docs" / "phase1" / "selected_catchments.csv", dtype={"STAID": str})
+    return sel.loc[sel.main_comparison.astype(bool), "STAID"].tolist()
+
+
+def _transform(name, x):
+    return np.log10(np.sqrt(np.clip(x, 0, None)) + 0.1) if name in LOG_SQRT else x
+
+
+class CatchmentData:
+    def __init__(self, staids, model, stats=None):
+        self.staids = list(staids)
+        self.model = model
+        blocks = MODEL_BLOCKS[model]
+        loaded = {s: load_blocks(s, blocks + ("target",)) for s in self.staids}
+        self.dates = loaded[self.staids[0]]["weather"].index
+        train = (self.dates >= TRAIN[0]) & (self.dates <= TRAIN[1])
+
+        self.x_phy = np.stack([loaded[s]["weather"][list(PHYS_VARS)].to_numpy() for s in self.staids], axis=1)
+        self.y = np.stack([loaded[s]["target"]["q_mm_measured"].to_numpy() for s in self.staids], axis=1)
+
+        dyn_names, dyn = [], []
+        for b in blocks:
+            if b == "static":
+                continue
+            for v in NN_DYNAMIC[b]:
+                dyn_names.append(v)
+                dyn.append(np.stack([_transform(v, loaded[s][b][v].to_numpy()) for s in self.staids], axis=1))
+        dyn = np.stack(dyn, axis=-1)                                     # [T, B, Fd]
+        static = pd.DataFrame({s: loaded[s]["static"] for s in self.staids}).T  # [B, Fs]
+        self.dyn_names, self.static_names = dyn_names, list(static.columns)
+
+        if stats is None:
+            dtr = dyn[train]
+            stats = {"dynamic": {n: [float(np.nanmean(dtr[..., i])), float(np.nanstd(dtr[..., i]))]
+                                 for i, n in enumerate(dyn_names)},
+                     "static": {n: [float(static[n].mean()), float(static[n].std(ddof=0))] for n in static.columns},
+                     "train_staids": self.staids, "train_period": list(TRAIN)}
+        self.stats = stats
+
+        def z(x, mu_sd):
+            mu, sd = mu_sd
+            return (x - mu) / (sd if sd > 1e-12 else 1.0)
+
+        dyn_n = np.stack([z(dyn[..., i], stats["dynamic"][n]) for i, n in enumerate(dyn_names)], axis=-1)
+        st_n = np.stack([z(static[n].to_numpy(), stats["static"][n]) for n in self.static_names], axis=-1)
+        st_n = np.broadcast_to(st_n[None], (len(self.dates),) + st_n.shape)
+        self.xc_nn = np.nan_to_num(np.concatenate([dyn_n, st_n], axis=-1)).astype(np.float32)
+        self.x_phy = self.x_phy.astype(np.float32)
+        self.y = self.y.astype(np.float32)
+
+    def idx(self, date):
+        return int(self.dates.get_loc(pd.Timestamp(date)))
+
+    @property
+    def n_inputs(self):
+        return self.xc_nn.shape[-1]
+
+    def save_stats(self, path):
+        Path(path).write_text(json.dumps(self.stats, indent=1))
+
+
+PERIODS = {"warmup": WARMUP, "train": TRAIN, "test": TEST}
