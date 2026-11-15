@@ -311,3 +311,45 @@ Built with the same HR method as Buffalo (`data/raw/_nhdplushr/<hu4>/basins/`), 
   - NHDPlus HR is the low outlier against GAGES-II, USGS and the outline: Gurnee and Des Plaines −6%, Blackberry
     −21%, Kress −23%. That is likely HR network topology in flat, ditched terrain.
 - **Nothing was changed for these 7. The decision is per catchment; multi-seed training is on hold.**
+
+## Outline-consistency rule and decisions (2026-11-15)
+
+**Rule.**
+- **Rebuild** a catchment on the NHDPlus HR outline only if its outline disagrees by more than 5% with the area
+  that the majority of the other independent sources (GAGES-II, USGS total, NHDPlus HR) agree on.
+- **Keep** the current outline when it agrees with at least two of the other three, and disclose the mismatch.
+
+**Applied:**
+
+| Catchment | Decision | Outcome |
+|---|---|---|
+| **McAlpine at Sardis (02146600)** | rebuilt on NHDPlus HR | 111.4 → 100.2 km² |
+| **Buck Cr (03361850)** | rebuilt on NHDPlus HR | 214.4 → 202.3 km² |
+| Des Plaines nr Gurnee, Des Plaines nr Des Plaines, Blackberry Cr, Kress Cr | outline kept, mismatch disclosed | each outline agrees with GAGES-II and USGS |
+| **Youngs Cr** | outline kept per the explicit decision | **conflicts with the rule** (see below) |
+
+**Sardis and Buck rebuilds** use the same method as Buffalo Cr. Old vs new:
+
+| | Sardis 02146600 | Buck 03361850 |
+|---|---|---|
+| Urban 1985 → 2023 (%) | 33.9 → 52.6 became 33.7 → 53.0 | 16.4 → 32.5 became 16.9 → 33.6 |
+| Major-transition years | 16 → 17 | 11 → 11 |
+| Runoff area (km²) | 100.2 → 100.2 | 204.0 → 202.3 |
+| Training runoff ratio | 0.348 → 0.348 | 0.375 → 0.378 |
+| Fu ω | 2.20 → 2.20 | 2.29 → 2.28 |
+| Step-change verdict | normal → normal | normal → normal |
+| Effluent | 0% → 0% | 2.3% → 2.3% |
+
+- **Indiana cluster:** Buck's new outline lies 99.0% inside Sugar Cr's outline (the remainder is a boundary sliver
+  between the HR and NLDI delineations). Edges and `nested_pairs.csv` are **unchanged**; the cluster structure is
+  intact.
+- **No step-change verdict changed** across the 18.
+
+**Youngs Cr: rule vs decision conflict.** GAGES-II (260.4) and NHDPlus HR (257.6) agree. The outline (281.5) differs
+from them by ~8% and agrees only with the c. 1970 USGS figure (277.1), i.e. one of the three other sources. Under the
+written rule, Youngs Cr would be rebuilt. The decision list says keep. Its land use is insensitive either way (max
+0.9 pp; urban change +14.4 vs +14.9 pp). **Pending confirmation before the dataset is frozen.**
+
+**Registered sensitivity check, for final evaluation (not run now):** rerun Kress Cr (05540060) under its NHDPlus HR
+outline and report whether the model ranking changes. Kress's urban change is outline-sensitive: +25.3 pp under the
+current outline vs +19.8 pp under HR.

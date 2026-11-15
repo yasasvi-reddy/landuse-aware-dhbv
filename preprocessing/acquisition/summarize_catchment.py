@@ -21,6 +21,11 @@ OUT = DOCS / "catchments"
 # Confounds that could not be quantified and are a real risk to land-use attribution for that catchment.
 # Rendered as a prominent section of the catchment summary; see docs/phase1/README.md for the analysis.
 RISK_NOTES = {
+    "03361850": ["**Rebuilt on an NHDPlus HR outline (outline-consistency rule, 2026-11-15).** The NLDI outline (214.4 km2) disagreed by >5% with GAGES-II 204.0, USGS 204.1 and NHDPlus HR 202.3 km2. The new outline is the union of NHDPlus HR catchments upstream of the snapped outlet (202.3 km2); the old one is kept as basin_nldi.geojson. Recomputed as for Buffalo Cr. Small changes: urban 16.4 -> 32.5% became 16.9 -> 33.6%; runoff ratio 0.375 -> 0.378; Fu omega 2.28; step-change verdict unchanged. Nesting in 03362500 unchanged (99.0% inside its outline); edges and nested pairs unchanged."],
+    "05540060": ["**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 49.0 km2; NHDPlus HR gives 37.4 km2 (+30.9%), GAGES-II 48.6 km2, USGS total 46.9 km2. Kept: the outline agrees with GAGES-II and USGS; NHDPlus HR is the low outlier. **Its urban change is outline-sensitive: +25.3 pp under the current outline vs +19.8 pp under HR** (max 4.5 pp in any category and year). Registered sensitivity check for final evaluation: rerun Kress under the HR outline and report whether the model ranking changes (not run yet; docs/phase3/pre_training_checks.md)."],
+    "05551700": ["**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 190.1 km2; NHDPlus HR gives 143.5 km2 (+32.5%), GAGES-II 182.2 km2, USGS total 181.8 km2. Kept: the outline agrees with GAGES-II and USGS; NHDPlus HR is the low outlier. Land use differs by up to 2.2 pp (urban change +19.6 vs +17.9 pp)."],
+    "05529000": ["**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 949.4 km2; NHDPlus HR gives 890.6 km2 (+6.6%), GAGES-II 943.1 km2, USGS total 932.4 km2. Kept: the outline agrees with GAGES-II and USGS; NHDPlus HR is the low outlier. Land use is insensitive to it (max 0.7 pp; urban change +15.1 vs +14.8 pp)."],
+    "05528000": ["**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 606.5 km2; NHDPlus HR gives 569.7 km2 (+6.5%), GAGES-II 603.8 km2, USGS total 600.9 km2. Kept: the outline agrees with GAGES-II and USGS; NHDPlus HR is the low outlier. Land use is insensitive to it (max 0.9 pp; urban change +12.7 vs +12.3 pp)."],
     "05528500": [
         "**Rebuilt on an NHDPlus HR outline (decision 2026-11-15).** USGS (50.8 km2) and NHDPlus HR (50.5 km2) "
         "agree against GAGES-II (58.1 km2) and the NLDI outline (59.1 km2). The outline is now the union of NHDPlus "
@@ -35,6 +40,8 @@ RISK_NOTES = {
         "rebuild. Nesting in 05529000 is unchanged (99.9% inside its outline; edges and nested pairs unchanged).",
     ],
     "03362000": [
+        "**Outline caveat (outline-consistency rule, 2026-11-15).** The outline used for land use and weather is 281.5 km2; NHDPlus HR gives 257.6 km2 (+9.3%), GAGES-II 260.4 km2, USGS total 277.1 km2. Kept per the explicit decision of 2026-11-15. Note: under the written outline-consistency rule it would qualify for a rebuild, because GAGES-II and NHDPlus HR agree (~259 km2) and the outline differs from them by ~8%, agreeing only with the older USGS figure. This conflict is pending confirmation. Land use is insensitive to it: max 0.9 pp difference, urban change +14.4 vs +14.9 pp under HR.",
+        "",
         "**Disclosed caveat (decision 2026-11-15).** Its annual runoff ratio steps up after WY2001 (0.36 -> 0.47, "
         "Pettitt p = 0.003) at flat precipitation, and the step is not shared by neighbouring Buck Cr (difference "
         "p = 0.002). This meets the statistical criteria of the uniform step-change screen "
@@ -43,10 +50,7 @@ RISK_NOTES = {
         "the hypothesis itself. Part of the rise may be growth in wastewater effluent (Franklin WWTP, 5.0% of mean "
         "flow in 2010-2023), and land-use and effluent contributions cannot be fully separated.",
         "",
-        "**Drainage-area caveat (2026-11-15).** The runoff depth uses GAGES-II 260.4 km2, which NHDPlus HR confirms "
-        "(257.6 km2, -1.1%). Current USGS NWIS gives 107 mi2 = 277.1 km2 (+6.4%, total area, last revised in WSP "
-        "2109, c. 1970), and the NLDI polygon used for land use and Daymet is 281.5 km2 (+8.1%). The water balance "
-        "closes under any of these areas (Fu omega 2.25-2.45). Kept on GAGES-II per the decision rule.",
+        "(See the outline caveat above for the drainage-area comparison.)",
     ],
     "02334885": [
         "**Baseline note for Models B-D (2026-11-15).** Under Model A (run1), FC sits at its upper bound "
@@ -77,6 +81,8 @@ RISK_NOTES = {
         "docs/phase3/charlotte/.",
     ],
     "02146600": [
+        "**Rebuilt on an NHDPlus HR outline (outline-consistency rule, 2026-11-15).** The NLDI outline (111.4 km2) disagreed by >5% with GAGES-II 100.2, USGS 100.0 and NHDPlus HR 100.2 km2. The new outline is the union of NHDPlus HR catchments upstream of the snapped outlet (100.2 km2); the old one is kept as basin_nldi.geojson. Land use, lag features, the Daymet centroid, the PET calibration, climate attributes and runoff depth were recomputed. Changes are small: urban 1985 -> 2023 from 33.9 -> 52.6 to 33.7 -> 53.0%; runoff ratio 0.348 unchanged; step-change verdict unchanged.",
+        "",
         "**Disclosed caveat.** A smaller runoff-ratio decline after WY1998 (0.34 -> 0.31), not statistically "
         "significant (Pettitt p = 0.11, Mann-Kendall p = 0.19). Records rated 'good' in WDR 2002 but 'fair' in "
         "WDR 2005; the stage-discharge relation is stable. Kept in the main comparison. See docs/phase3/charlotte/.",

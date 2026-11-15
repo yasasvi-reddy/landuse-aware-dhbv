@@ -40,6 +40,10 @@ RUNOFF_AREA_KM2 = {
     "05427948": (17.08 * 2.589988, "USGS contributing drainage area (17.08 mi2; total 18.3 mi2)"),
     "05528500": (None, "NHDPlus HR outline area (two sources agree: USGS 50.8, NHDPlus HR 50.5 km2; "
                        "GAGES-II 58.1 is the outlier)"),  # None: use the area of data/raw/<staid>/basin.geojson
+    "02146600": (None, "NHDPlus HR outline area (outline-consistency rule: NLDI outline 111.4 km2 disagreed by >5% "
+                       "with GAGES-II 100.2, USGS 100.0, NHDPlus HR 100.2)"),
+    "03361850": (None, "NHDPlus HR outline area (outline-consistency rule: NLDI outline 214.4 km2 disagreed by >5% "
+                       "with GAGES-II 204.0, USGS 204.1, NHDPlus HR 202.3)"),
 }
 
 # Section 7: static land-use snapshot year for Model A
