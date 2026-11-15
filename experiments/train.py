@@ -120,10 +120,13 @@ def main():
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--seed", type=int, help="override the default seed (multi-seed runs)")
     a = ap.parse_args()
     cfg = dict(dhbv.DEFAULTS)
     if a.epochs:
         cfg["epochs"] = a.epochs
+    if a.seed is not None:
+        cfg["seed"] = a.seed
     seed_all(cfg["seed"])
     out = ROOT / "experiments" / "runs" / f"model_{a.model}_{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
