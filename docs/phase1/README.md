@@ -3,10 +3,10 @@
 Run date: 2026-11-13. Scripts: `preprocessing/acquisition/`. Raw data: `data/raw/<STAID>/` (gitignored; each
 folder has a sha256 `manifest.json`, copied to `catchments/<STAID>_manifest.json`).
 
-## Selected catchments (20)
+## Selected catchments (21)
 
 Final as of 2026-11-14. The first round selected 8; the expansion round brought it to 22; the data-quality
-resolutions below removed the 3 effluent-dominated Calumet gauges and added Hickory Creek. Connectivity is from
+resolutions below removed the 3 effluent-dominated Calumet gauges and added Hickory Creek and Kress Creek. Connectivity is from
 the NHDPlus HR trace (`topology_verification.md`), which agrees with the NLDI flags on all 53 pool gauges it
 covered.
 
@@ -20,8 +20,8 @@ covered.
 | root_river (WI) | 2 | 1 | no | 2 | 1 |
 | atlanta | 2 | 0 | no (shared network only) | 0 | 0 |
 | fox_river (IL) | 2 | 0 | no (shared network only) | 0 | 0 |
-| isolated: calumet (Butterfield Cr), hickory, tx, wi | 4 × 1 | 0 | no | 0 | 0 |
-| **Total** | **20** | **7** | **1 cluster** | **11** | **8** |
+| isolated: calumet (Butterfield Cr), hickory, kress, tx, wi | 5 × 1 | 0 | no | 0 | 0 |
+| **Total** | **21** | **7** | **1 cluster** | **11** | **8** |
 
 Every nested (upstream ⊂ downstream) pair is in `nested_pairs.csv`. Use it for incremental drainage area, and
 never split a pair across train and test:
@@ -55,6 +55,7 @@ never split a pair across train and test:
 | isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | 0.0 | +46.5 pp | 1 |
 | isolated_wi | 05427948 | Pheasant Branch At Middleton, Wi | 47 | 1.000 / **0.984** | 1.6 | 0.0 | +24.4 pp | 1 |
 | isolated_hickory | 05539000 | Hickory Creek At Joliet, Il | 279 | 1.000 / **0.878** | 12.2 | **11.2** (disclosed) | +27.7 pp | 1 |
+| isolated_kress | 05540060 | Kress Creek At West Chicago, Il | 49 | 0.978 / **0.894** | 8.6 | 0.0 | +23.9 pp | 1 |
 
 - **"Measured-only"** excludes USGS-estimated days and is the figure that reflects real data availability. The
   "any value" figure is what earlier versions of this README reported as completeness.
@@ -105,8 +106,8 @@ and are excluded in code (`MISATTRIBUTED`):
   Woodridge-Greene Valley, Downers Grove) all discharge into the DuPage, so this doesn't hinge on attribution.
 - **Warrenville's dry-month share above 100%** suggests one or two plants near it discharge just below the gauge.
   Even so, Naperville and Shorewood are well above 15% with or without them.
-- **Kress Cr is now clean** but would be an unconnected basin inside the rejected chain. It's eligible as an
-  isolated addition, but not added.
+- **Kress Cr is now clean** and was added as an unconnected basin (2026-11-14). Compromises: a 311-day NWIS gap
+  (97.8% overlap) and an HR area ratio of 0.77 (NLDI 1.01).
 
 **Consequences for the rest of the selection:**
 
@@ -185,13 +186,13 @@ their HU4s found no further relations. They're kept for Models A/B/C but don't c
 
 **Order of additions.** Connected additions came first (Des Plaines, then the Root River pair). Unconnected basins
 with strong land-use signals and clean records were then added: Ferson and Blackberry Creeks, Rowlett Creek,
-Pheasant Branch, and Hickory Creek (2026-11-14).
+Pheasant Branch, Hickory Creek and Kress Creek (2026-11-14).
 
 ### Rejected candidates (`rejected_candidates.csv`)
 
 | Candidate | Reason |
 |---|---|
-| DuPage chain (05540060 → 05540095 → 05540130 → 05540500) | effluent 25-33% of mean flow; Kress Cr is clean but would sit unconnected inside the rejected chain |
+| DuPage chain (05540095 → 05540130 → 05540500) | effluent 25-33% of mean flow (Kress Cr, the clean head of the chain, is selected as an unconnected basin) |
 | Calumet chain (05536275, 05536290, 05536195) | effluent 20-27% of mean flow (removed 2026-11-14) |
 | 05536215 Thorn Cr at Glenwood | effluent 43% |
 | 06893300 Indian Cr KS | effluent 35% |

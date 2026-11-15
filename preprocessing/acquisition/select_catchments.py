@@ -63,6 +63,9 @@ SELECTED = {
     "05539000": ("isolated_hickory", "Isolated (HR: no selected gauge up/downstream). Rank 8: +27.7 pp, complete "
                                      "record. Disclosed: effluent 11.2% of mean flow (Joliet Eastside STP excluded: "
                                      "it discharges to the Des Plaines R). 12% estimated flows."),
+    "05540060": ("isolated_kress", "Unconnected: it sits inside the rejected DuPage chain (its downstream gauges carry "
+                                   "25-33% effluent). Effluent ~0% after attribution correction. +23.9 pp, NLDI 1.01. "
+                                   "Compromises: 97.8% overlap with a 311-day gap; HR area ratio 0.77."),
 }
 
 REJECTED = {
@@ -79,8 +82,6 @@ REJECTED = {
                 "identical (212 vs 254 km2), so the pair adds little.",
     "02335870": "Sope Creek GA (Atlanta network partner): 84% developed in 1985, only 9 pp change.",
     # ---- Expansion round ----
-    "05540060": "Kress Cr: effluent ~0% after correcting attribution (West Chicago and St. Charles plants discharge "
-                "elsewhere), but it would sit unconnected inside the rejected DuPage chain. Not added; eligible.",
     "05535070": "North Branch Chicago chain (rejected on the NPDES proxy, not re-run volumetrically): Highland Park "
                 "NPDES 1.94, Albany Ave has 69% "
                 "overlap, Lake Forest fails both area checks (NLDI 1.80, HR 1.63). The remaining Deerfield -> Niles "

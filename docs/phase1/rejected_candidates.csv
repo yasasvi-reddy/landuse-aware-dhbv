@@ -6,7 +6,6 @@ STAID,rank,STANAME,STATE,overlap_completeness,dev_change_1985_2023,rejection_rea
 05536000,104,"NORTH BRANCH CHICAGO RIVER AT NILES, IL",IL,1,5.842,"North Branch Chicago River IL nested set: ~82% developed in 1985 (little room for change), 05535000 area mismatch (1.80), 05536105 69% overlap record."
 01451500,36,"Little Lehigh Creek near Allentown, PA",PA,1,18.78,"Little Lehigh Creek PA nested pair: carbonate karst baseflow, and the two basins are nearly identical (212 vs 254 km2), so the pair adds little."
 02335870,83,"SOPE CREEK NEAR MARIETTA, GA",GA,1,9.158,"Sope Creek GA (Atlanta network partner): 84% developed in 1985, only 9 pp change."
-05540060,143,"KRESS CREEK AT WEST CHICAGO, IL",IL,0.978,23.93,"Kress Cr: effluent ~0% after correcting attribution (West Chicago and St. Charles plants discharge elsewhere), but it would sit unconnected inside the rejected DuPage chain. Not added; eligible."
 05535070,99,"SKOKIE RIVER NEAR HIGHLAND PARK, IL",IL,1,7.071,"North Branch Chicago chain (rejected on the NPDES proxy, not re-run volumetrically): Highland Park NPDES 1.94, Albany Ave has 69% overlap, Lake Forest fails both area checks (NLDI 1.80, HR 1.63). The remaining Deerfield -> Niles pair has little change (~82% developed by 1985)."
 05536275,75,"THORN CREEK AT THORNTON, IL",IL,1,10.1,"Thorn Cr at Thornton: effluent 20.3% of mean flow (Thorn Creek Basin SD STP, University Park, quarry dewatering)."
 05536290,87,"LITTLE CALUMET RIVER AT SOUTH HOLLAND, IL",IL,1,8.504,Little Calumet R at South Holland: effluent 21.3% of mean flow.
