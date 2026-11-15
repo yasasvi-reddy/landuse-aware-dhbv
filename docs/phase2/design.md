@@ -112,8 +112,11 @@ Daymet has 365 days every year and omits Dec 31 in leap years. That day is fille
 
 - **Units.** Discharge is converted to mm/day:
   `q_mm = q_cfs · 0.0283168 · 86400 / (A · 10⁶) · 1000`.
-- **Area A.** The GAGES-II drainage area by default. Where USGS publishes a *contributing* drainage area more than
-  2% smaller, A is the contributing area (rule added 2026-11-15; `definitions.CONTRIBUTING_AREA_KM2`).
+- **Area A.** The GAGES-II drainage area by default. Overrides are listed in `definitions.RUNOFF_AREA_KM2`, each
+  with its source:
+  - where USGS publishes a *contributing* drainage area more than 2% smaller, A is the contributing area (rule
+    added 2026-11-15);
+  - where a basin was rebuilt on an NHDPlus HR outline (decision 2026-11-15, Buffalo Cr), A is that outline's area.
   - Of the 21 selected gauges, only Pheasant Branch (05427948) qualifies: 44.2 vs 46.9 km².
   - The same area is used for the static `log_area_km2` attribute.
   - Each file records `runoff_area_km2` and `runoff_area_source`.

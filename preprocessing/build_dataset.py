@@ -17,7 +17,7 @@ import xarray as xr
 sys.path.insert(0, str(Path(__file__).resolve().parent / "acquisition"))
 from common import DOCS as PHASE1_DOCS, RAW, get, load_gagesii, load_nwis  # noqa: E402
 
-from definitions import (CATEGORIES, CFS_TO_M3S, CONTRIBUTING_AREA_KM2, DATE_END, DATE_START,  # noqa: E402
+from definitions import (CATEGORIES, CFS_TO_M3S, DATE_END, DATE_START, RUNOFF_AREA_KM2,  # noqa: E402
                          HAMON_KPEC, NLCD_FIRST_YEAR, STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
 import pet_calibration  # noqa: E402
 from landuse import annual_landuse, backfill_years, category_rasters  # noqa: E402
@@ -101,9 +101,27 @@ def gagesii_static():
 
 
 def runoff_area(staid, g):
-    """Drainage area (km2) for runoff depth and the area attribute: USGS contributing area where it differs materially
-    from GAGES-II DRAIN_SQKM (definitions.CONTRIBUTING_AREA_KM2), else DRAIN_SQKM."""
-    return float(CONTRIBUTING_AREA_KM2.get(staid, g.at[staid, "DRAIN_SQKM"]))
+    """Drainage area (km2) for runoff depth and the area attribute: definitions.RUNOFF_AREA_KM2 override (a fixed
+    value, or None = area of the catchment's basin outline), else GAGES-II DRAIN_SQKM."""
+    if staid not in RUNOFF_AREA_KM2:
+        return float(g.at[staid, "DRAIN_SQKM"])
+    val, _ = RUNOFF_AREA_KM2[staid]
+    if val is None:
+        return float(gpd.read_file(RAW / staid / "basin.geojson").to_crs("EPSG:5070").area.iloc[0] / 1e6)
+    return float(val)
+
+
+def basin_outline_method(staid, man):
+    if man.get("basin_source") == "nhdplushr":
+        props = json.loads((RAW / staid / "basin.geojson").read_text())["features"][0]["properties"]
+        return (f"{props['source']}; snapped outlet NHDPlusID {props['snapped_nhdplusid']}; "
+                f"{props['n_catchments_found']} catchments, {props['polygon_area_km2']} km2 "
+                f"(VAA TotDASqKm {props['vaa_totdasqkm_at_outlet']}). Previous NLDI outline: basin_nldi.geojson")
+    return "USGS NLDI basin service (NHDPlus V2 catchments upstream of the gauge)"
+
+
+def runoff_area_source(staid):
+    return RUNOFF_AREA_KM2[staid][1] if staid in RUNOFF_AREA_KM2 else "GAGES-II DRAIN_SQKM"
 
 
 def daily_from_annual(annual, cols, dates):
@@ -127,8 +145,9 @@ def build(staid, sel, g):
     r = sel.loc[staid]
     attrs = {"staid": staid, "name": r.STANAME, "cluster": r.cluster, "drain_sqkm_gagesii": float(g.at[staid,
              "DRAIN_SQKM"]), "runoff_area_km2": runoff_area(staid, g),
-             "runoff_area_source": "USGS contributing drainage area" if staid in CONTRIBUTING_AREA_KM2
-             else "GAGES-II DRAIN_SQKM",
+             "runoff_area_source": runoff_area_source(staid),
+             "basin_outline_source": man.get("basin_source", "nldi"),
+             "basin_outline_method": basin_outline_method(staid, man),
              "nested_upstream_selected": str(r.nested_upstream_selected or ""),
              "nested_downstream_selected": str(r.nested_downstream_selected or ""),
              "effluent_pct_of_mean_flow": float(r.effluent_pct_of_mean_flow),
@@ -188,7 +207,13 @@ def main():
         rows.append(build(s, sel, g))
         print(rows[-1])
     DOCS.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).set_index("STAID").to_csv(DOCS / "dataset_summary.csv")
+    new = pd.DataFrame(rows).set_index("STAID")
+    path = DOCS / "dataset_summary.csv"
+    if path.exists() and sys.argv[1:]:  # partial rebuild: update only these rows, keep the others
+        old = pd.read_csv(path, dtype={"STAID": str}).set_index("STAID")
+        new = pd.concat([old.drop(index=new.index, errors="ignore"), new]).reindex(
+            [s for s in sel.index if s in set(old.index) | set(new.index)])
+    new.to_csv(path)
 
 
 if __name__ == "__main__":

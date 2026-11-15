@@ -21,6 +21,19 @@ OUT = DOCS / "catchments"
 # Confounds that could not be quantified and are a real risk to land-use attribution for that catchment.
 # Rendered as a prominent section of the catchment summary; see docs/phase1/README.md for the analysis.
 RISK_NOTES = {
+    "05528500": [
+        "**Rebuilt on an NHDPlus HR outline (decision 2026-11-15).** USGS (50.8 km2) and NHDPlus HR (50.5 km2) "
+        "agree against GAGES-II (58.1 km2) and the NLDI outline (59.1 km2). The outline is now the union of NHDPlus "
+        "HR catchments upstream of the snapped outlet (50.5 km2, 100 catchments); the old NLDI outline is kept as "
+        "basin_nldi.geojson. Land use, lag features, the Daymet centroid, the PET calibration, training-period "
+        "climate attributes and runoff depth (now 50.5 km2, +15%) were recomputed. GAGES-II soil and topography "
+        "attributes remain averages over the GAGES-II polygon.",
+        "",
+        "**Re-evaluated caveat.** Runoff-ratio step after WY2006 (0.376 -> 0.459, Pettitt p = 0.023), shared with "
+        "its neighbour (difference p = 0.15): the regional post-2006 rise, so a caveat, not a flag. The water "
+        "balance closes (Fu omega 2.00, (P - Q)/PET 0.56). Effluent 0%. The drainage-area caveat is resolved by the "
+        "rebuild. Nesting in 05529000 is unchanged (99.9% inside its outline; edges and nested pairs unchanged).",
+    ],
     "03362000": [
         "**Disclosed caveat (decision 2026-11-15).** Its annual runoff ratio steps up after WY2001 (0.36 -> 0.47, "
         "Pettitt p = 0.003) at flat precipitation, and the step is not shared by neighbouring Buck Cr (difference "

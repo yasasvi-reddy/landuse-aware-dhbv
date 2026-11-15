@@ -33,10 +33,13 @@ TEST = ("2004-10-01", "2023-09-30")    # WY2005-2023
 # Section 6: discharge conversion
 CFS_TO_M3S = 0.0283168
 
-# Section 6: drainage area used for runoff depth. Default GAGES-II DRAIN_SQKM; where USGS publishes a contributing
-# drainage area materially (> 2%) smaller than it, the contributing area is used instead (decision 2026-11-15).
-CONTRIBUTING_AREA_KM2 = {
-    "05427948": 17.08 * 2.589988,  # Pheasant Branch at Middleton, WI: USGS contrib_drain_area_va 17.08 mi2 (total 18.3)
+# Section 6: drainage area used for runoff depth. Default GAGES-II DRAIN_SQKM. Overrides, each with its source:
+#   - USGS contributing area where materially (> 2%) smaller than GAGES-II (decision 2026-11-15)
+#   - NHDPlus HR outline area where the basin was rebuilt on NHDPlus HR (decision 2026-11-15)
+RUNOFF_AREA_KM2 = {
+    "05427948": (17.08 * 2.589988, "USGS contributing drainage area (17.08 mi2; total 18.3 mi2)"),
+    "05528500": (None, "NHDPlus HR outline area (two sources agree: USGS 50.8, NHDPlus HR 50.5 km2; "
+                       "GAGES-II 58.1 is the outlier)"),  # None: use the area of data/raw/<staid>/basin.geojson
 }
 
 # Section 7: static land-use snapshot year for Model A

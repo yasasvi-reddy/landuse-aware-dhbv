@@ -3,7 +3,8 @@
     python experiments/step_change_screen.py
 
 For each catchment, over WY1986-2023 (water years with >= 350 days of NWIS values):
-  - annual runoff ratio RR = Q/P (Q: all NWIS daily values incl. estimated, a volume estimate; P: Daymet forcing)
+  - annual runoff ratio RR = Q/P (Q: all NWIS daily values incl. estimated, converted with the dataset's runoff area;
+    P: Daymet forcing)
   - Pettitt change point of RR, Mann-Kendall + Sen slope of RR, and of P (Pettitt and MK)
   - neighbour comparison: the nearest gauge from the 186-gauge screening pool that is not nested with the catchment
     and has >= 30 complete water years. Pettitt test on the difference RR_catchment - RR_neighbour: a significant
@@ -22,7 +23,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "preprocessing"))
 sys.path.insert(0, str(ROOT / "preprocessing" / "acquisition"))
-from blocks import load_blocks  # noqa: E402
+from blocks import catchment_attrs, load_blocks  # noqa: E402
 from common import CACHE, DOCS, load_gagesii, load_nwis  # noqa: E402
 
 WY0, WY1 = 1986, 2023
@@ -97,7 +98,7 @@ def main():
     rows = []
     for s in main_set:
         w = load_blocks(s, ("weather",))["weather"]
-        a = annual(q_mm(s, g.at[s, "DRAIN_SQKM"]), w.prcp)
+        a = annual(q_mm(s, float(catchment_attrs(s)["runoff_area_km2"])), w.prcp)  # the dataset's runoff area
         k, p_rr = pettitt(a.RR.values)
         cp = a.index[k]
         before, after = a.RR[a.index <= cp].mean(), a.RR[a.index > cp].mean()

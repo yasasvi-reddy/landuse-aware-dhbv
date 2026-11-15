@@ -219,3 +219,95 @@ Table: `area_check_youngs_buffalo.csv`. All areas in km².
     would therefore also mean rederiving the polygon and land use, and checking nested-pair areas (Buffalo Cr is
     nested in 05529000).
   - **Not switched; decision pending. Multi-seed training is on hold.**
+
+## Buffalo Cr rebuilt on NHDPlus HR (2026-11-15)
+
+**Outline:** `preprocessing/acquisition/hr_basin.py`. The union of NHDPlus HR `NHDPlusCatchment` polygons upstream
+of the Phase 1 snapped outlet (NHDPlusID 22000800016551), found by walking `NHDPlusFlow` in reverse:
+
+- 100 catchments, 50.5 km². That equals both the sum of catchment `AreaSqKm` and VAA `TotDASqKm` at the outlet.
+- The method and source are recorded in the dataset file (`basin_outline_source`, `basin_outline_method`,
+  `runoff_area_source`).
+- The previous NLDI outline is kept as `basin_nldi.geojson`.
+
+**Recomputed:**
+
+- Annual NLCD (re-clipped to the new bounding box), land-use fractions and lag features.
+- The Daymet centroid series.
+- The gridMET-calibrated PET, using the training period only.
+- Training-period climate attributes, `log_area_km2`, and runoff depth (new area 50.5 km²).
+- Land-use definitions are unchanged.
+
+**Not recomputable:** GAGES-II soil and topography attributes remain averages over the GAGES-II polygon.
+
+| Buffalo Cr (05528500) | Old (GAGES-II area / NLDI outline) | New (NHDPlus HR) |
+|---|---|---|
+| Area for runoff / outline (km²) | 58.1 / 59.1 | 50.5 / 50.5 |
+| Urban 1985 → 2023 (%) | 42.7 → 54.7 | 47.2 → 60.5 |
+| Major-transition years | 8 | 7 |
+| Calibrated PET, train (mm/yr) | 1,025 | 1,055 |
+| Training water balance: Q, RR, (P − Q)/PET, Fu ω | 320 mm, 0.336, 0.62, 2.26 | 369 mm, 0.386, 0.56, 2.00 |
+| Step screen: change point, Pettitt p, RR before → after, difference p vs neighbour, verdict | WY2006, 0.023, 0.327 → 0.400, 0.25, caveat | WY2006, 0.023, 0.376 → 0.459, 0.15, **caveat** (regional post-2006 rise) |
+| Effluent share | 0% | 0% (no plants in either outline) |
+
+**Nesting check** (Des Plaines cluster): the new outline lies 99.9% inside the 05529000 outline (old 100%).
+
+- The incremental Des Plaines area beyond Buffalo goes from 890.3 to 898.9 km².
+- Cluster edges and `nested_pairs.csv` are **unchanged**: edges come from the HR flow trace, which is unaffected.
+- **The cluster structure is intact.**
+
+**Re-evaluated caveat:** a regional post-2006 runoff-ratio rise. The drainage-area caveat is resolved.
+
+## Outline consistency check, all 18 main-set catchments (2026-11-15)
+
+The outline used for land use and weather is compared with the NHDPlus HR snapped area; flagged if they differ by
+more than 5%. Table: `outline_consistency.csv`. Land-use sensitivity: `outline_landuse_sensitivity.csv`. Areas in
+km².
+
+| STAID | Cluster | GAGES-II | NHDPlus HR | USGS total | Outline used (source) | Outline vs HR | Flag |
+|---|---|---|---|---|---|---|---|
+| 02146600 | charlotte | 100.2 | 100.2 | 100.0 | 111.4 (nldi) | +11.2% | **yes** |
+| 02142900 | charlotte | 42.6 | 42.4 | 42.5 | 44.5 (nldi) | +5.0% |  |
+| 02334885 | atlanta | 122.1 | 122.1 | 122.0 | 122.0 (nldi) | -0.1% |  |
+| 02337000 | atlanta | 617.6 | 616.2 | 616.4 | 628.0 (nldi) | +1.9% |  |
+| 03362500 | indiana | 1221.9 | 1224.9 | 1227.7 | 1228.9 (nldi) | +0.3% |  |
+| 03361850 | indiana | 204.0 | 202.3 | 204.1 | 214.4 (nldi) | +6.0% | **yes** |
+| 03362000 | indiana | 260.4 | 257.6 | 277.1 | 281.5 (nldi) | +9.3% | **yes** |
+| 05527800 | des_plaines | 317.7 | 311.2 | 318.6 | 318.4 (nldi) | +2.3% |  |
+| 05528000 | des_plaines | 603.8 | 569.7 | 600.9 | 606.5 (nldi) | +6.5% | **yes** |
+| 05529000 | des_plaines | 943.1 | 890.6 | 932.4 | 949.4 (nldi) | +6.6% | **yes** |
+| 05528500 | des_plaines | 58.1 | 50.5 | 50.8 | 50.5 (nhdplushr) | +0.0% |  |
+| 05536255 | isolated_calumet | 60.3 | 63.8 | 60.9 | 65.9 (nldi) | +3.3% |  |
+| 04087220 | root_river | 128.1 | 125.7 | 127.4 | 130.9 (nldi) | +4.1% |  |
+| 04087240 | root_river | 491.4 | 476.8 | 492.1 | 498.1 (nldi) | +4.5% |  |
+| 05551200 | fox_river | 134.0 | 132.9 | 133.9 | 136.3 (nldi) | +2.5% |  |
+| 05551700 | fox_river | 182.2 | 143.5 | 181.8 | 190.1 (nldi) | +32.5% | **yes** |
+| 05539000 | isolated_hickory | 278.9 | 281.4 | 278.4 | 282.4 (nldi) | +0.4% |  |
+| 05540060 | isolated_kress | 48.6 | 37.4 | 46.9 | 49.0 (nldi) | +30.9% | **yes** |
+
+**Flagged catchments: how the land-use fractions would change under an outline matching NHDPlus HR**
+
+Built with the same HR method as Buffalo (`data/raw/_nhdplushr/<hu4>/basins/`), applied to the same NLCD rasters.
+
+| STAID | Which source disagrees | Urban 1985: current → HR | Urban 2023: current → HR | Urban change 1985-2023: current → HR | Max abs. difference, any category, any year |
+|---|---|---|---|---|---|
+| 02146600 | outline is the outlier (GAGES-II, HR, USGS agree at ~100) | 33.9 → 33.7 | 52.6 → 53.0 | +18.6 → +19.4 pp | 2.1 pp |
+| 03361850 | outline is the outlier (GAGES-II, HR, USGS agree at ~203) | 16.4 → 16.9 | 32.5 → 33.6 | +16.1 → +16.8 pp | 1.1 pp |
+| 03362000 | outline and USGS (c. 1970) vs GAGES-II and HR | 11.6 → 11.8 | 25.9 → 26.7 | +14.4 → +14.9 pp | 0.9 pp |
+| 05528000 | HR is the low outlier (GAGES-II, USGS, outline agree) | 13.0 → 12.7 | 25.7 → 25.0 | +12.7 → +12.3 pp | 0.9 pp |
+| 05529000 | HR is the low outlier (GAGES-II, USGS, outline agree) | 21.0 → 21.0 | 36.0 → 35.9 | +15.1 → +14.8 pp | 0.7 pp |
+| 05551700 | HR is the low outlier (GAGES-II 182, USGS 182, outline 190 vs HR 143) | 11.3 → 11.7 | 30.9 → 29.6 | +19.6 → +17.9 pp | 2.2 pp |
+| 05540060 | HR is the low outlier (GAGES-II 49, USGS 47, outline 49 vs HR 37) | 29.7 → 32.9 | 55.0 → 52.6 | +25.3 → +19.8 pp | 4.5 pp |
+
+**Reading:**
+
+- **Land-use fractions are insensitive to the outline for 6 of the 7 flagged catchments.** The largest difference
+  in any category and year is 0.7-2.2 pp, and the 1985-2023 urban change moves by 0.4-1.7 pp.
+- **Kress Cr is the exception:** up to 4.5 pp, and its urban change would drop from +25.3 to +19.8 pp. But for
+  Kress the HR area (37.4 km²) is itself the outlier against GAGES-II (48.6), USGS (46.9) and the outline (49.0).
+- **The flags fall into two groups:**
+  - the outline is larger than three agreeing sources: Sardis +11%, Buck +6% (and Youngs, where USGS's old value
+    sides with the outline);
+  - NHDPlus HR is the low outlier against GAGES-II, USGS and the outline: Gurnee and Des Plaines −6%, Blackberry
+    −21%, Kress −23%. That is likely HR network topology in flat, ditched terrain.
+- **Nothing was changed for these 7. The decision is per catchment; multi-seed training is on hold.**

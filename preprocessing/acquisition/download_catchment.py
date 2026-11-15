@@ -82,11 +82,27 @@ class Catchment:
         return [round(w - b, 4), round(s - b, 4), round(e + b, 4), round(n + b, 4)]
 
 
+BASIN_SOURCE = {}  # set from --basin-source; "nldi" (default) or "nhdplushr"
+
+
 def step_basin(c):
-    url = f"{NLDI}/USGS-{c.staid}/basin"
     out = c.dir / "basin.geojson"
-    out.write_text(get(url, params={"simplified": "false"}).text)
-    c.record(out, url)
+    if BASIN_SOURCE.get("source") == "nhdplushr":
+        # Outline from NHDPlus HR catchments upstream of the snapped outlet (hr_basin.py). The previous outline is
+        # kept as basin_nldi.geojson for reference.
+        from nhdplushr_topology import HR_DIR
+        hr = next(HR_DIR.glob(f"*/basins/{c.staid}.geojson"))
+        if out.exists() and not (c.dir / "basin_nldi.geojson").exists():
+            out.rename(c.dir / "basin_nldi.geojson")
+            c.record(c.dir / "basin_nldi.geojson", "NLDI basin (previous outline, kept for reference)")
+        out.write_text(hr.read_text())
+        c.record(out, f"NHDPlus HR upstream-catchment union ({hr.relative_to(RAW)})")
+        c.manifest["basin_source"] = "nhdplushr"
+    else:
+        url = f"{NLDI}/USGS-{c.staid}/basin"
+        out.write_text(get(url, params={"simplified": "false"}).text)
+        c.record(out, url)
+        c.manifest["basin_source"] = "nldi"
     attrs = load_gagesii().loc[c.staid].to_dict()
     (c.dir / "gagesii_attributes.json").write_text(json.dumps(attrs, indent=1, default=str))
     c.record(c.dir / "gagesii_attributes.json", "GAGES-II Sept 2011 conterm tables (data/raw/gagesii)")
@@ -108,6 +124,11 @@ def step_nwis(c):
 
 def step_nlcd(c):
     w, s, e, n = c.bbox
+    if c.manifest.get("nlcd_bbox_wsen") != [w, s, e, n]:  # outline changed: re-clip every year
+        for k in [k for k in c.manifest["files"] if k.startswith("nlcd/")]:
+            (c.dir / k).unlink(missing_ok=True)
+            del c.manifest["files"][k]
+    c.manifest["nlcd_bbox_wsen"] = [w, s, e, n]
     with rasterio.open(NLCD_COG.format(year=YEARS[0])) as src:
         win = from_bounds(*rasterio.warp.transform_bounds("EPSG:4326", src.crs, w, s, e, n), src.transform)
         win = win.round_offsets().round_lengths()
@@ -223,7 +244,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("staid")
     ap.add_argument("--steps", default="basin,nwis,nlcd,daymet")
+    ap.add_argument("--basin-source", default="nldi", choices=["nldi", "nhdplushr"])
     a = ap.parse_args()
+    BASIN_SOURCE["source"] = a.basin_source
     c = Catchment(a.staid)
     for name in a.steps.split(","):
         before = free_bytes()
