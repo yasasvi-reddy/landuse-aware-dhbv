@@ -27,7 +27,7 @@ from dmg.models.criterion.rmse_comb_loss import RmseCombLoss
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "models"))
 import dhbv  # noqa: E402
-from data import PERIODS, CatchmentData, main_comparison_staids  # noqa: E402
+from data import PERIODS, CatchmentData, main_comparison_staids, verify_frozen_dataset  # noqa: E402
 from metrics import all_metrics  # noqa: E402
 
 
@@ -131,13 +131,14 @@ def main():
     out = ROOT / "experiments" / "runs" / f"model_{a.model}_{a.tag}"
     out.mkdir(parents=True, exist_ok=True)
 
+    dataset_tag = verify_frozen_dataset()
     staids = main_comparison_staids()
     data = CatchmentData(staids, a.model)
     data.save_stats(out / "norm_stats.json")
     (out / "config.json").write_text(json.dumps({
         **cfg, "model": a.model, "staids": staids, "periods": PERIODS, "dynamic_params": dhbv.DYNAMIC_PARAMS,
         "nn_dynamic_inputs": data.dyn_names, "nn_static_inputs": data.static_names, "n_inputs": data.n_inputs,
-        "target": "q_mm_measured (USGS-estimated days masked)", "device": a.device,
+        "target": "q_mm_measured (USGS-estimated days masked)", "device": a.device, "dataset": dataset_tag,
         "torch": torch.__version__}, indent=1))
 
     model, log = train(data, cfg, out, a.device)

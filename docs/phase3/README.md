@@ -1,5 +1,9 @@
 # Phase 3: Model A (static land-use baseline)
 
+**Dataset frozen as `dataset-v1`** ([DATA_FREEZE.md](DATA_FREEZE.md)). All models A, B, C, D and D-no-edges use
+exactly this version. Any later data change needs explicit approval and invalidates earlier results. Main set: 18
+catchments. `run1` below predates the final set (it trained on 20) and is superseded by the multi-seed runs.
+
 Run 2026-11-15. Code: `models/` (`data.py`, `dhbv.py`, `metrics.py`), `experiments/train.py`,
 `experiments/report.py`. Run folder: `experiments/runs/model_A_run1/` (trained model `model.pt`, config,
 normalization statistics, training log, daily simulations, metrics, figures). Full results table:

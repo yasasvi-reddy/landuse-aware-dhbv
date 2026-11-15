@@ -1,15 +1,21 @@
 {
+ "basin_source": "nhdplushr",
  "bbox_wsen": [
   -87.8193,
-  41.4333,
-  -87.6035,
+  41.4332,
+  -87.6036,
   41.5804
  ],
  "files": {
   "basin.geojson": {
+   "bytes": 178088,
+   "sha256": "df18e2e8e04c432b6dbd63a7215c6a93ad8511c159ea32c7b02e9ea313be04e7",
+   "source": "NHDPlus HR upstream-catchment union (_nhdplushr/0712/basins/05536255.geojson)"
+  },
+  "basin_nldi.geojson": {
    "bytes": 8143,
    "sha256": "9054b83626a4310daec3b6a8dc8eb605e95c2086529528965c9d912fefc9f80c",
-   "source": "https://api.water.usgs.gov/nldi/linked-data/nwissite/USGS-05536255/basin"
+   "source": "NLDI basin (previous outline, kept for reference)"
   },
   "daymet/daymet_v4_basin_forcing_1980_2023.csv": {
    "bytes": 616148,
@@ -17,9 +23,9 @@
    "source": "derived: basin centroid (points/*.csv)"
   },
   "daymet/points/point_00.csv": {
-   "bytes": 552348,
-   "sha256": "a7b4598e3810794c847883dedff759e6216cdde5db461302058dc6f1b722b729",
-   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.51398&lon=-87.71405&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
+   "bytes": 552346,
+   "sha256": "de7a8b4cf9d1461869c32c72f3488bce38152c3c4d3a1aa95428f883afa325e1",
+   "source": "https://daymet.ornl.gov/single-pixel/api/data?lat=41.51373&lon=-87.7133&vars=prcp%2Ctmax%2Ctmin%2Cdayl&start=1980-01-01&end=2023-12-31"
   },
   "gagesii_attributes.json": {
    "bytes": 602,
@@ -227,32 +233,38 @@
    "source": "https://waterservices.usgs.gov/nwis/dv/?format=rdb&sites=05536255&parameterCd=00060&statCd=00003&startDT=1980-01-01&endDT=2023-12-31&siteStatus=all"
   }
  },
+ "nlcd_bbox_wsen": [
+  -87.8193,
+  41.4332,
+  -87.6036,
+  41.5804
+ ],
  "staid": "05536255",
  "steps": {
   "basin": {
-   "completed_utc": "2026-11-14T03:21:51+00:00",
-   "free_gb_after": 16.05
+   "completed_utc": "2026-11-15T18:54:05+00:00",
+   "free_gb_after": 16.34
   },
   "daymet": {
-   "completed_utc": "2026-11-14T03:22:37+00:00",
+   "completed_utc": "2026-11-15T18:54:51+00:00",
    "forcing_file": "daymet/daymet_v4_basin_forcing_1980_2023.csv",
-   "free_gb_after": 16.04,
+   "free_gb_after": 16.35,
    "method": "basin centroid",
    "n_points": 1,
    "points": [
     {
      "elevation": "214 meters",
-     "lat": 41.51398,
-     "lon": -87.71405,
+     "lat": 41.51373,
+     "lon": -87.7133,
      "tile": "11747",
-     "xy_lcc": "974843.73 -32531.46"
+     "xy_lcc": "974906.7 -32548.89"
     }
    ],
    "rows": 16060
   },
   "nlcd": {
-   "completed_utc": "2026-11-14T03:22:36+00:00",
-   "free_gb_after": 16.04,
+   "completed_utc": "2026-11-15T18:54:50+00:00",
+   "free_gb_after": 16.35,
    "years": "1985-2023"
   },
   "nwis": {

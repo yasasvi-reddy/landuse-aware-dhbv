@@ -34,6 +34,22 @@ NN_DYNAMIC = {
 LOG_SQRT = {"prcp", "pet"}
 
 
+DATASET_TAG = "dataset-v1"
+MANIFEST = ROOT / "docs" / "phase3" / "dataset_manifest.csv"
+
+
+def verify_frozen_dataset():
+    """Raise if any processed NetCDF differs from the frozen manifest (docs/phase3/DATA_FREEZE.md)."""
+    import hashlib
+    m = pd.read_csv(MANIFEST)
+    bad = [r.file for r in m.itertuples()
+           if not (ROOT / r.file).exists() or hashlib.sha256((ROOT / r.file).read_bytes()).hexdigest() != r.sha256]
+    if bad:
+        raise RuntimeError(f"processed data differ from the frozen {DATASET_TAG} manifest: {bad}. "
+                           "Changes need explicit approval and invalidate earlier model results.")
+    return DATASET_TAG
+
+
 def main_comparison_staids():
     sel = pd.read_csv(ROOT / "docs" / "phase1" / "selected_catchments.csv", dtype={"STAID": str})
     return sel.loc[sel.main_comparison.astype(bool), "STAID"].tolist()

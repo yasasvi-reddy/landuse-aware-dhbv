@@ -1,0 +1,22 @@
+file,staid,sha256,bytes,main_comparison,basin_outline_source,runoff_area_km2,runoff_area_source
+data/processed/02142900.nc,02142900,84b8045ebbff621659b728d879b11b9ccfd057dfbc04b65da4d05f51d8bed6e1,3687307,1,nldi,42.6,GAGES-II DRAIN_SQKM
+data/processed/02146600.nc,02146600,4be7440369c4b27609ee1c338d6d96e7a08995b9615f8a55f3258ef3c9059ddd,3687710,1,nhdplushr,100.151,"NHDPlus HR outline area (outline-consistency rule: NLDI outline 111.4 km2 disagreed by >5% with GAGES-II 100.2, USGS 100.0, NHDPlus HR 100.2)"
+data/processed/02146750.nc,02146750,b883a02932e256d7762ed131b491fbee3af50c038b6e9426c4213be87863bf6c,3687329,0,nldi,238.4,GAGES-II DRAIN_SQKM
+data/processed/02334885.nc,02334885,e929e0feeb798e0df52bc4269e08024700fc3e9ec0f00e4dd8bfc47714fac71a,3687304,1,nldi,122.1,GAGES-II DRAIN_SQKM
+data/processed/02337000.nc,02337000,8bc075e6ad75f321115e04b1b240e8063c6cd9cff7e965d3fb4776b426dbed5f,3687309,1,nldi,617.6,GAGES-II DRAIN_SQKM
+data/processed/03361850.nc,03361850,fd6319eb0d4c01a892a877672ca1e6625f1630bd2da6106505ab6e092732e5e5,3687689,1,nhdplushr,202.274,"NHDPlus HR outline area (outline-consistency rule: NLDI outline 214.4 km2 disagreed by >5% with GAGES-II 204.0, USGS 204.1, NHDPlus HR 202.3)"
+data/processed/03362000.nc,03362000,a6004410f5365d71089fc55d0e4711de453472ea500a0daff5ac9a938c67b9ef,3687711,1,nhdplushr,257.564,NHDPlus HR outline area (outline-consistency rule: NLDI outline 281.5 km2 disagreed by >5% with the majority GAGES-II 260.4 and NHDPlus HR 257.6; USGS 277.1)
+data/processed/03362500.nc,03362500,ade1ef64a321e289603aa4f3b221f6245ea24fd77b71eb39a7e37a0de78f4c1f,3687320,1,nldi,1221.9,GAGES-II DRAIN_SQKM
+data/processed/04087220.nc,04087220,259c089bee047af980edb619584da05a2891b2e366fa71bf1e56dedd8a5e445b,3687312,1,nldi,128.1,GAGES-II DRAIN_SQKM
+data/processed/04087240.nc,04087240,832a4c2c63c83c62d243236e297a8162d1787d7f2811d06fb824f6bc777e25b7,3687308,1,nldi,491.4,GAGES-II DRAIN_SQKM
+data/processed/05427948.nc,05427948,ae6ada5e0da2eb38621e6291412e6c005129eb0b3f6cb1c9420afc34efadd98b,3687324,0,nldi,44.237,USGS contributing drainage area
+data/processed/05527800.nc,05527800,dfbdeaf8e23c751cc665c58e5b4f2befa73e490feac26d5f04e142eb1d11085c,3687326,1,nldi,317.7,GAGES-II DRAIN_SQKM
+data/processed/05528000.nc,05528000,a1f87770a3a584842cfafb1a80b91f4b9a281c3206561030653dea89a7b8b106,3687323,1,nldi,603.8,GAGES-II DRAIN_SQKM
+data/processed/05528500.nc,05528500,fe4e56b6a4c002bfe63216b88b41a523de71a84f8aba945fd99eb10c4dd7778b,3687658,1,nhdplushr,50.504,"NHDPlus HR outline area (two sources agree: USGS 50.8, NHDPlus HR 50.5 km2; GAGES-II 58.1 is the outlier)"
+data/processed/05529000.nc,05529000,8e07e15c27185ffcecc295964ed363e13f85d9f51217780cdae4d65940df954a,3687341,1,nldi,943.1,GAGES-II DRAIN_SQKM
+data/processed/05536255.nc,05536255,1cba4c9b096525ff4630b16aab046f84819beb98257cbb61df97d669dda52b46,3687738,1,nhdplushr,63.826,"NHDPlus HR outline area (outline-consistency rule: NLDI outline 65.9 km2 disagreed by >5% with the majority GAGES-II 60.3 and USGS 60.9; HR 63.8 used, residual +5.3% disclosed)"
+data/processed/05539000.nc,05539000,fc1d051007ae00b46cb9f50439dc715884a9d08f01c2dd00fa7ec908cd0c21c8,3687312,1,nldi,278.9,GAGES-II DRAIN_SQKM
+data/processed/05540060.nc,05540060,432e3577b423eb853b684f7519590298f9aad77f29a2f5202b1e66a08fb94592,3687314,1,nldi,48.6,GAGES-II DRAIN_SQKM
+data/processed/05551200.nc,05551200,4a438e5ac24af56ca28878ac61bf3014153590c6cf8b55abd2fcfb68c26685c6,3687311,1,nldi,134.0,GAGES-II DRAIN_SQKM
+data/processed/05551700.nc,05551700,7b1ff8a6313edb385df7ed0a8f00f558103ea15ced794357285f7ccf7d0c6f0a,3687313,1,nldi,182.2,GAGES-II DRAIN_SQKM
+data/processed/08061540.nc,08061540,86d7b6a424ce8721f57f66e92feb376d0aee7afb223fdf9a35709641bed9b35e,3687304,0,nldi,310.6,GAGES-II DRAIN_SQKM

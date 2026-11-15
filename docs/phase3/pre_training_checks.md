@@ -318,6 +318,8 @@ Built with the same HR method as Buffalo (`data/raw/_nhdplushr/<hu4>/basins/`), 
 - **Rebuild** a catchment on the NHDPlus HR outline only if its outline disagrees by more than 5% with the area
   that the majority of the other independent sources (GAGES-II, USGS total, NHDPlus HR) agree on.
 - **Keep** the current outline when it agrees with at least two of the other three, and disclose the mismatch.
+- **Residual clause** (added 2026-11-15): where the HR outline itself sits within about 6% of the GAGES-II/USGS pair
+  after a rebuild, HR is used and the residual is disclosed.
 
 **Applied:**
 
