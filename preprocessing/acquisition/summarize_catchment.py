@@ -18,6 +18,31 @@ from common import DOCS, END, NLCD_DEVELOPED, NLCD_NODATA, RAW, START, YEARS, lo
 
 OUT = DOCS / "catchments"
 
+# Confounds that could not be quantified and are a real risk to land-use attribution for that catchment.
+# Rendered as a prominent section of the catchment summary; see docs/phase1/README.md for the analysis.
+RISK_NOTES = {
+    "08061540": [
+        "**Unverified assumption, real risk to land-use attribution.** Rowlett Creek's flow includes water imported "
+        "into the basin by the North Texas Municipal Water District (Lavon, Texoma and other reservoirs), entering "
+        "the creek in two ways:",
+        "",
+        "1. **Treated wastewater (quantified).** NTMWD's Rowlett Creek Regional WWTP (TX0047911, 1600 Los Rios Blvd, "
+        "Plano) sits inside the basin, upstream of the gauge. Its effluent is **12.2% of mean flow** (2010-2023 "
+        "DMRs; 16.5% in the median month, 67% in the driest 10% of months). The 10-15% band means it would be "
+        "disclosed on its own.",
+        "2. **Lawn-irrigation return flow (not quantifiable with public data).** No published import, outdoor-use or "
+        "return-flow volumes exist for this basin. An order-of-magnitude bracket, from a 2020 basin population of "
+        "~515,000 (Census tracts), 150-200 gal/person/day, a 25-40% annual outdoor share (NTMWD: ~50% of summer "
+        "use) and 10-40% of outdoor water reaching the stream, gives **~1-11% of mean flow**. Every one of those "
+        "inputs is assumed, not measured for this basin.",
+        "",
+        "**Combined, imported-origin water is roughly 13-23% of mean flow.** That straddles or exceeds the 15% "
+        "rejection threshold, and both parts grew with the basin's population, which is the same trend as "
+        "urbanization (urban 37% → 83%). The rising flow at this gauge therefore cannot be cleanly attributed to "
+        "urbanization's hydrologic effect. **Keep or drop is an open decision**, pending review.",
+    ],
+}
+
 
 def nwis(staid):
     s = load_nwis(staid)
@@ -128,6 +153,8 @@ def summarize(staid):
     else:
         md.append("**Not downloaded yet.** ORNL THREDDS subsetting requires NASA Earthdata Login. "
                   f"Single-pixel availability check over 1985-2023: {sel.daymet_completeness:.4f}.")
+    if staid in RISK_NOTES:
+        md += ["", "## Confound risk", ""] + RISK_NOTES[staid]
     md += ["", "## Selection note", "", sel.selection_note, "",
            "## Files", "", "| Folder | Files | Size |", "|---|---|---|"]
     for part in sorted(sizes):

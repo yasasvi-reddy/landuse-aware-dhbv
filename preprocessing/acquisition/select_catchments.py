@@ -57,7 +57,9 @@ SELECTED = {
     "05551200": ("fox_river", "Isolated (HR: no selected gauge up/downstream). Rank 6: +27.8 pp. 12.6% estimated."),
     "05551700": ("fox_river", "Isolated (HR). +23.8 pp, complete record. NLDI 1.04 (HR 0.79)."),
     "08061540": ("isolated_tx", "Isolated (NLDI; HU4 1203 not pulled for HR). Rank 3: +46.5 pp, complete record, "
-                                "0.7% estimated. NLDI area ratio 1.096."),
+                                "0.7% estimated. NLDI area ratio 1.096. UNDER REVIEW: imported water (effluent "
+                                "12.2% of mean flow plus unquantified lawn-irrigation return flow, ~13-23% "
+                                "combined); see the catchment summary's confound-risk section."),
     "05427948": ("isolated_wi", "Isolated (NLDI; HU4 0709 not pulled for HR). +24.4 pp, complete record, 47 km2."),
     # Added 2026-11-14: previously rejected on the NPDES-density proxy, passes the volumetric effluent rule.
     "05539000": ("isolated_hickory", "Isolated (HR: no selected gauge up/downstream). Rank 8: +27.7 pp, complete "

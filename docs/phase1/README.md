@@ -39,7 +39,7 @@ never split a pair across train and test:
 | charlotte | 02146600 | Mcalpine Cr At Sardis Road Near Ch | 100 | 1.000 / **0.984** | 1.6 | 0.0 | +20.8 pp | 1 |
 | charlotte | 02142900 | Long Creek Near Paw Creek, Nc | 43 | 0.998 / **0.960** | 3.8 | 0.0 | +43.8 pp | 1 |
 | atlanta | 02334885 | Suwanee Creek At Suwanee, Ga | 122 | 1.000 / **0.986** | 1.4 | 3.2 | +50.9 pp | 1 |
-| atlanta | 02337000 | Sweetwater Creek Near Austell, Ga | 618 | 1.000 / **0.987** | 1.3 | 0.4 | +24.5 pp | 6 |
+| atlanta | 02337000 | Sweetwater Creek Near Austell, Ga | 618 | 1.000 / **0.987** | 1.3 | 0.5 | +24.5 pp | 6 |
 | indiana | 03362500 | Sugar Creek Near Edinburgh, In | 1222 | 1.000 / **0.941** | 5.9 | 3.5 | +8.5 pp | 14 |
 | indiana | 03361850 | Buck Creek At Acton, Ind. | 204 | 1.000 / **0.919** | 8.1 | 2.3 | +17.3 pp | 1 |
 | indiana | 03362000 | Youngs Creek Near Edinburgh Ind | 260 | 1.000 / **0.880** | 12.0 | 5.0 | +14.4 pp | 1 |
@@ -52,7 +52,7 @@ never split a pair across train and test:
 | root_river | 04087240 | Root River At Racine, Wi | 491 | 1.000 / **0.922** | 7.8 | 0.0 | +9.5 pp | 1 |
 | fox_river | 05551200 | Ferson Creek Near St. Charles, Il | 134 | 1.000 / **0.874** | 12.6 | 0.4 | +27.8 pp | 1 |
 | fox_river | 05551700 | Blackberry Creek Near Yorkville, I | 182 | 1.000 / **0.897** | 10.3 | 5.3 | +23.8 pp | 1 |
-| isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | 0.0 | +46.5 pp | 1 |
+| isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | **12.2** (disclosed) + **unquantified irrigation return; under review** | +46.5 pp | 1 |
 | isolated_wi | 05427948 | Pheasant Branch At Middleton, Wi | 47 | 1.000 / **0.984** | 1.6 | 0.0 | +24.4 pp | 1 |
 | isolated_hickory | 05539000 | Hickory Creek At Joliet, Il | 279 | 1.000 / **0.878** | 12.2 | **11.2** (disclosed) | +27.7 pp | 1 |
 | isolated_kress | 05540060 | Kress Creek At West Chicago, Il | 49 | 0.978 / **0.894** | 8.6 | 0.0 | +23.9 pp | 1 |
@@ -93,6 +93,27 @@ and are excluded in code (`MISATTRIBUTED`):
 | Kress Cr | West Chicago, St. Charles Westside | discharge to the W Br DuPage and Mill Creek |
 | Hickory Cr | Joliet Eastside STP | discharges to the Des Plaines R |
 
+**Corrections after a second review (2026-11-14, prompted by the Rowlett Creek check).** Two more failure modes
+were found and fixed, and every catchment was recomputed:
+
+1. **Plants missed because their ECHO location is wrong.** `scan_missed_plants.py` now searches 0.1° around each
+   basin for plants whose permitted receiving water names the gauge's stream. Every hit was reviewed; the reviews
+   are recorded in `effluent_fraction.py`:
+   - **Confirmed missed (added):** NTMWD Rowlett Creek Regional WWTP (TX0047911), ~18 MGD, inside the Rowlett basin
+     upstream of the gauge (Census geocode of 1600 Los Rios Blvd, Plano). ECHO carries another plant's location
+     for this permit. Rowlett Cr effluent goes from 0% to **12.2%**.
+   - **Rejected:** NSWRD Waukegan WRF for Gurnee and Des Plaines. Its ~20 MGD outfall would exceed both gauges'
+     low flows if it were upstream.
+   - **Immaterial:** the remaining hits are downstream of the gauge, already counted, or under 1% of flow.
+2. **Monthly-average flow reported under other labels.** Texas reports it as "DAILY AV" and North Carolina as
+   "30DA AVG"; only "MO AVG" had been accepted, so those plants were silently counted as zero. All three labels
+   are now accepted. This also surfaced Charlotte Water's McAlpine Creek WWMF (~42 MGD) inside the McAlpine
+   below McMullen polygon. Its outfall must be downstream: gauge flow is below the plant's own output on most
+   days (median flow 29 cfs vs 53+ cfs of effluent). It's excluded with that evidence, and McAlpine stays at ~0%.
+3. **Automatic plausibility check.** Each plant whose median output exceeds the gauge's 25th-percentile flow is
+   flagged, since it cannot be upstream. It flags Indian Cr KS's plant, which suggests that candidate's 35% may
+   itself be a misattribution. Indian Cr is not in the selection and was not pursued.
+
 **DuPage result: the rejection stands on the correct metric.**
 
 | Gauge | Effluent % of mean flow | Median month | Driest 10% of months |
@@ -116,7 +137,7 @@ and are excluded in code (`MISATTRIBUTED`):
 | **Removed** | Calumet chain: Thorn Cr at Thornton 20.3%, Little Calumet at South Holland 21.3%, at Munster 26.6% | Thorn Creek Basin SD, Schererville and Dyer plants; also quarry dewatering at Thornton |
 | Kept, now unconnected | Butterfield Cr (0%) | no effluent of its own |
 | **Added** | Hickory Cr (11.2%, disclosed) | was rejected only on the density proxy; passes the volumetric rule |
-| Disclosed | Des Plaines R nr Des Plaines (11.8%; 16% in the median month) | in the 10-15% band |
+| Disclosed | Des Plaines R nr Des Plaines (11.8%; 16% in the median month), Rowlett Cr (12.2%) | in the 10-15% band (Rowlett also has the open imported-water question) |
 | Rejection confirmed | Thorn Cr at Glenwood 42.8%, Indian Cr KS 34.5% | over 15% |
 | Not added | Deer Cr 11.9% | unconnected, +9.9 pp, 15% estimated flows |
 | Still proxy-based | North Branch Chicago chain | not re-run volumetrically; it also fails on overlap and area |
@@ -159,6 +180,26 @@ truth.
   - dMG's losses (`RmseCombLoss`, `NseBatchLoss`, `KgeBatchLoss`) already drop NaN targets
     (`mask = ~torch.isnan(target)`), so no model-side change is needed.
   - The raw estimated values stay on disk, flagged, for an optional sensitivity run.
+
+### 3. Rowlett Creek: imported water (open decision)
+
+**Treated as the same category of problem as wastewater effluent:** flow from outside the precipitation /
+temperature / land-use mechanism the model represents.
+
+- **Effluent (quantified): 12.2% of mean flow.** NTMWD Rowlett Creek Regional WWTP, upstream of the gauge.
+  16.5% in the median month, 67% in the driest 10% of months.
+- **Lawn-irrigation return flow from imported water (not quantifiable).** No published import, outdoor-use or
+  return-flow volumes exist for this basin. NTMWD states only that ~50% of summer use is landscape watering.
+  An order-of-magnitude bracket gives ~1-11% of mean flow, from:
+  - a 2020 basin population of ~515,000 (area-weighted Census tracts);
+  - 150-200 gal/person/day;
+  - a 25-40% annual outdoor share;
+  - 10-40% of outdoor water reaching the stream (Denver isotope studies suggest the upper end).
+- **Combined: ~13-23% of mean flow**, straddling or exceeding the 15% rejection threshold. Both parts grew with
+  population, alongside urbanization (urban 37% → 83%). The rising flow at this gauge cannot be cleanly attributed
+  to land-use change.
+- **Status: kept in the datasets but flagged; keep or drop is the user's decision.** The catchment summary
+  (`catchments/08061540.md`) states this as an unverified assumption and a real risk to land-use attribution.
 
 ## Expansion round (Part 2, 2026-11-13)
 
