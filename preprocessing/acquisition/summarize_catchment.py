@@ -21,6 +21,22 @@ OUT = DOCS / "catchments"
 # Confounds that could not be quantified and are a real risk to land-use attribution for that catchment.
 # Rendered as a prominent section of the catchment summary; see docs/phase1/README.md for the analysis.
 RISK_NOTES = {
+    "02146750": [
+        "**Excluded from the primary Model A/B/C comparison (decision 2026-11-15); reported separately.** The annual "
+        "runoff ratio steps from 0.43 to 0.32 after WY1998 (Pettitt p < 0.001) at flat precipitation. The step is "
+        "confined to the 138 km2 incremental area below 02146600, is uniform across flow quantiles, and is not "
+        "shared by the nested (02146600) or neighbouring (02142900) gauges, which agree with this one after 1999. "
+        "USGS rates the records 'fair', and the stage-discharge relation was unstable before 1999. No dam, "
+        "transfer, withdrawal or stormwater program found fits the timing or magnitude, so the cause is unidentified "
+        "(probably a measurement or local-infrastructure artefact). It falls inside the training period during the "
+        "fastest urbanization, so models with dynamic land use could attribute it to land use. Evidence: "
+        "docs/phase3/charlotte/.",
+    ],
+    "02146600": [
+        "**Disclosed caveat.** A smaller runoff-ratio decline after WY1998 (0.34 -> 0.31), not statistically "
+        "significant (Pettitt p = 0.11, Mann-Kendall p = 0.19). Records rated 'good', with a stable "
+        "stage-discharge relation. Kept in the main comparison. See docs/phase3/charlotte/.",
+    ],
     "08061540": [
         "**Unverified assumption, real risk to land-use attribution.** Rowlett Creek's flow includes water imported "
         "into the basin by the North Texas Municipal Water District (Lavon, Texoma and other reservoirs), entering "

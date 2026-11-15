@@ -3,42 +3,54 @@
 Run date: 2026-11-13. Scripts: `preprocessing/acquisition/`. Raw data: `data/raw/<STAID>/` (gitignored; each
 folder has a sha256 `manifest.json`, copied to `catchments/<STAID>_manifest.json`).
 
-## Selected catchments (21; 20 in the main comparison)
+## Selected catchments (21; 19 in the main comparison)
 
-Rowlett Cr (08061540) is kept as a separately reported case and excluded from the primary A/B/C comparison
-(imported-water confound, section 3 below).
+Two catchments are kept as separately reported cases and excluded from the primary A/B/C comparison:
 
-Final as of 2026-11-14. The first round selected 8; the expansion round brought it to 22; the data-quality
-resolutions below removed the 3 effluent-dominated Calumet gauges and added Hickory Creek and Kress Creek. Connectivity is from
-the NHDPlus HR trace (`topology_verification.md`), which agrees with the NLDI flags on all 53 pool gauges it
-covered.
+| Catchment | Reason | Details |
+|---|---|---|
+| **Rowlett Cr (08061540)** | imported-water confound | section 3 below |
+| **McAlpine Cr below McMullen Cr (02146750)** | unexplained step change in the gauge record after WY1998 | decision 2026-11-15, evidence in `docs/phase3/charlotte/` |
 
-### Five counts per cluster (`cluster_metrics.csv`)
+McAlpine Cr at Sardis Rd (02146600) stays in, with a disclosed caveat (a smaller, non-significant decline).
+
+Final as of 2026-11-15. History of the selection:
+- The first round selected 8.
+- The expansion round brought it to 22.
+- The data-quality resolutions removed the 3 effluent-dominated Calumet gauges and added Hickory Creek and Kress
+  Creek.
+
+Connectivity is from the NHDPlus HR trace (`topology_verification.md`), which agrees with the NLDI flags on all 53
+pool gauges it covered.
+
+### Five counts per cluster, main comparison set (`cluster_metrics.csv`)
 
 | Cluster | 1. Catchments | 2. Directed edges | 3. Multi-level chain (counts as a cluster) | 4. Connected | 5. Nested pairs |
 |---|---|---|---|---|---|
 | des_plaines (IL/WI) | 4 | 3 | **yes**: 05527800 → 05528000 → 05529000 | 4 | 4 |
 | indiana | 3 | 2 | no (two tributaries into one outlet) | 3 | 2 |
-| charlotte | 3 | 1 | no | 2 | 1 |
 | root_river (WI) | 2 | 1 | no | 2 | 1 |
+| charlotte | 2 | 0 | no (its only edge went to the excluded 02146750) | 0 | 0 |
 | atlanta | 2 | 0 | no (shared network only) | 0 | 0 |
 | fox_river (IL) | 2 | 0 | no (shared network only) | 0 | 0 |
-| isolated: calumet (Butterfield Cr), hickory, kress, tx, wi | 5 × 1 | 0 | no | 0 | 0 |
-| **Total** | **21** | **7** | **1 cluster** | **11** | **8** |
+| isolated: calumet (Butterfield Cr), hickory, kress, wi | 4 × 1 | 0 | no | 0 | 0 |
+| **Total (main set)** | **19** | **6** | **1 cluster** | **9** | **7** |
 
-Every nested (upstream ⊂ downstream) pair is in `nested_pairs.csv`. Use it for incremental drainage area, and
-never split a pair across train and test:
+Counts over all 21 selected catchments (including the two excluded) are in `cluster_metrics_all_selected.csv`
+and `nested_pairs_all_selected.csv`.
+
+Every nested (upstream ⊂ downstream) pair in the main set is in `nested_pairs.csv`. Use it for incremental
+drainage area, and never split a pair across train and test:
 
 - des_plaines: 05527800⊂05528000, 05527800⊂05529000, 05528000⊂05529000, 05528500⊂05529000
 - indiana: 03361850⊂03362500, 03362000⊂03362500
-- charlotte: 02146600⊂02146750
 - root_river: 04087220⊂04087240
 
 ### Catchments
 
 | Cluster | STAID | Name | km² | NWIS any value / measured-only (1985-2023) | % estimated | Effluent % of mean flow | Developed 1985→2023 | Daymet pts |
 |---|---|---|---|---|---|---|---|---|
-| charlotte | 02146750 | Mcalpine Cr Below Mcmullen Cr Nr P | 238 | 1.000 / **0.980** | 2.0 | 0.0 | +27.3 pp | 1 |
+| charlotte | 02146750 | Mcalpine Cr Below Mcmullen Cr Nr P **(excluded: gauge step change)** | 238 | 1.000 / **0.980** | 2.0 | 0.0 | +27.3 pp | 1 |
 | charlotte | 02146600 | Mcalpine Cr At Sardis Road Near Ch | 100 | 1.000 / **0.984** | 1.6 | 0.0 | +20.8 pp | 1 |
 | charlotte | 02142900 | Long Creek Near Paw Creek, Nc | 43 | 0.998 / **0.960** | 3.8 | 0.0 | +43.8 pp | 1 |
 | atlanta | 02334885 | Suwanee Creek At Suwanee, Ga | 122 | 1.000 / **0.986** | 1.4 | 3.2 | +50.9 pp | 1 |

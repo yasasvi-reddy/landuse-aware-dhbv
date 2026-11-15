@@ -1,5 +1,15 @@
 # Charlotte runoff decline: investigation (2026-11-15)
 
+**Decision (2026-11-15):**
+
+| Catchment | Decision |
+|---|---|
+| 02146750 | **excluded from the main comparison**, reported separately like Rowlett |
+| 02146600 (Sardis) | kept, with a disclosed caveat |
+| 02142900 (Long Cr) | kept as a normal member |
+
+Main comparison set: **19 catchments**.
+
 Trigger: Model A overpredicts the Charlotte catchments. At 02146750 (McAlpine Cr below McMullen Cr), the observed
 runoff ratio fell from 0.40 (train) to 0.32 (test) at flat precipitation, while urban cover rose. This was checked
 as a potential confound before any model comparison.

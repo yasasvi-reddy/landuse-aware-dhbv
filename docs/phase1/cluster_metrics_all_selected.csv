@@ -1,0 +1,12 @@
+cluster,n_catchments,n_directed_edges,has_multilevel_chain,longest_chain,n_connected,n_nested_pairs,edges
+charlotte,3,1,False,02146600 -> 02146750,2,1,02146600->02146750
+atlanta,2,0,False,02334885,0,0,
+indiana,3,2,False,03361850 -> 03362500,3,2,03361850->03362500; 03362000->03362500
+des_plaines,4,3,True,05527800 -> 05528000 -> 05529000,4,4,05528000->05529000; 05528500->05529000; 05527800->05528000
+isolated_calumet,1,0,False,05536255,0,0,
+root_river,2,1,False,04087220 -> 04087240,2,1,04087220->04087240
+fox_river,2,0,False,05551200,0,0,
+isolated_tx,1,0,False,08061540,0,0,
+isolated_wi,1,0,False,05427948,0,0,
+isolated_hickory,1,0,False,05539000,0,0,
+isolated_kress,1,0,False,05540060,0,0,

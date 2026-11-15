@@ -21,7 +21,9 @@ SELECTED = {
     # Charlotte, NC (Catawba basin): nested McAlpine pair + Long Creek on the same river network.
     "02146750": ("charlotte", "Contains 02146600 (nested). 27 pp developed gain 1985-2023, complete record, "
                               "no major NPDES dischargers in basin."),
-    "02146600": ("charlotte", "Nested inside 02146750. 21 pp developed gain, complete record."),
+    "02146600": ("charlotte", "Nested inside 02146750 (excluded from the main comparison). 21 pp developed gain, "
+                              "complete record. CAVEAT: smaller, non-significant runoff-ratio decline after WY1998 "
+                              "(0.34 -> 0.31, Pettitt p = 0.11); records rated 'good'. See docs/phase3/charlotte/."),
     "02142900": ("charlotte", "Shared Catawba network with the McAlpine pair. Largest developed gain in the cluster "
                               "(44 pp). Compromise: one 30-day gap in NWIS record."),
     # Atlanta, GA (Chattahoochee): two tributaries joining the Chattahoochee, strongest change in the whole pool.
@@ -71,6 +73,12 @@ SELECTED = {
 
 # Selected catchments kept in the dataset but excluded from the primary A/B/C comparison, reported separately.
 EXCLUDED_FROM_MAIN = {
+    "02146750": "Unexplained step change in the gauge record (decision 2026-11-15, docs/phase3/charlotte/): annual "
+                "runoff ratio 0.43 -> 0.32 after WY1998 (Pettitt p < 0.001) at flat precipitation, confined to the "
+                "138 km2 incremental area below 02146600, uniform across flow quantiles, not shared by the nested or "
+                "neighbouring gauges; records rated 'fair', with an unstable stage-discharge relation before 1999. "
+                "Falls inside training during the fastest urbanization, so B/C could attribute a probable "
+                "measurement artefact to land use. Reported as a separate case.",
     "08061540": "Imported-water confound (decision 2026-11-15): population growth drives both urbanization and "
                 "imported-water inflow, so rising flow cannot be attributed to land-use change. Effluent 12.2% of "
                 "mean flow (measured, 2010-2023 DMRs) + lawn-irrigation return flow ~1-11% (estimated bracket) = "
@@ -122,7 +130,13 @@ def main():
     sel["selection_note"] = [SELECTED[s][1] for s in sel.index]
     # Connectivity restricted to the selected set, from the NHDPlus HR trace (nested) and NLDI (shared network).
     topo = load_topology()
-    metrics, nested, graph = cluster_metrics(list(sel.index), {k: v[0] for k, v in SELECTED.items()}, topo)
+    clusters = {k: v[0] for k, v in SELECTED.items()}
+    main = [s_ for s_ in sel.index if s_ not in EXCLUDED_FROM_MAIN]
+    # Connectivity counts and nested pairs for the MAIN comparison set (what models train on); full-set versions too.
+    metrics, nested, _ = cluster_metrics(main, clusters, topo)
+    metrics_all, nested_all, graph = cluster_metrics(list(sel.index), clusters, topo)
+    metrics_all.to_csv(DOCS / "cluster_metrics_all_selected.csv")
+    nested_all.to_csv(DOCS / "nested_pairs_all_selected.csv", index=False)
     chosen = set(sel.index)
     import networkx as nx
     sel["nested_upstream_selected"] = [";".join(sorted(nx.ancestors(graph, s))) for s in sel.index]

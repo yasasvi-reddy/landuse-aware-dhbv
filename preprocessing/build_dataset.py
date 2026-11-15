@@ -148,7 +148,7 @@ def build(staid, sel, g):
 
     lu85, lu23 = annual.loc[NLCD_FIRST_YEAR], annual.loc[2023]
     return {"STAID": staid, "cluster": r.cluster, "main_comparison": bool(r.main_comparison),
-            "exclusion_note": "excluded from main comparison: imported-water confound (see docs/phase1)"
+            "exclusion_note": ("excluded from main comparison: " + str(r.exclusion_reason).split(":")[0])
             if not r.main_comparison else "", "days": len(dates),
             "weather_nan": int(w[["prcp", "tmax", "tmin", "dayl"]].isna().sum().sum()),
             "daymet_filled_days": int(w.daymet_filled.sum()),
