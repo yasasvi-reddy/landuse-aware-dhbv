@@ -125,7 +125,8 @@ def build(staid, sel, g):
              "effluent_pct_of_mean_flow": float(r.effluent_pct_of_mean_flow),
              "daymet_method": man["steps"]["daymet"]["method"], "design": "docs/phase2/design.md",
              "warmup": " to ".join(WARMUP), "train": " to ".join(TRAIN), "test": " to ".join(TEST),
-             "pet": "Hamon (Lu et al. 2005 form) x monthly coefficient calibrated to gridMET ETo over train"}
+             "pet": "Hamon (Lu et al. 2005 form) x monthly coefficient calibrated to gridMET ETo over train",
+             "main_comparison": int(bool(r.main_comparison)), "exclusion_reason": str(r.exclusion_reason or "")}
     attrs = {k: ("" if (isinstance(v, float) and np.isnan(v)) else v) for k, v in attrs.items()}
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -146,7 +147,9 @@ def build(staid, sel, g):
         ds.to_netcdf(path, group=name, mode="a", engine="netcdf4")
 
     lu85, lu23 = annual.loc[NLCD_FIRST_YEAR], annual.loc[2023]
-    return {"STAID": staid, "cluster": r.cluster, "days": len(dates),
+    return {"STAID": staid, "cluster": r.cluster, "main_comparison": bool(r.main_comparison),
+            "exclusion_note": "excluded from main comparison: imported-water confound (see docs/phase1)"
+            if not r.main_comparison else "", "days": len(dates),
             "weather_nan": int(w[["prcp", "tmax", "tmin", "dayl"]].isna().sum().sum()),
             "daymet_filled_days": int(w.daymet_filled.sum()),
             "p_mean_mm_d_train": round(st.p_mean, 2), "pet_mean_mm_d_train": round(st.pet_mean, 2),

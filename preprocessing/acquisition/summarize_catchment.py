@@ -39,7 +39,12 @@ RISK_NOTES = {
         "**Combined, imported-origin water is roughly 13-23% of mean flow.** That straddles or exceeds the 15% "
         "rejection threshold, and both parts grew with the basin's population, which is the same trend as "
         "urbanization (urban 37% → 83%). The rising flow at this gauge therefore cannot be cleanly attributed to "
-        "urbanization's hydrologic effect. **Keep or drop is an open decision**, pending review.",
+        "urbanization's hydrologic effect.",
+        "",
+        "**Decision (2026-11-15): excluded from the primary Model A/B/C comparison**, and reported separately. "
+        "Population growth drives both urbanization and imported-water inflow, so this catchment cannot separate "
+        "\"land use changed the hydrology\" from \"population growth added water\". That is the same standard "
+        "applied to DuPage and Calumet. Its data are still built and kept for the separate report.",
     ],
 }
 

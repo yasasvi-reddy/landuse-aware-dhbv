@@ -57,9 +57,8 @@ SELECTED = {
     "05551200": ("fox_river", "Isolated (HR: no selected gauge up/downstream). Rank 6: +27.8 pp. 12.6% estimated."),
     "05551700": ("fox_river", "Isolated (HR). +23.8 pp, complete record. NLDI 1.04 (HR 0.79)."),
     "08061540": ("isolated_tx", "Isolated (NLDI; HU4 1203 not pulled for HR). Rank 3: +46.5 pp, complete record, "
-                                "0.7% estimated. NLDI area ratio 1.096. UNDER REVIEW: imported water (effluent "
-                                "12.2% of mean flow plus unquantified lawn-irrigation return flow, ~13-23% "
-                                "combined); see the catchment summary's confound-risk section."),
+                                "0.7% estimated. NLDI area ratio 1.096. EXCLUDED FROM THE MAIN COMPARISON "
+                                "(2026-11-15): imported-water confound, see EXCLUDED_FROM_MAIN."),
     "05427948": ("isolated_wi", "Isolated (NLDI; HU4 0709 not pulled for HR). +24.4 pp, complete record, 47 km2."),
     # Added 2026-11-14: previously rejected on the NPDES-density proxy, passes the volumetric effluent rule.
     "05539000": ("isolated_hickory", "Isolated (HR: no selected gauge up/downstream). Rank 8: +27.7 pp, complete "
@@ -68,6 +67,14 @@ SELECTED = {
     "05540060": ("isolated_kress", "Unconnected: it sits inside the rejected DuPage chain (its downstream gauges carry "
                                    "25-33% effluent). Effluent ~0% after attribution correction. +23.9 pp, NLDI 1.01. "
                                    "Compromises: 97.8% overlap with a 311-day gap; HR area ratio 0.77."),
+}
+
+# Selected catchments kept in the dataset but excluded from the primary A/B/C comparison, reported separately.
+EXCLUDED_FROM_MAIN = {
+    "08061540": "Imported-water confound (decision 2026-11-15): population growth drives both urbanization and "
+                "imported-water inflow, so rising flow cannot be attributed to land-use change. Effluent 12.2% of "
+                "mean flow (measured, 2010-2023 DMRs) + lawn-irrigation return flow ~1-11% (estimated bracket) = "
+                "~13-23% combined. Same standard as DuPage and Calumet. Reported as a separate case.",
 }
 
 REJECTED = {
@@ -134,6 +141,8 @@ def main():
     sel["nwis_completeness_any_1985_2023"] = [full.isin(d.index[d.q_cfs.notna()]).mean() for d in comp.values()]
     sel["nwis_completeness_measured_1985_2023"] = [full.isin(d.index[d.q_cfs_measured.notna()]).mean()
                                                    for d in comp.values()]
+    sel["main_comparison"] = ~sel.index.isin(list(EXCLUDED_FROM_MAIN))
+    sel["exclusion_reason"] = [EXCLUDED_FROM_MAIN.get(s_, "") for s_ in sel.index]
     sel.to_csv(DOCS / "selected_catchments.csv", float_format="%.4g")
     metrics.to_csv(DOCS / "cluster_metrics.csv")
     nested.to_csv(DOCS / "nested_pairs.csv", index=False)

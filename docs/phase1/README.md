@@ -3,7 +3,10 @@
 Run date: 2026-11-13. Scripts: `preprocessing/acquisition/`. Raw data: `data/raw/<STAID>/` (gitignored; each
 folder has a sha256 `manifest.json`, copied to `catchments/<STAID>_manifest.json`).
 
-## Selected catchments (21)
+## Selected catchments (21; 20 in the main comparison)
+
+Rowlett Cr (08061540) is kept as a separately reported case and excluded from the primary A/B/C comparison
+(imported-water confound, section 3 below).
 
 Final as of 2026-11-14. The first round selected 8; the expansion round brought it to 22; the data-quality
 resolutions below removed the 3 effluent-dominated Calumet gauges and added Hickory Creek and Kress Creek. Connectivity is from
@@ -52,7 +55,7 @@ never split a pair across train and test:
 | root_river | 04087240 | Root River At Racine, Wi | 491 | 1.000 / **0.922** | 7.8 | 0.0 | +9.5 pp | 1 |
 | fox_river | 05551200 | Ferson Creek Near St. Charles, Il | 134 | 1.000 / **0.874** | 12.6 | 0.4 | +27.8 pp | 1 |
 | fox_river | 05551700 | Blackberry Creek Near Yorkville, I | 182 | 1.000 / **0.897** | 10.3 | 5.3 | +23.8 pp | 1 |
-| isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | **12.2** (disclosed) + **unquantified irrigation return; under review** | +46.5 pp | 1 |
+| isolated_tx | 08061540 | Rowlett Ck Nr Sachse, Tx | 311 | 1.000 / **0.993** | 0.7 | **12.2** (disclosed) + ~1-11% irrigation return; **excluded from main comparison** | +46.5 pp | 1 |
 | isolated_wi | 05427948 | Pheasant Branch At Middleton, Wi | 47 | 1.000 / **0.984** | 1.6 | 0.0 | +24.4 pp | 1 |
 | isolated_hickory | 05539000 | Hickory Creek At Joliet, Il | 279 | 1.000 / **0.878** | 12.2 | **11.2** (disclosed) | +27.7 pp | 1 |
 | isolated_kress | 05540060 | Kress Creek At West Chicago, Il | 49 | 0.978 / **0.894** | 8.6 | 0.0 | +23.9 pp | 1 |
@@ -181,7 +184,7 @@ truth.
     (`mask = ~torch.isnan(target)`), so no model-side change is needed.
   - The raw estimated values stay on disk, flagged, for an optional sensitivity run.
 
-### 3. Rowlett Creek: imported water (open decision)
+### 3. Rowlett Creek: imported water (excluded from the main comparison)
 
 **Treated as the same category of problem as wastewater effluent:** flow from outside the precipitation /
 temperature / land-use mechanism the model represents.
@@ -198,8 +201,13 @@ temperature / land-use mechanism the model represents.
 - **Combined: ~13-23% of mean flow**, straddling or exceeding the 15% rejection threshold. Both parts grew with
   population, alongside urbanization (urban 37% → 83%). The rising flow at this gauge cannot be cleanly attributed
   to land-use change.
-- **Status: kept in the datasets but flagged; keep or drop is the user's decision.** The catchment summary
-  (`catchments/08061540.md`) states this as an unverified assumption and a real risk to land-use attribution.
+- **Decision (2026-11-15): excluded from the primary Model A/B/C comparison and reported as a separate case.**
+  Population growth drives both urbanization and imported-water inflow, so the catchment cannot separate "land
+  use changed the hydrology" from "population growth added water". That is the same standard applied to DuPage
+  and Calumet.
+  - Its data remain built and kept.
+  - `selected_catchments.csv` marks it `main_comparison = False`, with the reason.
+  - **The main comparison set is 20 catchments.**
 
 ## Expansion round (Part 2, 2026-11-13)
 

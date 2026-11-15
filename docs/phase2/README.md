@@ -11,7 +11,7 @@ definitions were fixed before computing, in [`design.md`](design.md), and are en
 | 1 | **Urban category split** | `urban` is now NLCD 22-24 (≥ 20% impervious). Developed open space (21) is its own category, `developed_open`. There are 6 categories, and they still sum to 100%. |
 | 2 | **Hamon PET recalibrated** | Monthly coefficients per catchment, calibrated to gridMET reference ET over the training period, following McCabe et al. (2015)'s method; their own coefficients are not released. Calibrated PET is 8-13% above the fixed-1.2 version in the Southeast and 11-21% above in the Midwest. See design.md section 4. |
 | 3 | **Train-only climate attributes** | Computed over the training period only (WY1986-2004), using a common temporal split defined for the first time here: design.md section 9. |
-| 4 | **Rowlett Cr effluent and imported water** | Effluent was found and corrected (12.2%). Irrigation return flow from imported water is unquantifiable. Rowlett is kept but under review; see docs/phase1/README.md section 3. |
+| 4 | **Rowlett Cr effluent and imported water** | Effluent was found and corrected (12.2%). Irrigation return flow from imported water is unquantifiable (~1-11% bracket, ~13-23% combined). **Excluded from the main comparison on 2026-11-15** and reported separately: `main_comparison = 0` in its file and in `dataset_summary.csv`. |
 
 ## Outputs
 
@@ -66,7 +66,7 @@ definitions were fixed before computing, in [`design.md`](design.md), and are en
 - **Pheasant Branch WI, runoff ratio 0.11.** Glacial terrain with high infiltration and internally drained
   depressions. Not a data error; HBV may fit it poorly.
 - **Rowlett Cr TX, runoff ratio 0.46.** Imported water: 12.2% of flow is effluent, plus unquantified irrigation
-  return flow. Under review (docs/phase1/README.md section 3).
+  return flow. Excluded from the main comparison and reported separately (docs/phase1/README.md section 3).
 
 ## Notes for Phase 3
 
@@ -76,3 +76,4 @@ definitions were fixed before computing, in [`design.md`](design.md), and are en
 - **Train / test split:** WY1986-2004 / WY2005-2023, with 1980 to Sept 1985 as warm-up (design.md section 9).
   Static climate attributes and the PET calibration use the training period only.
 - **Nested pairs** (`docs/phase1/nested_pairs.csv`) must stay in the same split.
+- **Main comparison set: the 20 catchments with `main_comparison = 1`.** Rowlett Cr is excluded.
