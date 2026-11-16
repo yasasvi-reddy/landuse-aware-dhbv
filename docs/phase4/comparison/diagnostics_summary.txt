@@ -1,0 +1,8 @@
+sensitivity: {'B_5seed_primary': 0.7045399999999999, 'B_without_222222_primary': 0.7309, 'A_primary': 0.73841, 'B4_minus_A_median_paired': -0.0063549999999999995, 'B4_n_improved': 5}
+median beta: {'beta_A': 1.0251000000000001, 'beta_B': 1.09894, 'beta_Bs': 0.99986}
+spearman(B-A NSE, urban_change_2004_2023_pp) = -0.416, p=0.0861
+spearman(B-A NSE, max_landuse_excursion_beyond_train_range_std) = -0.296, p=0.2327
+spearman(B-A NSE, B-A beta) = -0.804, p=5.816e-05
+kendall tau volume ratio vs test year A: 0.041, p=0.8360
+kendall tau volume ratio vs test year B: 0.263, p=0.1248
+kendall tau volume ratio vs test year Bs: 0.099, p=0.5805

@@ -1,0 +1,17 @@
+,mean,std
+nse_train_median,0.7331,0.0239
+nse_train_mean,0.7206,0.0153
+nse_test_median,0.7114,0.0590
+nse_test_mean,0.6357,0.0641
+nse_gap_median,0.0275,0.0366
+nse_gap_mean,0.0849,0.0579
+kge_test_median,0.7645,0.0463
+kge_test_mean,0.7255,0.0359
+kge_r_test_median,0.8665,0.0095
+kge_r_test_mean,0.8467,0.0096
+kge_alpha_test_median,1.0006,0.1063
+kge_alpha_test_mean,1.0281,0.1028
+kge_beta_test_median,1.0853,0.0658
+kge_beta_test_mean,1.1009,0.0688
+rmse_test_median,1.2074,0.1034
+rmse_test_mean,1.3904,0.1168

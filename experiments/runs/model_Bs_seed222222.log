@@ -1,0 +1,55 @@
+training: 18 catchments, 6940 train days, 14 iterations/epoch, 50 epochs
+{'epoch': 1, 'loss': 1.4935666493007116, 'nan_batches': 0, 'seconds': 50.5}
+{'epoch': 2, 'loss': 1.224772342613765, 'nan_batches': 0, 'seconds': 59.5}
+{'epoch': 3, 'loss': 1.1484132153647286, 'nan_batches': 0, 'seconds': 57.4}
+{'epoch': 4, 'loss': 1.0955461987427302, 'nan_batches': 0, 'seconds': 53.4}
+{'epoch': 5, 'loss': 1.0247761351721627, 'nan_batches': 0, 'seconds': 53.0}
+{'epoch': 6, 'loss': 0.9942571605954852, 'nan_batches': 0, 'seconds': 52.3}
+{'epoch': 7, 'loss': 0.9691417813301086, 'nan_batches': 0, 'seconds': 53.3}
+{'epoch': 8, 'loss': 0.9569841963904244, 'nan_batches': 0, 'seconds': 51.3}
+{'epoch': 9, 'loss': 0.923179566860199, 'nan_batches': 0, 'seconds': 59.2}
+{'epoch': 10, 'loss': 0.9386784136295319, 'nan_batches': 0, 'seconds': 53.2}
+{'epoch': 11, 'loss': 0.9283695263522012, 'nan_batches': 0, 'seconds': 51.1}
+{'epoch': 12, 'loss': 0.9225123013768878, 'nan_batches': 0, 'seconds': 54.3}
+{'epoch': 13, 'loss': 0.9053948223590851, 'nan_batches': 0, 'seconds': 58.7}
+{'epoch': 14, 'loss': 0.9045476019382477, 'nan_batches': 0, 'seconds': 52.1}
+{'epoch': 15, 'loss': 0.9498322861535209, 'nan_batches': 0, 'seconds': 52.6}
+{'epoch': 16, 'loss': 0.9124241811888558, 'nan_batches': 0, 'seconds': 57.1}
+{'epoch': 17, 'loss': 0.9198022399629865, 'nan_batches': 0, 'seconds': 57.6}
+{'epoch': 18, 'loss': 0.8911626807280949, 'nan_batches': 0, 'seconds': 55.3}
+{'epoch': 19, 'loss': 0.9374612356935229, 'nan_batches': 0, 'seconds': 52.5}
+{'epoch': 20, 'loss': 0.9392904554094587, 'nan_batches': 0, 'seconds': 50.4}
+{'epoch': 21, 'loss': 0.8863314049584525, 'nan_batches': 0, 'seconds': 51.3}
+{'epoch': 22, 'loss': 0.9122080079146794, 'nan_batches': 0, 'seconds': 52.9}
+{'epoch': 23, 'loss': 0.888876953295299, 'nan_batches': 0, 'seconds': 54.3}
+{'epoch': 24, 'loss': 0.9401108069079263, 'nan_batches': 0, 'seconds': 50.0}
+{'epoch': 25, 'loss': 0.9083779411656516, 'nan_batches': 0, 'seconds': 53.1}
+{'epoch': 26, 'loss': 0.936272416796003, 'nan_batches': 0, 'seconds': 55.4}
+{'epoch': 27, 'loss': 0.9067939562456948, 'nan_batches': 0, 'seconds': 54.5}
+{'epoch': 28, 'loss': 0.9139992083821978, 'nan_batches': 0, 'seconds': 49.7}
+{'epoch': 29, 'loss': 0.9620476790836879, 'nan_batches': 0, 'seconds': 48.8}
+{'epoch': 30, 'loss': 0.9001705944538116, 'nan_batches': 0, 'seconds': 50.1}
+{'epoch': 31, 'loss': 0.9171263022082192, 'nan_batches': 0, 'seconds': 51.5}
+{'epoch': 32, 'loss': 0.9188267886638641, 'nan_batches': 0, 'seconds': 55.0}
+{'epoch': 33, 'loss': 0.9207982080323356, 'nan_batches': 0, 'seconds': 53.1}
+{'epoch': 34, 'loss': 0.9109129437378475, 'nan_batches': 0, 'seconds': 50.8}
+{'epoch': 35, 'loss': 0.9333582265036446, 'nan_batches': 0, 'seconds': 52.4}
+{'epoch': 36, 'loss': 0.9446588839803424, 'nan_batches': 0, 'seconds': 46.6}
+{'epoch': 37, 'loss': 0.9556511512824467, 'nan_batches': 0, 'seconds': 49.5}
+{'epoch': 38, 'loss': 0.9380564817360469, 'nan_batches': 0, 'seconds': 50.2}
+{'epoch': 39, 'loss': 0.9232213922909328, 'nan_batches': 0, 'seconds': 58.2}
+{'epoch': 40, 'loss': 0.9624290210860116, 'nan_batches': 0, 'seconds': 59.5}
+{'epoch': 41, 'loss': 0.9209988670689719, 'nan_batches': 0, 'seconds': 62.8}
+{'epoch': 42, 'loss': 0.9483525242124285, 'nan_batches': 0, 'seconds': 57.8}
+{'epoch': 43, 'loss': 0.8823783014501844, 'nan_batches': 0, 'seconds': 60.3}
+{'epoch': 44, 'loss': 0.9192984572478703, 'nan_batches': 0, 'seconds': 58.3}
+{'epoch': 45, 'loss': 0.9449274497372764, 'nan_batches': 0, 'seconds': 53.5}
+{'epoch': 46, 'loss': 0.8998686288084302, 'nan_batches': 0, 'seconds': 50.7}
+{'epoch': 47, 'loss': 0.9410756996699742, 'nan_batches': 0, 'seconds': 55.5}
+{'epoch': 48, 'loss': 0.9349081303392138, 'nan_batches': 0, 'seconds': 60.4}
+{'epoch': 49, 'loss': 0.9314394252640861, 'nan_batches': 0, 'seconds': 59.1}
+{'epoch': 50, 'loss': 0.9009593086583274, 'nan_batches': 0, 'seconds': 55.6}
+             nse       kge      rmse
+period                              
+test    0.725412  0.809748  1.198097
+train   0.714714  0.802339  0.937660

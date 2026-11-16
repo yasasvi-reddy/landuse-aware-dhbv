@@ -123,4 +123,8 @@ All tests use per-catchment 5-seed means of test NSE.
 
 ## Deviations
 
-(None so far.)
+- **Model B / B-shuffled run (2026-11-16):** no deviations in settings, data or seeds.
+  - Post-hoc analyses, labelled as such in docs/phase4/README.md: a sensitivity without the flagged seed B-222222,
+    and mechanism diagnostics (experiments/diagnose_b.py).
+  - The separate-case evaluation covers A and B only. B-shuffled permutation seeds are defined only for the main
+    set.
