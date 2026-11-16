@@ -24,6 +24,9 @@
 3. **The hashes identify these exact files.** Rebuilding them, even with unchanged code and inputs, is treated as a
    change unless the new hashes match.
 
+> **Superseded for land-use models by `dataset-v2`** (2026-11-16): see `docs/phase4/dataset-v2/DATA_FREEZE.md`.
+> Model A results on this version remain valid for v2 (`docs/phase4/dataset-v2/model_A_v2_check.md`).
+
 ## Final state at freeze
 
 - **Selection:** 18 main-set catchments; 6 directed edges; 9 connected; 7 nested pairs; 1 multi-level chain (Des
