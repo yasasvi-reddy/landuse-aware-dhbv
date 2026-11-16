@@ -32,6 +32,10 @@ NN_DYNAMIC = {
 }
 # Skewed, non-negative rainfall-like variables get hydroDL's log-sqrt transform before z-scoring.
 LOG_SQRT = {"prcp", "pet"}
+# Shuffled controls (docs/phase4/analysis_plan.md): same blocks as the base model, but each catchment's annual
+# land-use rows are permuted across years in memory (the frozen files are not touched).
+SHUFFLED = {"Bs": "B"}
+SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the main comparison set
 
 
 DATASET_TAG = "dataset-v1"
@@ -55,6 +59,17 @@ def main_comparison_staids():
     return sel.loc[sel.main_comparison.astype(bool), "STAID"].tolist()
 
 
+def _shuffle_years(lu, seed):
+    """Permute a daily, year-constant land-use block across calendar years (all years, incl. backfilled 1980-84)."""
+    yearly = lu.groupby(lu.index.year).first()
+    years = yearly.index.to_numpy()
+    src = years[np.random.default_rng(seed).permutation(len(years))]
+    mapping = dict(zip(years, src))
+    out = yearly.loc[[mapping[y] for y in lu.index.year]]
+    out.index = lu.index
+    return out, [int(y) for y in src]
+
+
 def _transform(name, x):
     return np.log10(np.sqrt(np.clip(x, 0, None)) + 0.1) if name in LOG_SQRT else x
 
@@ -63,8 +78,15 @@ class CatchmentData:
     def __init__(self, staids, model, stats=None):
         self.staids = list(staids)
         self.model = model
-        blocks = MODEL_BLOCKS[model]
+        blocks = MODEL_BLOCKS[SHUFFLED.get(model, model)]
         loaded = {s: load_blocks(s, blocks + ("target",)) for s in self.staids}
+        self.permutations = {}
+        if model in SHUFFLED:
+            main = main_comparison_staids()
+            for s in self.staids:
+                seed = SHUFFLE_SEED_BASE + main.index(s)
+                loaded[s]["landuse"], order = _shuffle_years(loaded[s]["landuse"], seed)
+                self.permutations[s] = {"seed": seed, "source_year_for_1980_onward": order}
         self.dates = loaded[self.staids[0]]["weather"].index
         train = (self.dates >= TRAIN[0]) & (self.dates <= TRAIN[1])
 

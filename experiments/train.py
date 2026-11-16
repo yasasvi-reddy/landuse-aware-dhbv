@@ -1,9 +1,9 @@
-"""Train and evaluate one δHBV model variant (A, B or C) on the main-comparison catchments.
+"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, or C) on the main-comparison catchments.
 
     python experiments/train.py --model A [--tag run1] [--epochs N] [--device cpu]
 
 Protocol (docs/phase3/README.md):
-  - Catchments: the 20 with main_comparison = True (docs/phase1/selected_catchments.csv).
+  - Catchments: the 18 with main_comparison = True (docs/phase1/selected_catchments.csv).
   - Split: warm-up 1980-01-01..1985-09-30, train WY1986-2004, test WY2005-2023 (preprocessing/definitions.py).
   - Target: measured streamflow only; USGS-estimated days are NaN and are skipped by the loss and the metrics.
   - Training: hydroDL/dPLHBV minibatching. Each sample is a random catchment and a random 365-day window inside the
@@ -116,7 +116,7 @@ def evaluate(data, sim):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["A", "B", "C"])
+    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "C"])
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--device", default="cpu")
@@ -139,6 +139,7 @@ def main():
         **cfg, "model": a.model, "staids": staids, "periods": PERIODS, "dynamic_params": dhbv.DYNAMIC_PARAMS,
         "nn_dynamic_inputs": data.dyn_names, "nn_static_inputs": data.static_names, "n_inputs": data.n_inputs,
         "target": "q_mm_measured (USGS-estimated days masked)", "device": a.device, "dataset": dataset_tag,
+        "landuse_shuffle_permutations": data.permutations or None,
         "torch": torch.__version__}, indent=1))
 
     model, log = train(data, cfg, out, a.device)
