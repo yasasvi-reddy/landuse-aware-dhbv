@@ -1,0 +1,432 @@
+{
+ "runs": {
+  "A": "experiments/runs/model_A_seed<seed>",
+  "B": "experiments/runs/model_B_v2_seed<seed>",
+  "Bs": "experiments/runs/model_Bs_v2_seed<seed>",
+  "Bt": "experiments/runs/model_Bt_v2_seed<seed>"
+ },
+ "subset": [
+  "02142900",
+  "02334885",
+  "02337000",
+  "03361850",
+  "03362000",
+  "05527800",
+  "05536255",
+  "05551200",
+  "05551700",
+  "05539000",
+  "05540060"
+ ],
+ "post_change_years": {
+  "02142900": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "02334885": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "02337000": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "03361850": [
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "03362000": [
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05527800": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05536255": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05551200": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05551700": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05539000": [
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ],
+  "05540060": [
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023
+  ]
+ },
+ "noise_floor": 0.021,
+ "tests": {
+  "B_vs_A": {
+   "all18": {
+    "n": 18,
+    "median_nse_base": 0.73841,
+    "median_nse_other": 0.73103,
+    "diff_of_medians": -0.007380000000000053,
+    "median_paired_diff": -0.014149999999999996,
+    "n_improved": 8,
+    "wilcoxon_p": 0.04827880859375,
+    "ci95_diff_of_medians": [
+     -0.04246000000000005,
+     0.010120000000000018
+    ],
+    "ci95_median_paired_diff": [
+     -0.03850999999999999,
+     0.004220000000000057
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   },
+   "subset": {
+    "n": 11,
+    "median_nse_base": 0.73034,
+    "median_nse_other": 0.7229599999999999,
+    "diff_of_medians": -0.007380000000000053,
+    "median_paired_diff": -0.020220000000000016,
+    "n_improved": 4,
+    "wilcoxon_p": 0.0830078125,
+    "ci95_diff_of_medians": [
+     -0.0685,
+     0.01652000000000009
+    ],
+    "ci95_median_paired_diff": [
+     -0.07238,
+     0.00875999999999999
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   }
+  },
+  "Bs_vs_A": {
+   "all18": {
+    "n": 18,
+    "median_nse_base": 0.73841,
+    "median_nse_other": 0.75158,
+    "diff_of_medians": 0.013170000000000015,
+    "median_paired_diff": 0.004190000000000027,
+    "n_improved": 12,
+    "wilcoxon_p": 0.08142852783203125,
+    "ci95_diff_of_medians": [
+     -0.003750000000000031,
+     0.02076
+    ],
+    "ci95_median_paired_diff": [
+     -0.003750000000000031,
+     0.010610000000000008
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": true
+   },
+   "subset": {
+    "n": 11,
+    "median_nse_base": 0.73034,
+    "median_nse_other": 0.74756,
+    "diff_of_medians": 0.017220000000000013,
+    "median_paired_diff": 0.0045199999999999685,
+    "n_improved": 7,
+    "wilcoxon_p": 0.123046875,
+    "ci95_diff_of_medians": [
+     -0.0043600000000000305,
+     0.0262
+    ],
+    "ci95_median_paired_diff": [
+     -0.0043600000000000305,
+     0.017220000000000013
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": true
+   }
+  },
+  "Bt_vs_A": {
+   "all18": {
+    "n": 18,
+    "median_nse_base": 0.73841,
+    "median_nse_other": 0.7258499999999999,
+    "diff_of_medians": -0.012560000000000127,
+    "median_paired_diff": 0.002429999999999932,
+    "n_improved": 10,
+    "wilcoxon_p": 0.468292236328125,
+    "ci95_diff_of_medians": [
+     -0.05883150000000005,
+     0.013929999999999998
+    ],
+    "ci95_median_paired_diff": [
+     -0.05188999999999999,
+     0.013880000000000003
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   },
+   "subset": {
+    "n": 11,
+    "median_nse_base": 0.73034,
+    "median_nse_other": 0.73308,
+    "diff_of_medians": 0.0027399999999999647,
+    "median_paired_diff": 0.0040000000000000036,
+    "n_improved": 7,
+    "wilcoxon_p": 0.8310546875,
+    "ci95_diff_of_medians": [
+     -0.047960000000000114,
+     0.03049999999999997
+    ],
+    "ci95_median_paired_diff": [
+     -0.06845999999999997,
+     0.03049999999999997
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   }
+  },
+  "B_vs_Bs": {
+   "all18": {
+    "n": 18,
+    "median_nse_base": 0.75158,
+    "median_nse_other": 0.73103,
+    "diff_of_medians": -0.020550000000000068,
+    "median_paired_diff": -0.01682999999999993,
+    "n_improved": 3,
+    "wilcoxon_p": 0.00104522705078125,
+    "ci95_diff_of_medians": [
+     -0.046640000000000015,
+     -0.0031600000000000517
+    ],
+    "ci95_median_paired_diff": [
+     -0.03653000000000001,
+     -0.005089999999999983
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   },
+   "subset": {
+    "n": 11,
+    "median_nse_base": 0.74756,
+    "median_nse_other": 0.7229599999999999,
+    "diff_of_medians": -0.024600000000000066,
+    "median_paired_diff": -0.02613999999999994,
+    "n_improved": 2,
+    "wilcoxon_p": 0.0185546875,
+    "ci95_diff_of_medians": [
+     -0.08586000000000005,
+     0.015859999999999985
+    ],
+    "ci95_median_paired_diff": [
+     -0.07689999999999997,
+     -0.0049399999999999444
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   }
+  },
+  "B_vs_Bt": {
+   "all18": {
+    "n": 18,
+    "median_nse_base": 0.7258499999999999,
+    "median_nse_other": 0.73103,
+    "diff_of_medians": 0.0051800000000000734,
+    "median_paired_diff": -0.004749999999999921,
+    "n_improved": 7,
+    "wilcoxon_p": 0.44229888916015625,
+    "ci95_diff_of_medians": [
+     -0.028710000000000013,
+     0.04308000000000001
+    ],
+    "ci95_median_paired_diff": [
+     -0.03589999999999993,
+     0.012839999999999963
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   },
+   "subset": {
+    "n": 11,
+    "median_nse_base": 0.73308,
+    "median_nse_other": 0.7229599999999999,
+    "diff_of_medians": -0.010120000000000018,
+    "median_paired_diff": -0.013979999999999881,
+    "n_improved": 3,
+    "wilcoxon_p": 0.1474609375,
+    "ci95_diff_of_medians": [
+     -0.06285999999999992,
+     0.03988000000000014
+    ],
+    "ci95_median_paired_diff": [
+     -0.07905999999999991,
+     0.011519999999999975
+    ],
+    "exceeds_noise_floor": false,
+    "equivalent_within_noise_floor": false
+   }
+  }
+ },
+ "post_change_median_nse": {
+  "A": 0.7482798820767315,
+  "B": 0.7305793279995754,
+  "Bs": 0.7572645524001217,
+  "Bt": 0.7237263286048898
+ },
+ "abnormal_seed_flags": [
+  "model Bt seed 333333: aggregate median test NSE 0.686 vs others 0.742 \u00b1 0.012"
+ ],
+ "primary_metric": {
+  "A": 0.73841,
+  "B": 0.73103,
+  "Bs": 0.75158,
+  "Bt": 0.7258499999999999
+ }
+}

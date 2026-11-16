@@ -1,0 +1,8 @@
+{
+ "n_seeds": 5,
+ "n_catchments": 18,
+ "aggregate_median_test_nse_mean": 0.7306799999999999,
+ "aggregate_median_test_nse_between_seed_std": 0.02717725611609824,
+ "per_catchment_test_nse_std_median": 0.02669492986658837,
+ "per_catchment_test_nse_std_max": 0.1308387862982533
+}

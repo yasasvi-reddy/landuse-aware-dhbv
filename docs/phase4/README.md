@@ -188,7 +188,7 @@ From `experiments/diagnose_b.py`. These describe the result; they change nothing
 - In every catchment, test-period urban land use exceeds anything the LSTM saw in training (urban rises
   monotonically).
 - B's loss is larger where urban change was larger: ρ = −0.42, p = 0.09, so suggestive but not significant.
-- The largest losses are Long Cr (02142900, −0.58), Hickory Cr (05551700), Sardis (02146600) and Blackberry Cr
+- The largest losses are Long Cr (02142900, −0.58), Blackberry Cr (05551700), Sardis (02146600) and Ferson Cr
   (05551200).
 - B learned to map land use to FC/K0 under training-period conditions. Pushed beyond that range, it shifts
   parameters toward more runoff than observed.
