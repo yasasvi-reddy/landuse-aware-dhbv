@@ -1,6 +1,8 @@
 """Compare multi-seed models per docs/phase4/analysis_plan.md (pre-registered).
 
     python experiments/compare_models.py --models A B Bs [--out docs/phase4/comparison]
+    python experiments/compare_models.py --models A B Bs Bt --runs B=model_B_v2_seed Bs=model_Bs_v2_seed \
+        Bt=model_Bt_v2_seed --out docs/phase4/comparison_v2          # dataset-v2 (followup_plan.md)
 
 Run folders: experiments/runs/model_<X>_seed<seed>/ (5 seeds each). Computes, for each model, per-catchment 5-seed
 mean ± std of test metrics; the primary metric (median over catchments of 5-seed mean test NSE); paired differences
@@ -31,10 +33,17 @@ BOOT_N, BOOT_SEED = 10000, 20261115
 COLS = ["nse", "kge", "kge_r", "kge_alpha", "kge_beta", "rmse"]
 
 
+RUN_PREFIX = {}  # model -> run-folder prefix (default model_<X>_seed); set from --runs
+
+
+def run_dir(m, s):
+    return ROOT / "experiments" / "runs" / f"{RUN_PREFIX.get(m, f'model_{m}_seed')}{s}"
+
+
 def load_model(m):
     frames = []
     for s in SEEDS:
-        run = ROOT / "experiments" / "runs" / f"model_{m}_seed{s}"
+        run = run_dir(m, s)
         d = pd.read_csv(run / "metrics.csv", dtype={"STAID": str})
         w = d.pivot(index="STAID", columns="period", values=COLS)
         w.columns = [f"{c}_{p}" for c, p in w.columns]
@@ -59,7 +68,7 @@ def post_change_nse(m, staid, wys):
     """5-seed mean NSE over the given test water years for one catchment."""
     vals = []
     for s in SEEDS:
-        run = ROOT / "experiments" / "runs" / f"model_{m}_seed{s}"
+        run = run_dir(m, s)
         sim = pd.read_csv(run / "simulated_q_mm.csv", index_col=0, parse_dates=True)[staid]
         obs = _obs(staid)
         wy = sim.index.year + (sim.index.month >= 10)
@@ -96,14 +105,20 @@ def compare(base, other, means, staids, rng):
             "diff_of_medians": float(np.median(y) - np.median(x)), "median_paired_diff": float(np.median(d)),
             "n_improved": int((d > 0).sum()), "wilcoxon_p": float(stat.pvalue) if stat else 1.0,
             "ci95_diff_of_medians": [float(v) for v in ci_dmed], "ci95_median_paired_diff": [float(v) for v in ci_mdiff],
-            "exceeds_noise_floor": bool(np.median(y) - np.median(x) >= NOISE_FLOOR)}
+            "exceeds_noise_floor": bool(np.median(y) - np.median(x) >= NOISE_FLOOR),
+            # equivalence (followup_plan.md): |diff of medians| < floor and the CI of the median paired difference
+            # lies within +/- floor
+            "equivalent_within_noise_floor": bool(abs(np.median(y) - np.median(x)) < NOISE_FLOOR
+                                                  and ci_mdiff[0] > -NOISE_FLOOR and ci_mdiff[1] < NOISE_FLOOR)}
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["A", "B", "Bs"])
     ap.add_argument("--out", default=str(ROOT / "docs" / "phase4" / "comparison"))
+    ap.add_argument("--runs", nargs="*", default=[], help="MODEL=run-folder-prefix, e.g. B=model_B_v2_seed")
     a = ap.parse_args()
+    RUN_PREFIX.update(dict(r.split("=", 1) for r in a.runs))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     staids = main_comparison_staids()
@@ -146,6 +161,8 @@ def main():
     pairs = [("A", m) for m in a.models if m != "A"]
     if "B" in a.models and "Bs" in a.models:
         pairs.append(("Bs", "B"))
+    if "B" in a.models and "Bt" in a.models:
+        pairs.append(("Bt", "B"))
     tests = {}
     for base, other in pairs:
         tests[f"{other}_vs_{base}"] = {"all18": compare(base, other, means, staids, rng),
@@ -159,7 +176,7 @@ def main():
     post_summary = {m: float(np.median(list(v.values()))) for m, v in post.items()}
     pd.DataFrame(post).to_csv(out / "post_change_years_nse.csv", float_format="%.4f")
 
-    result = {"subset": sub, "post_change_years": post_years, "noise_floor": NOISE_FLOOR, "tests": tests,
+    result = {"runs": {m: str(run_dir(m, "<seed>").relative_to(ROOT)) for m in a.models}, "subset": sub, "post_change_years": post_years, "noise_floor": NOISE_FLOOR, "tests": tests,
               "post_change_median_nse": post_summary, "abnormal_seed_flags": flags,
               "primary_metric": {m: float(means[m].loc[staids, "nse_test"].median()) for m in a.models}}
     (out / "comparison.json").write_text(json.dumps(result, indent=1))

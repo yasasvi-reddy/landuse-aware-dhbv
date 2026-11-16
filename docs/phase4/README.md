@@ -1,4 +1,19 @@
-# Phase 4: Model B (dynamic land use) vs Model A vs B-shuffled
+# Phase 4 (v1, SUPERSEDED): Model B (dynamic land use) vs Model A vs B-shuffled
+
+> **SUPERSEDED: dataset-v1 land-use timing error.** Everything in this file about Model B and B-shuffled is
+> superseded:
+> - the B and B-shuffled v1 runs (`experiments/runs/model_B_seed*`, `model_Bs_seed*`);
+> - their diagnostics (`experiments/diagnose_b.py` outputs, `comparison/diagnostics_*`);
+> - the separate-case evaluation of B;
+> - the B-vs-A and B-vs-B-shuffled comparison (`comparison/`, `multiseed/`).
+>
+> `dataset-v1` fed day *c* with NLCD(*c*) instead of the agreed NLCD(*c* − 1)
+> ([lag_audit.md](lag_audit.md), [dataset-v2/DATA_FREEZE.md](dataset-v2/DATA_FREEZE.md)). Nothing has been deleted.
+> These v1 results were seen before the v2 runs. The pre-registered Model B is B on `dataset-v2`; see
+> [followup_plan.md](followup_plan.md) and [README_v2.md](README_v2.md).
+>
+> The Model A numbers quoted here stay valid for v2, subject to the v2 check in
+> [dataset-v2/model_A_v2_check.md](dataset-v2/model_A_v2_check.md).
 
 Run 2026-11-15/16 on frozen `dataset-v1` (hash check enforced), 5 seeds each, 50 epochs, settings identical to
 Model A. The pre-registered plan, [analysis_plan.md](analysis_plan.md), was committed (`fd24f97`) before any B

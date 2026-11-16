@@ -128,3 +128,30 @@ All tests use per-catchment 5-seed means of test NSE.
     and mechanism diagnostics (experiments/diagnose_b.py).
   - The separate-case evaluation covers A and B only. B-shuffled permutation seeds are defined only for the main
     set.
+
+## Addendum 1 (2026-11-16): land-use timing and dataset-v2
+
+Added after the v1 Model B results were seen. The rest of the plan above is unchanged.
+
+1. **Lag definition (user, final):** every day in calendar year *c* uses Annual NLCD year *c* − 1, for the land-use
+   block and for the lag features.
+   - There is no water-year logic and no mid-year switch.
+   - Lag features are computed from the lagged series: 3-year change = NLCD(*c* − 1) − NLCD(*c* − 4), and the time
+     since major transition is counted on the lagged series.
+   - Days before the first available lagged year use the NLCD 1985 backfill. As a result, the first months of
+     WY1986 training (Oct-Dec 1985) are mildly optimistic.
+   - The static 2006 snapshot for Model A is unchanged.
+2. **This plan's "1-year LULC lag rule" means the definition above.** `dataset-v1` did not implement it: it used
+   NLCD(*c*) ([lag_audit.md](lag_audit.md)). The table row for Model B above described the v1 timing and is
+   superseded by item 1.
+3. **Model B on `dataset-v2` is the pre-registered model, implemented as intended.** B-shuffled on `dataset-v2` is
+   its control, and permutes the lagged calendar-year rows with the same per-catchment seeds.
+4. **Win conditions, metrics, tests, the noise floor (0.021), the urban-change subset (≥ 5.0 pp, 2004 → 2023, the same
+   11 catchments) and the post-change-years definition are unchanged.** The subset and post-change years stay
+   defined from the unlagged annual NLCD table.
+5. **Disclosure:** the v1 B and B-shuffled results (B worse than A and B-shuffled; B over-predicting test volume)
+   were seen before the v2 runs. They are labelled superseded, not deleted. No setting, input or criterion was
+   changed in response to them.
+6. **Model A** uses only blocks that are array-identical between v1 and v2. Its 5-seed results carry over to v2 if
+   the rerun of one seed on v2 reproduces the v1 outputs exactly
+   ([dataset-v2/model_A_v2_check.md](dataset-v2/model_A_v2_check.md)).

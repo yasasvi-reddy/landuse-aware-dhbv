@@ -1,4 +1,4 @@
-"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, or C) on the main-comparison catchments.
+"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, Bt = B-time control, or C) on the main-comparison catchments.
 
     python experiments/train.py --model A [--tag run1] [--epochs N] [--device cpu]
 
@@ -116,7 +116,7 @@ def evaluate(data, sim):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "C"])
+    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C"])
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--device", default="cpu")

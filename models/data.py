@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "preprocessing"))
 from blocks import load_blocks  # noqa: E402
-from definitions import MODEL_BLOCKS, TEST, TRAIN, WARMUP  # noqa: E402
+from definitions import LANDUSE_TIMING_LAG, MODEL_BLOCKS, NLCD_FIRST_YEAR, TEST, TRAIN, WARMUP  # noqa: E402
 
 PHYS_VARS = ("prcp", "tmean", "pet")
 # NN dynamic inputs per block. Weather follows dPLHBV (P, T, PET); land-use blocks are added for Models B and C.
@@ -36,6 +36,11 @@ LOG_SQRT = {"prcp", "pet"}
 # land-use rows are permuted across years in memory (the frozen files are not touched).
 SHUFFLED = {"Bs": "B"}
 SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the main comparison set
+# Time-index control (docs/phase4/followup_plan.md): same blocks and width as the base model, but the six land-use
+# inputs are all replaced by one catchment-independent calendar-year ramp: on every day of calendar year c, the year of
+# the NLCD layer that feeds the land-use block that day, max(c - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR). It is z-scored
+# with training-period statistics like any other dynamic input.
+TIME_RAMP = {"Bt": "B"}
 
 
 # Frozen dataset in force. dataset-v1 (docs/phase3/DATA_FREEZE.md; files kept in data/processed_v1/) had no land-use
@@ -81,7 +86,7 @@ class CatchmentData:
     def __init__(self, staids, model, stats=None):
         self.staids = list(staids)
         self.model = model
-        blocks = MODEL_BLOCKS[SHUFFLED.get(model, model)]
+        blocks = MODEL_BLOCKS[SHUFFLED.get(model, TIME_RAMP.get(model, model))]
         loaded = {s: load_blocks(s, blocks + ("target",)) for s in self.staids}
         self.permutations = {}
         if model in SHUFFLED:
@@ -99,6 +104,12 @@ class CatchmentData:
         dyn_names, dyn = [], []
         for b in blocks:
             if b == "static":
+                continue
+            if b == "landuse" and model in TIME_RAMP:
+                ramp = np.maximum(self.dates.year.to_numpy() - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR).astype(float)
+                for v in NN_DYNAMIC[b]:
+                    dyn_names.append(f"year_ramp_for_{v}")
+                    dyn.append(np.repeat(ramp[:, None], len(self.staids), axis=1))
                 continue
             for v in NN_DYNAMIC[b]:
                 dyn_names.append(v)
