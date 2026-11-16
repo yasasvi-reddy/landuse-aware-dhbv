@@ -1,0 +1,19 @@
+STAID,cluster,name,nse_train,nse_test,nse_gap,kge_test,r_test,alpha_test,beta_test,rmse_test,kge_train,rmse_train,n_days_test,n_days_train,flags
+02146600,charlotte,Mcalpine Cr At Sardis Road Nea,0.607,0.512,0.095,0.600,0.717,0.741,1.114,2.261,0.601,2.257,6890,6756,
+02142900,charlotte,"Long Creek Near Paw Creek, Nc",0.694,0.511,0.183,0.680,0.732,0.881,1.127,2.198,0.654,1.830,6729,6583,
+02334885,atlanta,"Suwanee Creek At Suwanee, Ga",0.612,0.647,-0.035,0.552,0.841,0.609,0.850,1.796,0.657,1.611,6810,6865,
+02337000,atlanta,"Sweetwater Creek Near Austell,",0.822,0.846,-0.024,0.847,0.922,0.901,1.086,0.797,0.849,0.887,6799,6897,
+03362500,indiana,"Sugar Creek Near Edinburgh, In",0.814,0.787,0.027,0.817,0.888,0.858,1.029,1.097,0.844,0.865,6569,6466,
+03361850,indiana,"Buck Creek At Acton, Ind.",0.741,0.782,-0.041,0.773,0.888,0.803,0.984,1.360,0.716,1.288,6268,6457,pinned: parLP(high)
+03362000,indiana,Youngs Creek Near Edinburgh In,0.756,0.702,0.054,0.600,0.865,0.667,0.824,1.919,0.723,1.320,6118,6052,
+05527800,des_plaines,"Des Plaines River At Russell, ",0.724,0.717,0.007,0.780,0.848,0.856,1.067,0.855,0.744,0.720,6188,5918,
+05528000,des_plaines,"Des Plaines River Near Gurnee,",0.762,0.802,-0.040,0.844,0.901,0.942,0.895,0.633,0.825,0.608,6794,6758,
+05529000,des_plaines,Des Plaines River Near Des Pla,0.722,0.763,-0.042,0.816,0.885,0.959,0.862,0.700,0.817,0.624,6461,6503,
+05528500,des_plaines,"Buffalo Creek Near Wheeling, I",0.777,0.721,0.055,0.668,0.863,0.789,0.783,1.163,0.762,0.834,6148,6037,volume bias -22%; pinned: parLP(high)
+05536255,isolated_calumet,Butterfield Creek At Flossmoor,0.687,0.758,-0.071,0.725,0.879,0.757,1.047,1.363,0.652,1.218,6283,6256,pinned: parLP(high)
+04087220,root_river,"Root River Near Franklin, Wi",0.701,0.777,-0.076,0.800,0.882,0.847,1.050,1.176,0.728,0.973,5545,5623,pinned: parLP(high)
+04087240,root_river,"Root River At Racine, Wi",0.754,0.778,-0.023,0.780,0.885,0.813,0.996,0.849,0.786,0.686,6248,6515,
+05551200,fox_river,"Ferson Creek Near St. Charles,",0.714,0.758,-0.044,0.764,0.874,0.840,0.882,0.937,0.726,0.764,6028,6058,
+05551700,fox_river,Blackberry Creek Near Yorkvill,0.765,0.722,0.043,0.795,0.853,0.886,0.915,0.675,0.804,0.646,6202,6213,
+05539000,isolated_hickory,"Hickory Creek At Joliet, Il",0.635,0.764,-0.129,0.625,0.905,0.693,0.807,1.338,0.666,1.150,6065,6078,pinned: parLP(high)
+05540060,isolated_kress,"Kress Creek At West Chicago, I",0.757,0.774,-0.017,0.708,0.891,0.834,0.785,0.846,0.773,0.774,6221,6421,volume bias -21%

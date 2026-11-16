@@ -1,0 +1,17 @@
+training: 18 catchments, 6940 train days, 14 iterations/epoch, 50 epochs
+{'epoch': 1, 'loss': 1.544543777193342, 'nan_batches': 0, 'seconds': 33.9}
+{'epoch': 2, 'loss': 1.1914973088673182, 'nan_batches': 0, 'seconds': 28.8}
+{'epoch': 3, 'loss': 1.1816785505839758, 'nan_batches': 0, 'seconds': 29.2}
+{'epoch': 4, 'loss': 1.072631482567106, 'nan_batches': 0, 'seconds': 29.6}
+{'epoch': 5, 'loss': 1.0558708906173706, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 6, 'loss': 0.9911792831761497, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 7, 'loss': 0.9798236233847482, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 8, 'loss': 0.9612838711057391, 'nan_batches': 0, 'seconds': 29.1}
+{'epoch': 9, 'loss': 0.9440156093665532, 'nan_batches': 0, 'seconds': 29.2}
+{'epoch': 10, 'loss': 0.9636868493897575, 'nan_batches': 0, 'seconds': 29.0}
+{'epoch': 11, 'loss': 0.9313693983214242, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 12, 'loss': 0.9547669334071023, 'nan_batches': 0, 'seconds': 29.0}
+{'epoch': 13, 'loss': 0.9182394104344505, 'nan_batches': 0, 'seconds': 29.1}
+{'epoch': 14, 'loss': 0.8953303567000798, 'nan_batches': 0, 'seconds': 29.0}
+{'epoch': 15, 'loss': 0.9031522912638528, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 16, 'loss': 0.8713079648358482, 'nan_batches': 0, 'seconds': 29.2}

@@ -105,3 +105,79 @@ not Rowlett Cr. The multi-seed runs use the 18-catchment main set and do not tra
 
 Rowlett Cr was excluded before Model A was first trained, so it has no Model A metrics yet. It can be evaluated
 with a model trained on the main set, as an out-of-sample catchment.
+
+## Multi-seed Model A (5 seeds, frozen `dataset-v1`, 18 catchments), 2026-11-15
+
+**Runs:** `experiments/runs/model_A_seed{111111,222222,333333,444444,555555}`. Settings are identical to run1, with
+50 epochs and 14 iterations per epoch for 18 catchments.
+
+**Aggregation:** `experiments/multi_seed_report.py`, output in `docs/phase3/multiseed/`.
+
+**Training behaviour:**
+
+- **No NaN batches and no divergence in any seed.** Final losses were 0.90-0.92.
+- **Seed 555555's first attempt hung at epoch 16** (no error; most likely system sleep, since `caffeinate -i` doesn't
+  prevent lid or forced sleep). It was rerun from scratch with identical settings under `caffeinate -dims`.
+  - Its loss at epoch 10 matched the hung attempt exactly (0.9637), confirming the seeded run is reproducible.
+  - The hung attempt's log is kept as `model_A_seed555555_hung_attempt1.log`.
+
+### Aggregate across catchments: mean ± std over 5 seeds
+
+| Statistic across 18 catchments | NSE train | NSE test | NSE gap | KGE test | r | α | β | RMSE test |
+|---|---|---|---|---|---|---|---|---|
+| median | 0.73 ± 0.01 | 0.75 ± 0.02 | -0.02 ± 0.01 | 0.78 ± 0.03 | 0.87 ± 0.01 | 0.90 ± 0.08 | 1.02 ± 0.07 | 1.17 ± 0.03 |
+| mean | 0.72 ± 0.01 | 0.71 ± 0.01 | 0.01 ± 0.01 | 0.75 ± 0.03 | 0.86 ± 0.00 | 0.89 ± 0.08 | 1.02 ± 0.07 | 1.26 ± 0.03 |
+
+Aggregate median test NSE per seed: 111111: 0.765, 222222: 0.729, 333333: 0.733, 444444: 0.750, 555555: 0.761.
+
+### Seed noise floor (what B/C/D differences must clear)
+
+- **Between-seed std of the aggregate median test NSE: 0.016.**
+  - The mean of the aggregate median is 0.747; seeds range from 0.729 to 0.765.
+  - A difference in median test NSE between two 5-seed models below roughly 2 × 0.016 / √5 × √2 ≈ 0.021
+    (two standard errors of a difference of 5-seed means) is not distinguishable from seed noise.
+  - A single-seed comparison would need ≳ 0.047.
+- **Per-catchment std of test NSE across seeds:** median 0.023, max 0.131.
+  - Long Cr (0.131) and McAlpine at Sardis (0.109) are far noisier than the rest (0.010-0.049).
+  - Per-catchment B/C/D differences there need correspondingly larger margins.
+
+### Per catchment: mean ± std over 5 seeds
+
+| STAID | Cluster | NSE train | NSE test (std = seed noise) | NSE gap | KGE test | r | α | β | RMSE test |
+|---|---|---|---|---|---|---|---|---|---|
+| 02337000 | atlanta | 0.82 ± 0.01 | **0.84 ± 0.01** | -0.02 ± 0.01 | 0.82 ± 0.02 | 0.92 ± 0.00 | 0.93 ± 0.07 | 1.12 ± 0.05 | 0.82 ± 0.02 |
+| 05528000 | des_plaines | 0.76 ± 0.02 | **0.80 ± 0.02** | -0.04 ± 0.01 | 0.85 ± 0.02 | 0.90 ± 0.01 | 0.96 ± 0.04 | 0.90 ± 0.03 | 0.64 ± 0.04 |
+| 05539000 | isolated_hickory | 0.62 ± 0.02 | **0.78 ± 0.02** | -0.16 ± 0.03 | 0.74 ± 0.12 | 0.90 ± 0.01 | 0.80 ± 0.11 | 0.90 ± 0.09 | 1.30 ± 0.06 |
+| 03362500 | indiana | 0.81 ± 0.01 | **0.77 ± 0.02** | 0.04 ± 0.01 | 0.80 ± 0.02 | 0.88 ± 0.01 | 0.91 ± 0.06 | 1.10 ± 0.08 | 1.14 ± 0.05 |
+| 04087240 | root_river | 0.76 ± 0.02 | **0.77 ± 0.02** | -0.01 ± 0.01 | 0.81 ± 0.03 | 0.88 ± 0.01 | 0.92 ± 0.07 | 1.09 ± 0.07 | 0.86 ± 0.04 |
+| 05540060 | isolated_kress | 0.74 ± 0.01 | **0.77 ± 0.02** | -0.03 ± 0.01 | 0.77 ± 0.08 | 0.89 ± 0.01 | 0.90 ± 0.08 | 0.83 ± 0.06 | 0.85 ± 0.03 |
+| 05529000 | des_plaines | 0.72 ± 0.02 | **0.76 ± 0.02** | -0.04 ± 0.01 | 0.82 ± 0.01 | 0.88 ± 0.01 | 0.97 ± 0.03 | 0.87 ± 0.02 | 0.70 ± 0.02 |
+| 05551200 | fox_river | 0.71 ± 0.01 | **0.75 ± 0.02** | -0.04 ± 0.01 | 0.81 ± 0.07 | 0.87 ± 0.01 | 0.90 ± 0.07 | 0.94 ± 0.07 | 0.95 ± 0.03 |
+| 03361850 | indiana | 0.72 ± 0.03 | **0.74 ± 0.05** | -0.02 ± 0.03 | 0.77 ± 0.03 | 0.88 ± 0.01 | 0.94 ± 0.13 | 1.10 ± 0.12 | 1.47 ± 0.14 |
+| 04087220 | root_river | 0.69 ± 0.01 | **0.73 ± 0.03** | -0.05 ± 0.03 | 0.78 ± 0.02 | 0.86 ± 0.01 | 0.92 ± 0.10 | 1.11 ± 0.08 | 1.29 ± 0.08 |
+| 05536255 | isolated_calumet | 0.66 ± 0.03 | **0.73 ± 0.03** | -0.07 ± 0.01 | 0.70 ± 0.03 | 0.87 ± 0.01 | 0.90 ± 0.15 | 1.18 ± 0.13 | 1.44 ± 0.07 |
+| 05527800 | des_plaines | 0.74 ± 0.02 | **0.73 ± 0.03** | 0.01 ± 0.02 | 0.78 ± 0.03 | 0.86 ± 0.01 | 0.93 ± 0.06 | 1.13 ± 0.06 | 0.84 ± 0.04 |
+| 05551700 | fox_river | 0.76 ± 0.02 | **0.71 ± 0.03** | 0.05 ± 0.02 | 0.82 ± 0.05 | 0.85 ± 0.02 | 0.94 ± 0.06 | 0.96 ± 0.06 | 0.68 ± 0.04 |
+| 03362000 | indiana | 0.74 ± 0.03 | **0.71 ± 0.02** | 0.04 ± 0.02 | 0.71 ± 0.11 | 0.85 ± 0.01 | 0.79 ± 0.12 | 0.91 ± 0.09 | 1.90 ± 0.07 |
+| 05528500 | des_plaines | 0.77 ± 0.01 | **0.70 ± 0.02** | 0.06 ± 0.01 | 0.73 ± 0.08 | 0.85 ± 0.01 | 0.86 ± 0.08 | 0.84 ± 0.06 | 1.20 ± 0.04 |
+| 02334885 | atlanta | 0.61 ± 0.01 | **0.67 ± 0.03** | -0.06 ± 0.03 | 0.61 ± 0.08 | 0.84 ± 0.00 | 0.67 ± 0.08 | 0.88 ± 0.05 | 1.74 ± 0.08 |
+| 02146600 | charlotte | 0.59 ± 0.05 | **0.42 ± 0.11** | 0.16 ± 0.08 | 0.56 ± 0.08 | 0.70 ± 0.02 | 0.87 ± 0.17 | 1.23 ± 0.15 | 2.45 ± 0.22 |
+| 02142900 | charlotte | 0.67 ± 0.05 | **0.40 ± 0.13** | 0.27 ± 0.11 | 0.61 ± 0.10 | 0.71 ± 0.01 | 0.98 ± 0.18 | 1.20 ± 0.13 | 2.42 ± 0.26 |
+
+### Reading
+
+- **Model A is stable and plausible on the frozen 18:** median test NSE 0.75 ± 0.02 and KGE 0.78 ± 0.03, with no
+  median overfitting gap (−0.02 ± 0.01). That is consistent with run1 (0.76 on the earlier 20-catchment set).
+- **The two remaining Charlotte catchments are the weak, unstable members:**
+  - test NSE 0.40 ± 0.13 (Long Cr) and 0.42 ± 0.11 (Sardis);
+  - train-test gaps of 0.27 and 0.16;
+  - test volume bias +20% and +23%;
+  - the highest seed variance of all catchments.
+  - This is not the excluded 02146750 gauge artefact (Sardis's runoff ratio has no significant step and Long Cr's
+    none at all), so the regional model appears to underfit the Southeast, where only these two and Atlanta's two
+    are represented.
+- **KGE components:** r is very stable across seeds (median std < 0.01). α and β are less so (between-seed std
+  of the median 0.08 and 0.07). Volume and variability balance shift between seeds more than timing does.
+- **Hickory Cr** still has test NSE well above train (gap −0.16 ± 0.03): a property of its climate periods, not
+  overfitting.
+- **Suwanee Cr:** α 0.67 ± 0.08 (variability underestimated). Its FC baseline saturation is recorded above.
