@@ -2,7 +2,7 @@
 
     python build_dataset.py [STAID ...]      # default: every catchment in docs/phase1/selected_catchments.csv
 
-Writes data/processed/<STAID>.nc (groups: static, weather, landuse, landuse_lag, target, annual) and appends a row
+Writes data/processed/<STAID>.nc (groups: static, weather, landuse, landuse_lag, target, annual, annual_lagged) and appends a row
 to docs/phase2/dataset_summary.csv with sanity statistics.
 """
 import json
@@ -18,9 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "acquisition"))
 from common import DOCS as PHASE1_DOCS, RAW, get, load_gagesii, load_nwis  # noqa: E402
 
 from definitions import (CATEGORIES, CFS_TO_M3S, DATE_END, DATE_START, RUNOFF_AREA_KM2,  # noqa: E402
-                         HAMON_KPEC, NLCD_FIRST_YEAR, STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
+                         HAMON_KPEC, LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR, STATIC_LANDUSE_YEAR, TEST, TRAIN, WARMUP)
 import pet_calibration  # noqa: E402
-from landuse import annual_landuse, backfill_years, category_rasters  # noqa: E402
+from landuse import annual_landuse, backfill_years, category_rasters, lagged_rasters  # noqa: E402
 from pet import hamon_pet  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,12 +133,17 @@ def build(staid, sel, g):
     basin = gpd.read_file(RAW / staid / "basin.geojson").to_crs("EPSG:4326").geometry.iloc[0]
     w, cal, pet_fixed = weather(staid, man, basin)
     dates = w.index
-    annual = backfill_years(annual_landuse(category_rasters(RAW / staid / "nlcd", basin)), dates.year.min())
+    cats = category_rasters(RAW / staid / "nlcd", basin)
+    # Unlagged table, indexed by NLCD year: static 2006 snapshot, /annual group, subset definitions.
+    annual = backfill_years(annual_landuse(cats), dates.year.min())
+    # Model inputs: indexed by calendar year c, built from NLCD(c - LANDUSE_TIMING_LAG); lag features are computed on
+    # this lagged series (definitions.LANDUSE_TIMING_LAG).
+    lagged = backfill_years(annual_landuse(lagged_rasters(cats, LANDUSE_TIMING_LAG)), dates.year.min())
     lu_cols = [f"pct_{k}" for k in CATEGORIES] + ["landuse_backfilled"]
     lag_cols = [f"change_3yr_{k}" for k in CATEGORIES] + ["change_magnitude_3yr", "years_since_major_transition",
                                                          "transition_censored"]
-    lu = daily_from_annual(annual, lu_cols, dates)
-    lag = daily_from_annual(annual, lag_cols, dates)
+    lu = daily_from_annual(lagged, lu_cols, dates)
+    lag = daily_from_annual(lagged, lag_cols, dates)
     tg = target(staid, runoff_area(staid, g))
     st = static_block(staid, g, w, annual)
 
@@ -154,7 +159,10 @@ def build(staid, sel, g):
              "daymet_method": man["steps"]["daymet"]["method"], "design": "docs/phase2/design.md",
              "warmup": " to ".join(WARMUP), "train": " to ".join(TRAIN), "test": " to ".join(TEST),
              "pet": "Hamon (Lu et al. 2005 form) x monthly coefficient calibrated to gridMET ETo over train",
-             "main_comparison": int(bool(r.main_comparison)), "exclusion_reason": str(r.exclusion_reason or "")}
+             "main_comparison": int(bool(r.main_comparison)), "exclusion_reason": str(r.exclusion_reason or ""),
+             "landuse_timing": f"every day of calendar year c uses Annual NLCD year c-{LANDUSE_TIMING_LAG} "
+                               "(land use and lag features; lag features computed on the lagged series); "
+                               f"c <= {NLCD_FIRST_YEAR} uses the NLCD {NLCD_FIRST_YEAR} backfill"}
     attrs = {k: ("" if (isinstance(v, float) and np.isnan(v)) else v) for k, v in attrs.items()}
 
     OUT.mkdir(parents=True, exist_ok=True)
@@ -169,6 +177,7 @@ def build(staid, sel, g):
         "landuse_lag": xr.Dataset.from_dataframe(lag.rename_axis("date")),
         "target": xr.Dataset.from_dataframe(tg),
         "annual": xr.Dataset.from_dataframe(annual),
+        "annual_lagged": xr.Dataset.from_dataframe(lagged),
         "pet_calibration": xr.Dataset.from_dataframe(cal),
     }
     for name, ds in blocks.items():

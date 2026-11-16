@@ -38,8 +38,11 @@ SHUFFLED = {"Bs": "B"}
 SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the main comparison set
 
 
-DATASET_TAG = "dataset-v1"
-MANIFEST = ROOT / "docs" / "phase3" / "dataset_manifest.csv"
+# Frozen dataset in force. dataset-v1 (docs/phase3/DATA_FREEZE.md; files kept in data/processed_v1/) had no land-use
+# timing lag and is superseded for land-use models; dataset-v2 applies the NLCD(c-1) rule
+# (docs/phase4/dataset-v2/DATA_FREEZE.md).
+DATASET_TAG = "dataset-v2"
+MANIFEST = ROOT / "docs" / "phase4" / "dataset-v2" / "dataset_manifest.csv"
 
 
 def verify_frozen_dataset():

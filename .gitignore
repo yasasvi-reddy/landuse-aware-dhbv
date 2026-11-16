@@ -27,3 +27,4 @@ external/
 
 # Final trained models are committed (small): keep run model.pt files
 !experiments/runs/*/model.pt
+data/processed_v1/

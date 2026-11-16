@@ -31,6 +31,12 @@ def category_rasters(nlcd_dir, basin_geom):
     return out
 
 
+def lagged_rasters(cats, lag):
+    """{calendar year c: category raster of NLCD year c - lag}, for c = first NLCD year + lag .. last NLCD year."""
+    years = sorted(cats)
+    return {c: cats[c - lag] for c in range(years[0] + lag, years[-1] + 1)}
+
+
 def annual_landuse(cats):
     """Annual table indexed by year: pct_<category>, valid_frac, and the lag features of design.md section 3."""
     years = sorted(cats)

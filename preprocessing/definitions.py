@@ -18,6 +18,10 @@ NLCD_FIRST_YEAR, NLCD_LAST_YEAR = 1985, 2023
 
 # Section 3: lag features
 LAG_YEARS = 3
+# Land-use timing (dataset-v2, user definition 2026-11-16): every day of calendar year c uses Annual NLCD year
+# c - LANDUSE_TIMING_LAG, for the land-use block and the lag features. Lag features are computed on the lagged
+# series. Days before the first lagged year (c <= 1985) use the NLCD 1985 backfill. dataset-v1 had no lag (c -> c).
+LANDUSE_TIMING_LAG = 1
 MAJOR_TRANSITION_PP = 1.0  # gross 1-year category change, % of basin pixels
 
 # Section 4: Hamon PET (Lu et al. 2005 form), monthly coefficients calibrated per catchment (pet_calibration.py)
