@@ -1,0 +1,10 @@
+model / comparison,median NSE,median KGE,per-seed median NSE range,Δ median NSE,median paired Δ NSE,Wilcoxon p (two-sided),bootstrap 95% CI of median paired Δ; result
+A,0.738,0.775,0.728 – 0.765,,,,
+B,0.731,0.799,0.703 – 0.751,,,,
+B-shuffled,0.752,0.770,0.728 – 0.779,,,,
+B-time,0.726,0.770,0.686 – 0.759,,,,
+B − A,,,,-0.007,-0.014,0.048,"[-0.039, +0.004]  not met (no win)"
+B-shuffled − A,,,,+0.013,+0.004,0.081,"[-0.004, +0.011]  equivalent within δ"
+B-time − A,,,,-0.013,+0.002,0.468,"[-0.052, +0.014]  no difference shown"
+B − B-shuffled,,,,-0.021,-0.017,0.001,"[-0.037, -0.005]  B worse"
+B − B-time,,,,+0.005,-0.005,0.442,"[-0.036, +0.013]  INCONCLUSIVE"
