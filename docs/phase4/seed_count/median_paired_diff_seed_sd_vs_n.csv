@@ -1,0 +1,4 @@
+n_seeds,seed_sd_of_median_paired_diff_bootstrap,seed_sd_of_median_paired_diff_parametric
+5,0.0071,0.0074
+10,0.0058,0.0062
+20,0.0049,0.0051

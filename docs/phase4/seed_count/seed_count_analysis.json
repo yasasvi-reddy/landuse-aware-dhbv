@@ -1,0 +1,332 @@
+{
+ "seed_sd_per_catchment_median": {
+  "A": 0.0233,
+  "B": 0.0363,
+  "Bs": 0.0257,
+  "Bt": 0.0267,
+  "B_minus_A_per_seed_pairing": 0.0374,
+  "B_minus_A_of_5seed_means_SE": 0.0217
+ },
+ "seed_sd_per_catchment_max": {
+  "A": 0.1307,
+  "B": 0.1675,
+  "Bs": 0.0707,
+  "Bt": 0.1308,
+  "B_minus_A_per_seed_pairing": 0.2102,
+  "B_minus_A_of_5seed_means_SE": 0.095
+ },
+ "per_seed_median_over_catchments": {
+  "A": [
+   0.7653,
+   0.7284,
+   0.7327,
+   0.75,
+   0.7608
+  ],
+  "B": [
+   0.7472,
+   0.7031,
+   0.7222,
+   0.7485,
+   0.7511
+  ],
+  "Bs": [
+   0.779,
+   0.7645,
+   0.7278,
+   0.7512,
+   0.7395
+  ],
+  "Bt": [
+   0.7588,
+   0.7352,
+   0.6861,
+   0.7304,
+   0.743
+  ]
+ },
+ "between_seed_sd_of_aggregate_median": {
+  "A": 0.0164,
+  "B": 0.021,
+  "Bs": 0.0201,
+  "Bt": 0.0272
+ },
+ "observed_median_paired_B_minus_A": -0.0141,
+ "catchment_bootstrap_ci_median_paired_5seeds": [
+  -0.0385,
+  0.0042
+ ],
+ "catchment_bootstrap_sd_median_paired_5seeds": 0.0119,
+ "seed_component_vs_n": [
+  {
+   "n_seeds": 5,
+   "seed_sd_of_median_paired_diff_bootstrap": 0.0071,
+   "seed_sd_of_median_paired_diff_parametric": 0.0074
+  },
+  {
+   "n_seeds": 10,
+   "seed_sd_of_median_paired_diff_bootstrap": 0.0058,
+   "seed_sd_of_median_paired_diff_parametric": 0.0062
+  },
+  {
+   "n_seeds": 20,
+   "seed_sd_of_median_paired_diff_bootstrap": 0.0049,
+   "seed_sd_of_median_paired_diff_parametric": 0.0051
+  }
+ ],
+ "power": [
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.021,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.668,
+   "P(crit2 Wilcoxon)": 0.042,
+   "P(crit3 CI)": 0.27,
+   "P(all three)": 0.032
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.021,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.738,
+   "P(crit2 Wilcoxon)": 0.012,
+   "P(crit3 CI)": 0.24,
+   "P(all three)": 0.012
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.021,
+   "n_seeds": 15,
+   "P(crit1 margin)": 0.812,
+   "P(crit2 Wilcoxon)": 0.002,
+   "P(crit3 CI)": 0.218,
+   "P(all three)": 0.002
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.021,
+   "n_seeds": 20,
+   "P(crit1 margin)": 0.825,
+   "P(crit2 Wilcoxon)": 0.0,
+   "P(crit3 CI)": 0.218,
+   "P(all three)": 0.0
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.03,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.918,
+   "P(crit2 Wilcoxon)": 0.205,
+   "P(crit3 CI)": 0.592,
+   "P(all three)": 0.172
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.03,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.968,
+   "P(crit2 Wilcoxon)": 0.182,
+   "P(crit3 CI)": 0.598,
+   "P(all three)": 0.168
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.03,
+   "n_seeds": 15,
+   "P(crit1 margin)": 0.995,
+   "P(crit2 Wilcoxon)": 0.178,
+   "P(crit3 CI)": 0.595,
+   "P(all three)": 0.165
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.03,
+   "n_seeds": 20,
+   "P(crit1 margin)": 0.992,
+   "P(crit2 Wilcoxon)": 0.15,
+   "P(crit3 CI)": 0.685,
+   "P(all three)": 0.14
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.04,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.992,
+   "P(crit2 Wilcoxon)": 0.502,
+   "P(crit3 CI)": 0.795,
+   "P(all three)": 0.47
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.04,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.998,
+   "P(crit2 Wilcoxon)": 0.688,
+   "P(crit3 CI)": 0.88,
+   "P(all three)": 0.66
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.04,
+   "n_seeds": 15,
+   "P(crit1 margin)": 1.0,
+   "P(crit2 Wilcoxon)": 0.752,
+   "P(crit3 CI)": 0.91,
+   "P(all three)": 0.718
+  },
+  {
+   "scenario": "observed_heterogeneity",
+   "true_median_diff": 0.04,
+   "n_seeds": 20,
+   "P(crit1 margin)": 1.0,
+   "P(crit2 Wilcoxon)": 0.792,
+   "P(crit3 CI)": 0.93,
+   "P(all three)": 0.768
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.021,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.39,
+   "P(crit2 Wilcoxon)": 0.898,
+   "P(crit3 CI)": 0.918,
+   "P(all three)": 0.362
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.021,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.48,
+   "P(crit2 Wilcoxon)": 0.992,
+   "P(crit3 CI)": 0.992,
+   "P(all three)": 0.478
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.021,
+   "n_seeds": 15,
+   "P(crit1 margin)": 0.468,
+   "P(crit2 Wilcoxon)": 0.992,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.462
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.021,
+   "n_seeds": 20,
+   "P(crit1 margin)": 0.492,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.492
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.03,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.742,
+   "P(crit2 Wilcoxon)": 0.995,
+   "P(crit3 CI)": 0.995,
+   "P(all three)": 0.74
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.03,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.85,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.85
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.03,
+   "n_seeds": 15,
+   "P(crit1 margin)": 0.91,
+   "P(crit2 Wilcoxon)": 0.998,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.91
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.03,
+   "n_seeds": 20,
+   "P(crit1 margin)": 0.922,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.922
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.04,
+   "n_seeds": 5,
+   "P(crit1 margin)": 0.958,
+   "P(crit2 Wilcoxon)": 0.998,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.955
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.04,
+   "n_seeds": 10,
+   "P(crit1 margin)": 0.99,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.99
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.04,
+   "n_seeds": 15,
+   "P(crit1 margin)": 0.998,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 0.998
+  },
+  {
+   "scenario": "uniform_effect",
+   "true_median_diff": 0.04,
+   "n_seeds": 20,
+   "P(crit1 margin)": 1.0,
+   "P(crit2 Wilcoxon)": 1.0,
+   "P(crit3 CI)": 1.0,
+   "P(all three)": 1.0
+  }
+ ],
+ "Bt_seed_333333": {
+  "with_333333": {
+   "Bt_primary_median_nse": 0.7258,
+   "Bt_seed_sd_per_catchment_median": 0.0267,
+   "Bt_between_seed_sd_aggregate_median": 0.0272,
+   "B_minus_Bt_diff_of_medians": 0.0052,
+   "B_minus_Bt_median_paired": -0.0047,
+   "B_minus_Bt_wilcoxon_p": 0.4423,
+   "B_minus_Bt_ci95_median_paired": [
+    -0.0395,
+    0.0115
+   ],
+   "Bt_minus_A_median_paired": 0.0024
+  },
+  "without_333333": {
+   "Bt_primary_median_nse": 0.7423,
+   "Bt_seed_sd_per_catchment_median": 0.0238,
+   "Bt_between_seed_sd_aggregate_median": 0.0124,
+   "B_minus_Bt_diff_of_medians": -0.0113,
+   "B_minus_Bt_median_paired": -0.0159,
+   "B_minus_Bt_wilcoxon_p": 0.0385,
+   "B_minus_Bt_ci95_median_paired": [
+    -0.0554,
+    0.0077
+   ],
+   "Bt_minus_A_median_paired": 0.0112
+  }
+ },
+ "cost": {
+  "median_epoch_seconds": 53.5,
+  "median_wall_minutes_per_run": 46.1,
+  "min_max_wall_minutes": [
+   27.9,
+   85.4
+  ],
+  "note": "runs were executed two at a time on an 8-core M1 CPU (no GPU); per-epoch times include memory-pressure slowdowns on some runs"
+ }
+}
