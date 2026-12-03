@@ -15,9 +15,9 @@ As of 2026-12-02, from the status audit (read-only; branch `docs-sync`). Every e
 | 4 | Model A (static 2006 NLCD), 5 seeds | **done** | `experiments/runs/model_A_seed*` (`9f95ec3`); valid for v2 by bit-identical rerun (`docs/phase4/dataset-v2/model_A_v2_check.md`, `7fedb50`) |
 | 5 | Model B (annual land use, NLCD(*c* − 1)), 5 seeds | **done** | `experiments/runs/model_B_v2_seed*` (`2374010`); `docs/phase4/README_v2.md` |
 | 6 | Controls B-shuffled and B-time, 5 seeds | **done** | `model_Bs_v2_seed*`, `model_Bt_v2_seed*` (`2374010`); B-time seed 333333 flagged (`README_v2.md` §5) |
-| 7 | Diagnose why B does not beat A | **partly done** | exploratory only: `experiments/diagnose_v2.py`, `README_v2.md` §9; in-sample FC/K0 vs urban pre-step in `docs/phase4/exploratory/` (exploratory, in-sample, not confirmation). The confirmatory test (`docs/phase4/preregistration/item7_fc_k0_vs_urban.md`) is not approved and not run |
+| 7 | Diagnose why B does not beat A | **pre-registered, not run** | confirmatory test locked: `docs/phase4/preregistration/item7_fc_k0_vs_urban.md`, tag `prereg-item7-v1` (`dfe729b`), analysis code `experiments/prereg_item7_analysis.py`. Exploratory only so far: `experiments/diagnose_v2.py`, `README_v2.md` §9, in-sample pre-step `docs/phase4/exploratory/` |
 | 8 | Graph test: real edges vs no-edge control | **not started** | edges exist as data only (`docs/phase1/cluster_metrics.csv`) |
-| 9 | Structured FC/K0 scaling by land use + shuffled control | **code written and tested, not trained** | Model S / S-shuffled in `models/dhbv.py`, `models/data.py`, `experiments/train.py`; `tests/test_model_s_equivalence.py` passed (β = 0 reproduces A exactly). Pre-registration draft `docs/phase4/preregistration/item9_structured_fc_k0_scaling.md` not locked |
+| 9 | Structured FC/K0 scaling by land use + shuffled control | **pre-registered, code tested, not trained** | `docs/phase4/preregistration/item9_structured_fc_k0_scaling.md`, tag `prereg-item9-v1` (`dfe729b`); Model S / S-shuffled / S-time in `models/dhbv.py`, `models/data.py`, `experiments/train.py`; analysis `experiments/prereg_item9_analysis.py`; tests `tests/test_model_s_equivalence.py`, `tests/test_default_path_unchanged.py`, `tests/test_prereg_analysis.py` (all passed) |
 | 10 | Models C, D, D-no-edges | **C wired, not run; D not specified** | C: `/landuse_lag` in `dataset-v2`, `definitions.MODEL_BLOCKS["C"]`, `experiments/train.py --model C`. D: "to be specified" in `docs/phase4/analysis_plan.md` |
 | 11 | Larger, more varied catchment pool | **scoped only** | `docs/phase1/item11_scoping.md` (83 new candidates, 55 in the core set; no downloads) |
 | 12 | Status-quo land-use baseline | **not started** | no evidence found |
@@ -148,3 +148,11 @@ assets with restore verified (`docs/DATA_BACKUP.md`).
    not evidence of no effect.
 6. Item 7: the exploratory in-sample pre-step is allowed. The confirmatory test is not approved yet.
 7. Item 9: code and the zero-scaling equivalence test are approved. No training.
+
+**2026-12-03:**
+
+1. **Item 7:** the primary H1 is within-catchment, with "Partial" noted as a union (nominal false-positive rate up
+   to about 0.10). No multiplicity correction.
+2. **Item 9:** S-time added as a reporting control, its ramp scaled to the pooled SD of S's urban covariate; the
+   noise floor is committed before any S result is opened.
+3. **Both pre-registrations locked:** tags `prereg-item7-v1` and `prereg-item9-v1` (`dfe729b`), before any training.
