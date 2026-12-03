@@ -1,0 +1,20 @@
+{
+ "rows": [
+  "parFC",
+  "parK0"
+ ],
+ "columns": [
+  "year_ramp_scaled_for_pct_urban",
+  "year_ramp_scaled_for_pct_developed_open"
+ ],
+ "beta": [
+  [
+   -0.436836838722229,
+   -0.436836838722229
+  ],
+  [
+   0.017238285392522812,
+   0.017238285392522812
+  ]
+ ]
+}

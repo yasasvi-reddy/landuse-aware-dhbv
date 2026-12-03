@@ -1,0 +1,101 @@
+{
+ "hidden_size": 256,
+ "dropout": 0.5,
+ "nmul": 16,
+ "warmup": 365,
+ "rho": 365,
+ "batch_size": 100,
+ "epochs": 50,
+ "loss_alpha": 0.25,
+ "optimizer": "Adadelta",
+ "seed": 101010,
+ "model": "St",
+ "staids": [
+  "02146600",
+  "02142900",
+  "02334885",
+  "02337000",
+  "03362500",
+  "03361850",
+  "03362000",
+  "05527800",
+  "05528000",
+  "05529000",
+  "05528500",
+  "05536255",
+  "04087220",
+  "04087240",
+  "05551200",
+  "05551700",
+  "05539000",
+  "05540060"
+ ],
+ "periods": {
+  "warmup": [
+   "1980-01-01",
+   "1985-09-30"
+  ],
+  "train": [
+   "1985-10-01",
+   "1998-09-30"
+  ],
+  "val": [
+   "1998-10-01",
+   "2004-09-30"
+  ]
+ },
+ "protocol": "validation",
+ "dynamic_params": [
+  "parFC",
+  "parK0"
+ ],
+ "nn_dynamic_inputs": [
+  "prcp",
+  "tmean",
+  "pet"
+ ],
+ "nn_static_inputs": [
+  "log_area_km2",
+  "elev_mean_m",
+  "slope_pct",
+  "compactness",
+  "awc",
+  "permeability",
+  "clay_pct",
+  "sand_pct",
+  "rock_depth",
+  "water_table_depth",
+  "topwet",
+  "p_mean",
+  "pet_mean",
+  "aridity",
+  "frac_snow",
+  "high_prec_freq",
+  "high_prec_dur",
+  "low_prec_freq",
+  "low_prec_dur",
+  "static_urban",
+  "static_developed_open",
+  "static_agriculture",
+  "static_forest",
+  "static_wetland_water",
+  "static_other"
+ ],
+ "n_inputs": 30,
+ "target": "q_mm_measured (USGS-estimated days masked)",
+ "device": "cpu",
+ "dataset": "dataset-v2",
+ "landuse_shuffle_permutations": null,
+ "landuse_scaling": {
+  "covariates": [
+   "year_ramp_scaled_for_pct_urban",
+   "year_ramp_scaled_for_pct_developed_open"
+  ],
+  "reference_period": [
+   "1985-10-01",
+   "1998-09-30"
+  ],
+  "beta_init": 0.0
+ },
+ "torch": "2.11.0"
+}

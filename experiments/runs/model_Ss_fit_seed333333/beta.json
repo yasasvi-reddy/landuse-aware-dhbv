@@ -1,0 +1,20 @@
+{
+ "rows": [
+  "parFC",
+  "parK0"
+ ],
+ "columns": [
+  "pct_urban_minus_reference",
+  "pct_developed_open_minus_reference"
+ ],
+ "beta": [
+  [
+   -0.29931968450546265,
+   0.060903411358594894
+  ],
+  [
+   -0.004690112080425024,
+   -0.009502925910055637
+  ]
+ ]
+}

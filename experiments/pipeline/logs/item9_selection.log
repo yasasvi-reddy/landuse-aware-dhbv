@@ -1,0 +1,66 @@
+{
+ "margin": 0.021,
+ "S_vs_A": {
+  "diff_of_medians": 0.010695000000000121,
+  "median_paired_diff": 0.006659999999999944,
+  "n_improved": 17,
+  "wilcoxon_p_two_sided": 5.340576171875e-05,
+  "ci95_median_paired_diff": [
+   0.0028200000000000447,
+   0.010215000000000085
+  ],
+  "ci95_diff_of_medians": [
+   0.0006200000000000649,
+   0.01770000000000005
+  ],
+  "crit1_margin": false,
+  "crit2_wilcoxon": true,
+  "crit3_ci": true,
+  "passes_1_3": false
+ },
+ "S_vs_Ss": {
+  "diff_of_medians": 0.0045800000000000285,
+  "median_paired_diff": -0.0006499999999999284,
+  "n_improved": 7,
+  "wilcoxon_p_two_sided": 0.8985748291015625,
+  "ci95_median_paired_diff": [
+   -0.0014500000000000068,
+   0.0017200000000000548
+  ],
+  "ci95_diff_of_medians": [
+   -0.006369999999999987,
+   0.008440000000000003
+  ],
+  "crit1_margin": false,
+  "crit2_wilcoxon": false,
+  "crit3_ci": false,
+  "passes_1_3": false
+ },
+ "outcome": "Not selected",
+ "S_vs_St": {
+  "diff_of_medians": 0.003570000000000073,
+  "median_paired_diff": -0.0002149999999999097,
+  "n_improved": 8,
+  "wilcoxon_p_two_sided": 1.0,
+  "ci95_median_paired_diff": [
+   -0.0012600000000000389,
+   0.0015899999999999248
+  ],
+  "ci95_diff_of_medians": [
+   -0.0044800000000000395,
+   0.0042600000000001526
+  ],
+  "crit1_margin": false,
+  "crit2_wilcoxon": false,
+  "crit3_ci": false,
+  "passes_1_3": false
+ },
+ "S_vs_St_attribution": "S-time matches S: any gain of S is attributed to a time trend, not to land use",
+ "primary_metric": {
+  "A": 0.69461,
+  "S": 0.7053050000000001,
+  "Ss": 0.700725,
+  "St": 0.701735
+ },
+ "reporting_note": "Every comparison is reported as an effect size with its bootstrap 95% CI; failing to pass is not evidence of no effect."
+}
