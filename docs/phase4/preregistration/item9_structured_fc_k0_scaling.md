@@ -1,9 +1,10 @@
-# Pre-registration DRAFT: Item 9, structured FC/K0 scaling by land use (Model S) with a shuffled control
+# Pre-registration: Item 9, structured FC/K0 scaling by land use (Model S) with a shuffled control
 
-**Status: DRAFT, not locked, nothing trained.** Written 2026-12-02.
-- **Approved so far:** writing and reviewing the code (decision 2026-12-02). Model S code and its zero-scaling
-  equivalence test are in `models/dhbv.py`, `models/data.py` and `tests/test_model_s_equivalence.py`.
-- **Before any training run,** this draft is approved, committed and tagged.
+**Status: PRE-REGISTERED.** Approved by the user 2026-12-03 and locked by tag `prereg-item9-v1`. Nothing has been
+trained at lock time.
+- Written 2026-12-02; amended 2026-12-03 (S-time reporting control and its scaling, final-stage references,
+  noise-floor order).
+- Model code, tests and analysis code (`experiments/prereg_item9_analysis.py`) were committed before the lock.
 
 ## Idea
 
@@ -20,8 +21,9 @@
 - **Land-use covariates,** daily from `/landuse` of `dataset-v2` (NLCD(*c* − 1)), as fractions:
   - u_t = `pct_urban`/100;
   - o_t = `pct_developed_open`/100;
-  - reference values u_ref,c and o_ref,c = each catchment's mean over the **fit period** (training-period statistics
-    only; no test-year information).
+  - reference values u_ref,c and o_ref,c = each catchment's mean over the run's **training period**, using training
+    data only and no test-year information. That is the fit period WY1986-1998 at the selection stage. **At the final
+    stage, u_ref and o_ref are recomputed on WY1986-2004**, the final training period.
 - **Scaling:** hydrodl2 maps the LSTM output z to a parameter through a sigmoid and then a linear rescale into the
   bounds. For FC and K0 only, and for all 16 HBV components alike:
 
@@ -38,18 +40,25 @@
   - `models/dhbv.py` `LandUseScaledLstm`: Model A's `LstmModel` sees only A's 28 input columns. β (2 × 2, rows
     FC and K0, columns urban and developed open) shifts the raw outputs of the 16 FC channels and the 16 K0 channels
     before hydrodl2's sigmoid.
-  - `models/data.py` `SCALED`: models `S` and `Ss` append the 2 covariates (fraction − fit-period mean) as the last
-    input columns. `experiments/train.py`: `--model S|Ss`, `--protocol validation` (fit WY1986-1998, evaluate
+  - `models/data.py` `SCALED`: models `S`, `Ss` and `St` append the 2 covariates (fraction − training-period mean
+    for S and Ss; the scaled year ramp for St) as the last input columns. The reference period is the run's training
+    period. `experiments/train.py`: `--model S|Ss|St`, `--protocol validation` (fit WY1986-1998, evaluate
     WY1999-2004; the test period is never simulated), and the learned β saved to `beta.json`.
-  - **Acceptance test:** `tests/test_model_s_equivalence.py` **passed** (2026-12-03; 20.8 s, peak memory 1.46 GB).
+  - **Acceptance test:** `tests/test_model_s_equivalence.py` **passed** (2026-12-03, rerun after the S-time scaling
+    change: 42.9 s, peak memory 1.41 GB). Checks:
     - With β frozen at 0 and Model A's trained weights, S gives bit-identical FC, K0 and streamflow for every
       training water year.
     - The same seed gives identical initialization.
     - One minibatch with dropout gives an identical loss and identical gradients for all 8 LSTM weight tensors.
     - β ≠ 0 changes only FC and K0.
     - S-shuffled permutes S's yearly covariate values with the B-shuffled seeds.
-    - **Consequence:** training S with β frozen at 0 would follow Model A step for step. That isn't run, because it
-      would be training.
+    - S-time's covariate has mean 0 and the target SD over the reference period.
+    - S-time with β frozen at 0 reproduces Model A exactly: same initialization, bit-identical FC, K0 and
+      streamflow, identical loss and gradients.
+    - **Consequence:** training S or S-time with β frozen at 0 would follow Model A step for step. That isn't run,
+      because it would be training.
+  - **The default path for existing models is unchanged** apart from the new config fields
+    (`tests/test_default_path_unchanged.py`, passed 2026-12-03).
 
 ## Control: S-shuffled
 
@@ -58,11 +67,32 @@
 - **u_ref and o_ref** are recomputed on the shuffled series over the fit period.
 - **Purpose:** a gain that is only extra flexibility (4 more parameters) shows up in S-shuffled too.
 
+## Reporting control: S-time (not a selection gate)
+
+- **Same as S,** but both land-use covariates are replaced by the calendar-year ramp built the same way as B-time:
+  on every day of calendar year *c*, max(*c* − 1, 1985).
+  - **Centring:** on its mean over the run's training period.
+  - **Scaling (decided 2026-12-03):** its SD over the training period equals the pooled SD of S's urban covariate
+    (u_t − u_ref,c), pooled over all training-period days and all 18 catchments. This is one catchment-independent
+    constant, computed from training-period land-use data only, with no outcomes; it puts the ramp on the same scale
+    as S's covariate. For reference, it is 0.0377 over WY1986-2004.
+  - It is identical in both covariate columns (`models/data.py`, model `St`).
+- **Runs:** at the selection stage with the same 10 seeds. Its result **does not enter the selection decision**
+  (criteria 1-4 use A and S-shuffled only).
+- **"Matches" means** |median NSE(S) − median NSE(S-time)| < margin *and* the bootstrap 95% CI of the median paired
+  difference (S − S-time) lies entirely within (−margin, +margin). This is the same equivalence criterion as for
+  B-time in `followup_plan.md`.
+- **Interpretation rule, fixed now:**
+  - **If S-time matches S,** any gain of S is attributed to a time trend, not to land use. This holds whatever the
+    selection outcome, and is reported with the result.
+  - **If S beats S-time by criteria 1-3,** the gain is attributed to land use beyond a time trend.
+  - **Otherwise,** the attribution is reported as inconclusive.
+
 ## Protocol (`docs/phase4/followup_plan.md`)
 
 - **Data:** frozen `dataset-v2`.
 - **Selection stage (no test data):** fit WY1986-1998, validate WY1999-2004.
-  - Runs: A, S and S-shuffled, retrained on the fit period with the same 10 seeds each.
+  - Runs: A, S, S-shuffled and S-time (reporting control), retrained on the fit period with the same 10 seeds each.
   - 9 iterations per epoch follow from hydroDL's rule for the shorter period.
 - **Final stage, only if S passes the selection stage:**
   - S is the single pre-chosen final candidate.
@@ -83,15 +113,17 @@
 - **Margin (decided 2026-12-02):**
   - δ = 0.021 NSE, fixed, for the test period.
   - On the validation period: margin = max(0.021, validation noise floor). The floor is 2·σ_A,val·√2/√10, where
-    σ_A,val is the between-seed SD of A's validation median. It is computed from the fit-period A runs *before any S
-    result is viewed*, and recorded in a commit.
+    σ_A,val is the between-seed SD of A's validation median.
+  - **Order of work, fixed now:** after the 10 fit-period A runs finish, the validation noise floor and the resulting
+    margin are computed and committed **before any S, S-shuffled or S-time result is opened**.
 - **Seeds (decided 2026-12-02):** 10 for every model in every comparison, A included:
   - 111111, 222222, 333333, 444444, 555555, 666666, 777777, 888888, 999999, 101010;
-  - the same 10 seeds for A, S and S-shuffled.
+  - the same 10 seeds for A, S, S-shuffled and S-time.
   - With 18 heterogeneous catchments, the simulated power to pass is high only for true gains clearly above 0.021.
     It is about 0.85 at 0.030 if the gain is uniform across catchments, and much lower if it is as uneven as B's
     observed differences.
 - **Secondary (reported, not decisive):**
+  - S vs S-time with the interpretation rule above;
   - the learned β with signs (expected β_FC,u < 0, β_K0,u > 0);
   - KGE and its components, FHV, FLV and flashiness;
   - per-catchment paired differences for all 18;
@@ -104,6 +136,17 @@
 - **Failing to pass the decision rule is not evidence of no effect.** It means only that this design could not show
   an effect of the pre-registered size. The CI shows which effect sizes remain compatible with the data.
 
+## Analysis code (committed before any training)
+
+- **Script:** `experiments/prereg_item9_analysis.py`; tests in `tests/test_prereg_analysis.py` (synthetic data only).
+- **Run folders:** `experiments/runs/model_<A|S|Ss|St>_fit_seed<seed>` (`--protocol validation`).
+- **Step 1, `--noise-floor`:** reads only the A runs and writes `docs/phase4/item9/noise_floor.json`, which is
+  committed before step 2.
+- **Step 2, `--selection`:** criteria 1-4, S vs S-time, and the secondary results.
+- **Bootstrap:** percentile CIs, 10,000 resamples of catchments, `numpy.random.default_rng(20261115)` as in
+  `analysis_plan.md`. One generator is used in the order S vs A, S vs S-shuffled, S vs S-time.
+- **Wilcoxon:** two-sided, as in `analysis_plan.md`.
+
 ## Outcomes (fixed now)
 
 | Outcome | Condition |
@@ -114,8 +157,10 @@
 
 ## Cost (from `docs/phase4/seed_count/README.md` §5)
 
-- **Selection stage:** A, S and S-shuffled × 10 seeds = 30 fit-period runs, about 15 min elapsed each, two at a time:
-  **about 7.5 h**.
+- **Selection stage:** A, S, S-shuffled and S-time × 10 seeds = **40 fit-period runs**, about 15 min elapsed each,
+  two at a time: **about 10 h**.
+- **Together with item 7** (A, B, B-shuffled, B-time × 10 fit-period runs), with the 10 fit-period A runs shared:
+  **70 unique runs, about 17.5 h**.
 - **Final stage, only if selected:** 10 S runs plus 5 extra A runs on the full training period, about 23 min elapsed
   each: **about 6 h**.
 - **Code:** written and tested (see "Model S (definition)"). The diff is reviewed before any run.
