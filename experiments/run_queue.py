@@ -7,7 +7,7 @@ Runs model-major in the given order, seeds 111111..101010, two at a time (--work
 validation`, tag fit_seed<seed>; --tag-format and --protocol change them (e.g. final-stage full-period runs).
 --deadline: no run starts at or after it. --retry-once: a failed run is retried once from scratch; a second failure
 is marked FAILED and the queue continues (without it, the first failure stops new launches, as before).
-Each run is wrapped in `caffeinate -i` and `/usr/bin/time -l` (peak memory) and logs to
+Each run is wrapped in `caffeinate -dims` and `/usr/bin/time -l` (peak memory) and logs to
 experiments/runs/model_<X>_<tag>.log. Resumable: a run whose folder has metrics.csv is skipped; a folder
 without it (interrupted) is removed and the run restarts from scratch (training is deterministic per seed). If a run
 fails, no new runs are started. Status (start/end, wall minutes, peak RSS, exit code) goes to --status as JSON.
@@ -65,7 +65,7 @@ def main():
             status.setdefault(name, {})["restarted_after_interruption"] = now()
         log = open(RUNS / f"{name}.log", "w")
         env = dict(os.environ, OMP_NUM_THREADS="4")
-        cmd = ["caffeinate", "-i", "/usr/bin/time", "-l", PY, "-W", "ignore", "-u", "experiments/train.py",
+        cmd = ["caffeinate", "-dims", "/usr/bin/time", "-l", PY, "-W", "ignore", "-u", "experiments/train.py",
                "--model", m, "--tag", a.tag_format.format(seed=s), "--seed", str(s), "--protocol", a.protocol]
         p = subprocess.Popen(cmd, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT, env=env)
         status[name] = {**status.get(name, {}), "state": "running", "start": now(), "t0": time.time()}

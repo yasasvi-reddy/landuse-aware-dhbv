@@ -168,3 +168,8 @@ assets with restore verified (`docs/DATA_BACKUP.md`).
    - Cutoff 2026-12-04T21:43:00-05:00.
    - The user authorized stage d (S final stage, only if S is Selected) and stage e (C controls and final stage, only
      if C beats A) in advance.
+6. **2026-12-03 18:25: switched to `caffeinate -dims`** (user decision). The Mac had been sleeping on battery
+   with the lid closed, stalling training.
+   - A standalone `caffeinate -dims -w <pipeline pid>` now covers the running pipeline.
+   - New launches (`run_pipeline.sh`, `run_queue.py`) use `-dims`.
+   - Keep the Mac on AC power with the lid open: `-s` holds only on AC power, and a closed lid can still force sleep.

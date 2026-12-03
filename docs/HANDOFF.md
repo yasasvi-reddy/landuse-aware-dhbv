@@ -8,7 +8,7 @@ of truth for results and decisions).
 **An unattended pipeline,** started 2026-12-03 15:44 EST and detached from any terminal or Claude Code session:
 
 - `experiments/pipeline.py`, launched by `scripts/run_pipeline.sh`;
-- runs in its own session, re-parented to launchd, under `caffeinate -i`;
+- runs in its own session, re-parented to launchd, under `caffeinate -dims`;
 - runs the remaining pre-registered work in stages, committing and pushing after each stage.
 
 **Hard stop: no training run is launched at or after `2026-12-04T21:43:00-05:00`.** Anything not done by then is
@@ -28,6 +28,9 @@ reported as not completed.
 **The queue started earlier is adopted, not replaced.** `experiments/run_queue.py --models S Ss St B Bs Bt`,
 started 2026-12-03 04:09, status `experiments/runs/fit_queue_main.json`. The pipeline waits for it, and resumes it
 itself only if that runner has died with runs still missing.
+
+**Power:** keep the Mac on AC power with the lid open. On 2026-12-03 it slept on battery with the lid closed, which
+stalled training; everything now runs under `caffeinate -dims`.
 
 ## 2. How to check and restart
 
