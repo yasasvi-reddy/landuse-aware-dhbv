@@ -21,7 +21,7 @@ normalization statistics, training log, daily simulations, metrics, figures). Fu
 | Split | warm-up 1980-01-01..1985-09-30; train WY1986-2004; test WY2005-2023 |
 | Target | measured streamflow only (USGS-estimated days are NaN, skipped by the loss and the metrics) |
 | Normalization | training-period statistics only (dynamic inputs over all training days and catchments; static attributes across the 20 catchments) |
-| Hyperparameters | published dPLHBV settings, unchanged: hidden 256, dropout 0.5, 16 parallel HBV components, 365-day windows + 365-day warm-up, batch 100, 50 epochs (16 iterations/epoch by hydroDL's rule), Adadelta, loss = 0.75·RMSE + 0.25·RMSE(log-sqrt), seed 111111 |
+| Hyperparameters | published dPLHBV settings, unchanged: hidden 256, dropout 0.5, 16 parallel HBV components, 365-day windows + 365-day warm-up, batch 100, 50 epochs (iterations/epoch by hydroDL's rule: 16 for this run1 with 20 catchments; 14 for all later 18-catchment runs, per their training logs), Adadelta, loss = 0.75·RMSE + 0.25·RMSE(log-sqrt), seed 111111 |
 | Training protocol | no early stopping and no validation split; the test period is never used during training |
 | Evaluation | one water year at a time, each with its own 365-day warm-up, matching training conditions |
 

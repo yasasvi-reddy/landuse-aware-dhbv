@@ -1,45 +1,72 @@
 # Land-Use-Aware δHBV: Dynamic Land-Use History in Differentiable Hydrologic Modeling
 
+**Current status and evidence for every claim below: [docs/STATUS.md](docs/STATUS.md)** (the single source of truth).
+
 ## Summary
 
-This project extends the differentiable hydrology model δHBV to take dynamic land-use history as input, instead of treating land use as a static catchment attribute. The core question is whether feeding δHBV annual land-use history (from Annual NLCD) through its existing LSTM parameterization network improves streamflow prediction compared with the standard static land-use attributes. A follow-up question is whether explicit land-use lag features (3-year change magnitude and time since the last major transition) improve prediction further, beyond what the LSTM's recurrence learns by itself. Three models are compared on a set of 6–10 GAGES-II catchments, chosen with hydrological connectivity in mind: Model A (static baseline), Model B (dynamic annual land use), and Model C (dynamic land use plus lag features). The study is a multi-catchment temporal case study, not a claim that the results generalize.
+This project extends the differentiable hydrology model δHBV so that it takes annual land-use history (Annual NLCD)
+as dynamic input, through its existing LSTM parameterization network, instead of a static land-use attribute.
+
+- **Core question:** does dynamic land use improve streamflow prediction over the standard static land-use
+  attributes?
+- **Follow-up:** do explicit land-use lag features help further?
+- **Scope:** a multi-catchment temporal case study, not a claim that results generalize.
+
+**Setup:**
+
+- **Backend:** dMG (`dmg` 1.5.1 + `hydrodl2` 1.4.0), δHBV with an LSTM parameterization network.
+- **Dynamic HBV parameters:** exactly FC and K0, identical in every model.
+- **Catchments:** 21 selected GAGES-II catchments: **18 in the main comparison** and **3 excluded and reported
+  separately**:
+  - Rowlett Cr 08061540 (imported water);
+  - McAlpine Cr below McMullen 02146750 (gauge step change);
+  - Pheasant Branch 05427948 (water balance cannot close).
+- **Connectivity:** 9 of the 18 are hydrologically connected, with 6 directed upstream → downstream edges.
+- **Data:** frozen **`dataset-v2`** (tag `dataset-v2`, with hashes enforced before training). Land use and lag
+  features use NLCD(*c* − 1). `dataset-v1` is kept but superseded for land-use models.
+- **Split:** warm-up 1980-01-01..1985-09-30, train WY1986-2004, test WY2005-2023, with USGS-estimated days masked.
+
+**Where things stand (details and numbers in [docs/STATUS.md](docs/STATUS.md)):**
+
+| Model | Status |
+|---|---|
+| A: static land use (2006 NLCD) | done, 5 seeds (valid for v2, bit-identical rerun) |
+| B: annual land use, NLCD(*c* − 1) | done on v2, 5 seeds. **Does not beat A** (pre-registered test) |
+| B-shuffled, B-time (controls) | done on v2, 5 seeds |
+| C: B + lag features | code and data wired, **never run** |
+| D, D-no-edges: upstream message passing | **not specified** |
+| Graph / GNN work | deferred |
 
 ## Repository structure
 
 ```
-data/raw/          Untouched downloaded data (GAGES-II, NLCD, Daymet, NWIS)
-data/processed/    Cleaned, aligned per-catchment datasets
-preprocessing/     Scripts: NLCD aggregation, Hamon PET, land-use lag features
-models/            HBV + LSTM parameterization network code
-experiments/       Training/eval scripts and run outputs for Models A, B, C
-docs/              Roadmap, design notes, method writeups
+data/raw/          downloaded data (GAGES-II, NWIS, NLCD, Daymet, gridMET, NHDPlus HR, ECHO); not in git
+data/processed/    frozen dataset-v2 NetCDF files, one per catchment (not in git; hashes in docs/phase4/dataset-v2/)
+data/processed_v1/ superseded dataset-v1 files, kept (not in git; hashes in docs/phase3/)
+preprocessing/     screening, acquisition, NLCD aggregation, PET, land-use features, dataset build and manifest
+models/            data assembly (blocks, normalization, controls), δHBV wrapper, metrics
+experiments/       training, evaluation, comparison, diagnostics and figure scripts; run outputs in runs/
+tests/             land-use timing test for dataset-v2
+docs/              STATUS.md, per-phase docs, pre-registered plans, slide figures
 ```
 
 ## Roadmap
 
-- [ ] **Phase 0: Architecture and code foundation**
-  Inspect the actual δHBV code (dPLHBVrelease first, dMG as the actively-maintained alternative) before writing anything new: confirm what the parameterization network's forward pass actually looks like, how static attributes and dynamic forcing are concatenated, and whether it runs at all on CPU/MPS with a short synthetic smoke test. Decision point here: if neither repo runs cleanly within a tight, fixed time box, stop trying and commit to the hand-rolled HBV + LSTM implementation instead. Don't let this phase expand to fill available time. *Milestone:* a forward-and-backward pass completes on dummy data, on your machine, using whichever path you commit to.
-
-- [ ] **Phase 1: Catchment screening and data acquisition**
-  Build the automated screening script against GAGES-II: checks overlapping record completeness across USGS NWIS streamflow, Daymet forcing, and Annual NLCD for each candidate catchment, and flags which candidates are hydrologically connected or nested (shared river network, upstream/downstream relationships) using GAGES-II/NHD metadata. *Milestone:* a ranked shortlist of candidates with completeness and connectivity flagged, not just a flat list. *Second milestone:* 6–10 catchments selected, preferring connected ones where data quality allows, explicitly documenting why any were dropped rather than silently discarding them.
-
-- [ ] **Phase 2: Preprocessing pipeline**
-  Build the Annual NLCD class-to-functional-category aggregation (impervious/urban, agriculture, forest, wetland-water) as a fixed, predefined mapping, not decided ad hoc while coding. Derive PET via Hamon's equation from Daymet temperature. Compute the two land-use history features: 3-year change magnitude and time-since-major-transition, alongside the raw annual percentages. Structure every input as separate, named blocks (static attributes, daily weather, dynamic land-use, land-use lag features) rather than one flattened tensor, specifically so a future spatial-embedding block can be appended later without restructuring anything. *Milestone:* one fully preprocessed, aligned dataset per selected catchment, inspectable and sanity-checked by eye (plot the raw land-use percentages and derived features for at least one catchment and confirm they look physically reasonable) before any model sees it.
-
-- [ ] **Phase 3: Baseline model (Model A)**
-  Implement and train the original, static-land-use δHBV exactly as the published formulation describes, before touching any land-use dynamism. This is the control against everything else. *Milestone:* Model A trains to convergence on the selected catchments and produces NSE/KGE/RMSE in a plausible range for a conceptual hydrologic model. It doesn't need to be state-of-the-art, but it must not be obviously broken.
-
-- [ ] **Phase 4: Dynamic land-use model (Model B)**
-  Extend Model A's existing LSTM to additionally accept the raw annual land-use percentages (forward-filled to daily resolution) as dynamic inputs, with no architectural change beyond input width. *Milestone:* Model B trains and produces metrics; the direct, apples-to-apples comparison against Model A is the first real scientific result.
-
-- [ ] **Phase 5: Lag-feature model (Model C)**
-  Add the 3-year-change and time-since-transition features to Model B's dynamic land-use block. *Milestone:* Model C trains and is compared directly against Model B, isolating whether explicit lag representation adds anything beyond what the recurrence already picks up on its own.
-
-- [ ] **Phase 6: Evaluation and interpretation**
-  Run the full evaluation protocol across all three models: per-catchment metrics (not just averaged), a held-out period specifically chosen to include documented land-use change where available, train-vs-test gap reporting to surface overfitting honestly, and the mechanistic check: plotting each model's dynamic parameter trajectories against known land-use change events for at least one catchment to see whether the model's internal behavior actually tracks the real-world event. *Milestone:* a results table (A vs. B vs. C, per catchment) and at least one parameter-trajectory plot you'd be comfortable presenting.
-
-- [ ] **Phase 7: Documentation and write-up**
-  Update the Method section with the finalized Model A/B/C design, the modular input-block structure, the catchment connectivity rationale, the legacy-effect citation motivating the lag features, and the explicit qualification that this is a multi-catchment temporal case study, not a generalization claim. Only this phase touches the actual submission document, and only when explicitly requested.
-
-- [ ] **Phase 8: Deferred: GNN groundwork (not part of the current commitment)**
-  Stays out of scope for now. The only thing earlier phases need to preserve for this is already built in: modular input blocks, and a catchment shortlist annotated with connectivity. When and if this work resumes, it starts from a catchment-level graph (whole catchments as nodes), not sub-basin delineation.
+- [x] **Phase 0: Architecture and code foundation.** dMG chosen; dynamic parameters FC and K0
+  ([docs/phase0_code_foundation.md](docs/phase0_code_foundation.md)).
+- [x] **Phase 1: Catchment screening and data acquisition.** 9,067 GAGES-II gauges → 186-gauge pool → 21 selected
+  (18 main + 3 excluded) ([docs/phase1/](docs/phase1/),
+  [screening_funnel_full.md](docs/phase1/screening_funnel_full.md)).
+- [x] **Phase 2: Preprocessing pipeline.** Block-structured, aligned NetCDF per catchment; frozen as `dataset-v1`,
+  then `dataset-v2` after the land-use timing fix ([docs/phase2/design.md](docs/phase2/design.md),
+  [docs/phase4/dataset-v2/DATA_FREEZE.md](docs/phase4/dataset-v2/DATA_FREEZE.md)).
+- [x] **Phase 3: Baseline model (Model A).** 5 seeds; pre-training checks; seed noise floor
+  ([docs/phase3/README.md](docs/phase3/README.md)).
+- [x] **Phase 4: Dynamic land-use model (Model B).** B, B-shuffled and B-time on `dataset-v2`, 5 seeds each,
+  pre-registered comparison ([docs/phase4/README_v2.md](docs/phase4/README_v2.md)). B does not beat A.
+- [ ] **Phase 5: Lag-feature model (Model C).** Wired (`/landuse_lag` block, `train.py --model C`), not run.
+- [ ] **Phase 6: Evaluation and interpretation.** Partly done: exploratory diagnostics only. The confirmatory
+  diagnosis of why B does not beat A is still open (draft:
+  [docs/phase4/preregistration/](docs/phase4/preregistration/)).
+- [ ] **Phase 7: Documentation and write-up.** Only on request; the submission document is not touched before then.
+- [ ] **Phase 8: GNN groundwork.** Deferred. Models D and D-no-edges are not specified.
