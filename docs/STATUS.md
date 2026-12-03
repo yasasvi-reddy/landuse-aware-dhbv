@@ -135,3 +135,16 @@ values in `comparison_v2/paired_differences_test_nse.csv`.
 
 `data/processed` (v2), `data/processed_v1` and `data/raw` are gitignored and exist only on the working machine.
 The backup proposal is pending approval.
+
+## Decisions log
+
+**2026-12-02:**
+
+1. `docs-sync` merged into `main`.
+2. Data backup approved: release assets for dataset-v2, dataset-v1, and `data/raw` without `_screening_cache`.
+3. **10 seeds for all new comparisons,** with A run on the same 10 seeds for any paired comparison.
+4. **Margin δ = 0.021 fixed.** Validation-period runs use max(0.021, validation noise floor).
+5. **Pass rule unchanged.** Results are always reported as an effect size with a bootstrap 95% CI. Failing to pass is
+   not evidence of no effect.
+6. Item 7: the exploratory in-sample pre-step is allowed. The confirmatory test is not approved yet.
+7. Item 9: code and the zero-scaling equivalence test are approved. No training.

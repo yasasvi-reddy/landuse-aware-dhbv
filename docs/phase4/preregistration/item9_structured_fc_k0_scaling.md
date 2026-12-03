@@ -1,7 +1,9 @@
 # Pre-registration DRAFT: Item 9, structured FC/K0 scaling by land use (Model S) with a shuffled control
 
-**Status: DRAFT, not approved, no code written, nothing run.** Written 2026-12-02. Once approved, the model code is
-written, reviewed and committed together with this file before any run.
+**Status: DRAFT, not locked, nothing trained.** Written 2026-12-02.
+- **Approved so far:** writing and reviewing the code (decision 2026-12-02). Model S code and its zero-scaling
+  equivalence test are in `models/dhbv.py`, `models/data.py` and `tests/test_model_s_equivalence.py`.
+- **Before any training run,** this draft is approved, committed and tagged.
 
 ## Idea
 
@@ -48,29 +50,32 @@ written, reviewed and committed together with this file before any run.
 
 - **Data:** frozen `dataset-v2`.
 - **Selection stage (no test data):** fit WY1986-1998, validate WY1999-2004.
-  - Runs: A, S and S-shuffled, retrained on the fit period with *n* seeds each.
+  - Runs: A, S and S-shuffled, retrained on the fit period with the same 10 seeds each.
   - 9 iterations per epoch follow from hydroDL's rule for the shorter period.
 - **Final stage, only if S passes the selection stage:**
   - S is the single pre-chosen final candidate.
-  - It is retrained on WY1986-2004 with the same *n* seeds and evaluated **once** on the test period WY2005-2023
-    against Model A on WY1986-2004 with *n* seeds. If n > 5, A needs n − 5 extra seeds there.
+  - It is retrained on WY1986-2004 with the same 10 seeds and evaluated **once** on the test period WY2005-2023
+    against Model A on WY1986-2004 with the same 10 seeds. The 5 existing A runs cover seeds 111111-555555, so 5 more
+    A runs are needed.
   - If S does not pass, the test period is not touched for S.
 
 ## Primary metric, comparisons and margin
 
-- **Primary metric:** the median over the 18 main catchments of each catchment's *n*-seed mean NSE. On the
+- **Primary metric:** the median over the 18 main catchments of each catchment's 10-seed mean NSE. On the
   validation period at the selection stage; on the test period at the final stage.
 - **Comparisons:** S vs A and S vs S-shuffled, with criteria 1-4 of `analysis_plan.md` applied to S in place of B:
   1. Δ median NSE ≥ margin;
   2. Wilcoxon signed-rank on per-catchment differences, p < 0.05, positive;
   3. bootstrap 95% CI of the median paired difference excludes 0;
   4. S also beats S-shuffled by criteria 1-3.
-- **Margin:** δ = 0.021 NSE, the pre-registered minimum meaningful difference, kept fixed. A validation-period
-  seed-noise floor is computed from the fit-period A runs *before S results are viewed*: σ_A,val = between-seed SD of
-  A's validation median, giving 2·σ_A,val·√2/√n.
-  - **Proposed rule (needs your decision):** margin = max(0.021, that floor).
-  - Validation covers only 6 water years, so its noise may exceed the test period's.
-- **Seeds:** *n* = 10, recommended in `docs/phase4/seed_count/README.md` (pending your decision).
+- **Margin (decided 2026-12-02):**
+  - δ = 0.021 NSE, fixed, for the test period.
+  - On the validation period: margin = max(0.021, validation noise floor). The floor is 2·σ_A,val·√2/√10, where
+    σ_A,val is the between-seed SD of A's validation median. It is computed from the fit-period A runs *before any S
+    result is viewed*, and recorded in a commit.
+- **Seeds (decided 2026-12-02):** 10 for every model in every comparison, A included:
+  - 111111, 222222, 333333, 444444, 555555, 666666, 777777, 888888, 999999, 101010;
+  - the same 10 seeds for A, S and S-shuffled.
   - With 18 heterogeneous catchments, the simulated power to pass is high only for true gains clearly above 0.021.
     It is about 0.85 at 0.030 if the gain is uniform across catchments, and much lower if it is as uneven as B's
     observed differences.
@@ -79,6 +84,13 @@ written, reviewed and committed together with this file before any run.
   - KGE and its components, FHV, FLV and flashiness;
   - per-catchment paired differences for all 18;
   - the urban-change subset.
+
+## Reporting (decision 2026-12-02, applies to every result of this registration)
+
+- **Every comparison is reported as an effect size with its bootstrap 95% CI** (10,000 resamples of catchments),
+  whatever the pass/fail outcome.
+- **Failing to pass the decision rule is not evidence of no effect.** It means only that this design could not show
+  an effect of the pre-registered size. The CI shows which effect sizes remain compatible with the data.
 
 ## Outcomes (fixed now)
 
@@ -90,13 +102,8 @@ written, reviewed and committed together with this file before any run.
 
 ## Cost (from `docs/phase4/seed_count/README.md` §5)
 
-- **Selection stage:** 3 models × n seeds of fit-period runs, about 15 min elapsed each, two at a time.
-
-| Seeds | Runs | Elapsed time |
-|---|---|---|
-| n = 5 | 15 | ~4 h |
-| n = 10 | 30 | ~7.5 h |
-
-- **Final stage, only if selected:** n S runs plus (n − 5) extra A runs on the full training period, about 23 min
-  elapsed each. About 6 h at n = 10.
+- **Selection stage:** A, S and S-shuffled × 10 seeds = 30 fit-period runs, about 15 min elapsed each, two at a time:
+  **about 7.5 h**.
+- **Final stage, only if selected:** 10 S runs plus 5 extra A runs on the full training period, about 23 min elapsed
+  each: **about 6 h**.
 - **Code:** the wrapper, the β = 0 acceptance test and the controls, reviewed before any run.

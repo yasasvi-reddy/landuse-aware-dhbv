@@ -1,7 +1,8 @@
 # Pre-registration DRAFT: Item 7, how FC and K0 in Model B relate to urban fraction
 
-**Status: DRAFT, not approved, nothing run.** Written 2026-12-02, before any FC/K0 trajectory has been extracted for
-this purpose or viewed. Once approved, this draft is frozen by a commit and its hash is quoted in the results.
+**Status: DRAFT, confirmatory test NOT approved, not locked, nothing trained.** Written 2026-12-02.
+- **The approved exploratory pre-step** has been run on the existing models (see "Out of scope and limits").
+- **Once approved,** this draft is committed and tagged before any training run.
 
 ## Why
 
@@ -34,7 +35,8 @@ this purpose or viewed. Once approved, this draft is frozen by a commit and its 
   - **B:** the model under diagnosis.
   - **B-shuffled:** the same land-use values in permuted years, as a land-use-without-timing control.
   - **B-time:** a calendar-year ramp in place of land use, as a time-index control.
-- **Seeds:** *n* per model, from the seed-count decision (recommended n = 10; `docs/phase4/seed_count/README.md`).
+- **Seeds (decided 2026-12-02):** 10 for every model, the same 10 for all four:
+  111111, 222222, 333333, 444444, 555555, 666666, 777777, 888888, 999999, 101010.
 - **Iterations:** hydroDL's rule gives 9 iterations per epoch for the fit period. This follows from the rule; it is
   not a setting change.
 - **Parameter extraction:** daily FC and K0 for every seed from `dhbv.descaled_parameters`, run the same way as
@@ -96,20 +98,23 @@ p < 0.05. Otherwise H2 has no support.
   - Urban change is confounded with other trends that differ between catchments (for example climate). These are
     associations, not causal estimates.
 
+## Reporting (decision 2026-12-02, applies to every result of this registration)
+
+- **Every comparison is reported as an effect size with its bootstrap 95% CI** (10,000 resamples of catchments),
+  whatever the pass/fail outcome.
+- **Failing to pass the decision rule is not evidence of no effect.** It means only that this design could not show
+  an effect of the pre-registered size. The CI shows which effect sizes remain compatible with the data.
+
 ## Out of scope and limits
 
 - No test-period data, no tuning, and no change to inputs, architecture or bounds.
 - Reported for all 18 catchments. The separately reported cases are not included.
-- A cheaper exploratory pre-step is possible and **is not part of this registration unless you approve it**: the
-  same extraction on the *existing* v2 models over WY1986-2004, which needs no training but is in-sample.
+- **Exploratory pre-step (approved 2026-12-02, exploratory and in-sample, not confirmatory).** The same extraction
+  was run on the *existing* v2 models over WY1986-2004 (`docs/phase4/exploratory/`).
+  - **Its results were seen before this registration is locked.** Any reader must take that into account.
+  - It cannot confirm or refute H1 or H2.
 
 ## Cost (from `docs/phase4/seed_count/README.md` §5)
 
-4 models × n seeds of fit-period runs, about 15 min elapsed each, two at a time:
-
-| Seeds per model | Runs | Elapsed time |
-|---|---|---|
-| n = 5 | 20 | ~5 h |
-| n = 10 | 40 | ~10 h |
-
-Extraction and analysis are minutes.
+A, B, B-shuffled and B-time × 10 seeds = 40 fit-period runs, about 15 min elapsed each, two at a time:
+**about 10 h**. Extraction and analysis take minutes.
