@@ -19,9 +19,9 @@ reported as not completed.
 | **a_item9_selection** | wait for the remaining S-time runs; run `prereg_item9_analysis.py --selection`; write `docs/phase4/item9/interim_summary.md` |
 | **b_item7** | wait for B, B-shuffled, B-time (10 seeds each); run `prereg_item7_analysis.py` |
 | **c_C_stage1** | 10 C runs (fit-period protocol); `prereg_itemC_analysis.py --stage1` (C vs A gate, C vs B reported) |
-| **d** (being added) | only if item 9's outcome is "Selected": final stage for S (10 S + 5 extra A full-period runs; test period evaluated once) |
-| **e** (being added) | only if C beats A at stage 1: control tests, then C-shuffled and C-time, stage 2 analysis, and the final stage if C is selected |
-| **final report** (being added last) | `docs/final/` tables and RESULTS_SUMMARY.md |
+| **d_S_final** | only if item 9's outcome is "Selected": final stage for S (10 S + 5 extra A full-period runs; test period evaluated once) |
+| **e_C_controls_final** | only if C beats A at stage 1: control tests, then C-shuffled and C-time, stage 2 analysis, and the final stage if C is selected |
+| **f_final_report** | `docs/final/` tables and RESULTS_SUMMARY.md |
 
 **Authorization:** the user authorized stages d and e on 2026-12-03, under exactly the conditions above.
 
@@ -86,9 +86,10 @@ scripts/restart.sh     # one command: relaunches the pipeline if it is not runni
    - the last S-time pair;
    - 30 B, B-shuffled and B-time runs;
    - 10 C runs.
-2. **Stages d and e and the final report** are being added to `pipeline_stages.py` in the same session. The running
-   pipeline picks them up at the next stage boundary. Check `state.json` (`stage_order`) to see whether they are
-   present; if not, they were not completed.
+2. **Stages d, e and f were added on 2026-12-03** (commits `ab8c8fe` and the f_final_report commit). The running
+   pipeline re-imports `pipeline_stages.py` at each stage boundary, so they were picked up without a restart.
+   `state.json` → `stage_order` lists all six once stage a ends.
+   - Tests: `tests/test_final_stage.py`, `tests/test_final_report.py`, `tests/test_itemC_analysis.py`.
 3. **Outside the pipeline, not started:**
    - item 8 (graph test);
    - item 11 data build: the effluent screen is done but needs attribution review (`docs/phase1/item11_*`);

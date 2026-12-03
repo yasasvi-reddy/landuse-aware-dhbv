@@ -202,3 +202,15 @@ STAGES += [
     ("e_C_controls_final", "only if C beats A: control tests, C-shuffled + C-time, stage 2; final stage if selected "
      "(prereg-itemC-v1)", stage_e),
 ]
+
+
+# ---------------------------------------------------------------------------------------------- stage f: report
+def stage_f(ctx):
+    """Always last: docs/final/ from whatever the locked analyses produced; unfinished work listed as not completed."""
+    rc = ctx.run_cmd(["experiments/write_final_report.py"], "final_report")
+    if rc != 0 or not (ROOT / "docs/final/RESULTS_SUMMARY.md").exists():
+        return "not completed: final report failed (see log)", []
+    return "done", ["docs/final"]
+
+
+STAGES += [("f_final_report", "docs/final/: results tables, beta values, RESULTS_SUMMARY.md", stage_f)]
