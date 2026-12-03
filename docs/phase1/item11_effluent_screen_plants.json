@@ -1,0 +1,1018 @@
+{
+ "05484800": [
+  {
+   "npdes_id": "NE0138517",
+   "name": "MARTIN MARIETTA MATERIALS, INC.",
+   "type": "NON-POTW",
+   "receiving_water": "UNDESIGNATED TRIBUTARY OF THE PLATTE RIVER",
+   "discharge_huc12": "102002020208",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.279,
+   "dmr_month_coverage": 0.17
+  }
+ ],
+ "01405400": [],
+ "02262900": [
+  {
+   "npdes_id": "FL0037711",
+   "name": "CENTRAL FLORIDA PIPELINE - HYDROSTATIC TEST DISCHARGES",
+   "type": "NON-POTW",
+   "receiving_water": "BOGGY CR CLASS III FRESH WBID 3168B, BOGGY CREEK CLASS III FRESH WBID 3168B",
+   "discharge_huc12": "030901010102",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.043,
+   "dmr_month_coverage": 0.05
+  }
+ ],
+ "02208450": [
+  {
+   "npdes_id": "GA0020788",
+   "name": "LOGANVILLE, CITY OF (BIG FLAT CREEK WPCP)",
+   "type": "POTW",
+   "receiving_water": "BIG FLAT CREEK, N/A, NA, TEMP",
+   "discharge_huc12": "030701030706",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.335,
+   "dmr_month_coverage": 0.33
+  }
+ ],
+ "04087257": [],
+ "11023340": [],
+ "01477120": [
+  {
+   "npdes_id": "NJ0020532",
+   "name": "HARRISON TOWNSHIP WWTP",
+   "type": "POTW",
+   "receiving_water": "RACCOON CREEK",
+   "discharge_huc12": "020402020606",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.368,
+   "dmr_month_coverage": 0.51
+  }
+ ],
+ "05345000": [],
+ "06893080": [],
+ "08158600": [
+  {
+   "npdes_id": "TX0101702",
+   "name": "NXP ED BLUESTEIN SITE",
+   "type": "NON-POTW",
+   "receiving_water": "WALNUT CREEK, COLORADO RIVER BELOW",
+   "discharge_huc12": "120902050307",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.199,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "TX0046981",
+   "name": "WALNUT CREEK WWTP",
+   "type": "POTW",
+   "receiving_water": "COLORADO RV BELOW LADY BIRD LAKE, WALNUT CREEK, WALNUT CREEK-COLORADO RIVER",
+   "discharge_huc12": "120902050307",
+   "implausible_upstream": true,
+   "major": "M",
+   "mean_mgd": 54.473,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "08078000": [
+  {
+   "npdes_id": "TX0139963",
+   "name": "BRAZORIA - FORT BEND COUNTIES MUD NO 3 WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.093,
+   "dmr_month_coverage": 0.07
+  },
+  {
+   "npdes_id": "TX0129470",
+   "name": "BRAZORIA COUNT MUD 55 WWTP",
+   "type": "POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.129,
+   "dmr_month_coverage": 0.51
+  },
+  {
+   "npdes_id": "TX0139211",
+   "name": "BRAZORIA COUNTY MUD 21 WSP",
+   "type": "NON-POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.084,
+   "dmr_month_coverage": 0.14
+  },
+  {
+   "npdes_id": "TX0123633",
+   "name": "BRAZORIA COUNTY MUD 21 WWTP",
+   "type": "POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.324,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "TX0126951",
+   "name": "BRAZORIA COUNTY MUD 31 WWTP",
+   "type": "POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.186,
+   "dmr_month_coverage": 1.0
+  },
+  {
+   "npdes_id": "TX0129453",
+   "name": "BRAZORIA COUNTY MUD 56 WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "CHOCOLATE BAYOU",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.043,
+   "dmr_month_coverage": 0.02
+  },
+  {
+   "npdes_id": "TX0138134",
+   "name": "CHARLESTON MUD WWTP",
+   "type": "POTW",
+   "receiving_water": "ROADSIDE DITCH;BRAZOIRA CO DRAINAGE DITCH E101-00-",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.013,
+   "dmr_month_coverage": 0.08
+  },
+  {
+   "npdes_id": "TX0102385",
+   "name": "CITY OF ARCOLA WWTP",
+   "type": "POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.244,
+   "dmr_month_coverage": 0.96
+  },
+  {
+   "npdes_id": "TX0137189",
+   "name": "CITY OF MANVEL TOWN CENTER WRF",
+   "type": "POTW",
+   "receiving_water": "CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.012,
+   "dmr_month_coverage": 0.02
+  },
+  {
+   "npdes_id": "TX0118397",
+   "name": "CITY OF MANVEL WWTP",
+   "type": "POTW",
+   "receiving_water": "BRAZORIA COUNTY FLOOD CONTROL DITCH, CHOCOLATE BAYOU ABOVE TIDAL",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.159,
+   "dmr_month_coverage": 1.0
+  },
+  {
+   "npdes_id": "TX0132896",
+   "name": "GLENDALE LAKES SUBDIVISION WWTP",
+   "type": "POTW",
+   "receiving_water": "WEST CHOCOLATE BAYOU, WEST FORK CHOCOLATE BAYOU",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.061,
+   "dmr_month_coverage": 0.47
+  },
+  {
+   "npdes_id": "TX0124001",
+   "name": "RODEO PALMS WWTP",
+   "type": "POTW",
+   "receiving_water": "BRAZORIA COUNTY DRAINAGE DISTRICT 4; DITCH E102-00, BRAZORIA COUNTY DRAINAGE DISTRICT N",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.175,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "TX0138665",
+   "name": "SIERRA VISTA WEST WWTP",
+   "type": "POTW",
+   "receiving_water": "AMENITY LK;DRAINAGE DITCH;UNNAMED TRIB",
+   "discharge_huc12": "120402040400",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.061,
+   "dmr_month_coverage": 0.16
+  }
+ ],
+ "02307000": [
+  {
+   "npdes_id": "FL0036820",
+   "name": "HILLSBOROUGH COUNTY DALE MABRY AWWTF",
+   "type": "POTW",
+   "receiving_water": "BRUSHY CR, BRUSHY CR CLASS III FRESH WBID 1498",
+   "discharge_huc12": "031002060202",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.251,
+   "dmr_month_coverage": 0.13
+  }
+ ],
+ "09513860": [],
+ "05287890": [],
+ "01473169": [],
+ "02303800": [],
+ "04093000": [
+  {
+   "npdes_id": "IN0054470",
+   "name": "CROWN POINT CHRISTIAN VILLAGE",
+   "type": "NON-POTW",
+   "receiving_water": "LM/DEEP RIVER/DEER CREEK/UNNMD TRIB",
+   "discharge_huc12": "040400010504",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.021,
+   "dmr_month_coverage": 0.66
+  },
+  {
+   "npdes_id": "IN0025763",
+   "name": "CROWN POINT WWTP",
+   "type": "POTW",
+   "receiving_water": "BEAVER DAM DITCH, LM/CLMT-BRNS/DEEP R/MAIN BEAVER DAM",
+   "discharge_huc12": "040400010501",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.555,
+   "dmr_month_coverage": 0.82
+  },
+  {
+   "npdes_id": "IN0058378",
+   "name": "DEEP RIVER WATER PARK WWTP",
+   "type": "POTW",
+   "receiving_water": "DEEP R TO LITTLE CALUMET RIVER",
+   "discharge_huc12": "040400010504",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.016,
+   "dmr_month_coverage": 0.7
+  },
+  {
+   "npdes_id": "IN0062090",
+   "name": "FALLING WATERS CONSERVANCY DISTRICT",
+   "type": "POTW",
+   "receiving_water": "DEEP RIVER TRIBUTARY",
+   "discharge_huc12": "040400010504",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.04,
+   "dmr_month_coverage": 0.68
+  },
+  {
+   "npdes_id": "IN0058343",
+   "name": "WINFIELD WWTP",
+   "type": "POTW",
+   "receiving_water": "LM/CALUMET/DEEP R/DEER C/UNNMD TRIB",
+   "discharge_huc12": "040400010504",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.308,
+   "dmr_month_coverage": 0.68
+  }
+ ],
+ "08159000": [],
+ "11022200": [],
+ "02204070": [
+  {
+   "npdes_id": "GA0026816",
+   "name": "DEKALB COUNTY DEPARTMENT OF WATERSHED MANAGEMENT (POLEBRIDGE CREEK AWWTF)",
+   "type": "POTW",
+   "receiving_water": "SOUTH RIVER",
+   "discharge_huc12": "030701030105",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 32.25,
+   "dmr_month_coverage": 0.5
+  },
+  {
+   "npdes_id": "GA0024147",
+   "name": "DEKALB COUNTY DEPARTMENT OF WATERSHED MANAGEMENT (SNAPFINGER CREEK AWWTF)",
+   "type": "POTW",
+   "receiving_water": "SOUTH RIVER",
+   "discharge_huc12": "030701030103",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 32.379,
+   "dmr_month_coverage": 0.5
+  }
+ ],
+ "01398000": [],
+ "08154700": [],
+ "05550500": [],
+ "04106400": [],
+ "08017300": [],
+ "01483700": [],
+ "02042500": [],
+ "03289300": [
+  {
+   "npdes_id": "KY0112780",
+   "name": "COORSTEK - LEXINGTON",
+   "type": "NON-POTW",
+   "receiving_water": "LFUCG MS4, RETENTION POND, TOWN BRANCH CREEK, UNNAMED TRIBUTARY 1",
+   "discharge_huc12": "051002050902",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.089,
+   "dmr_month_coverage": 0.05
+  },
+  {
+   "npdes_id": "KY0112186",
+   "name": "JAMES PEPPER DISTILLERY",
+   "type": "NON-POTW",
+   "receiving_water": "TOWN BRANCH",
+   "discharge_huc12": "051002050902",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 415.292,
+   "dmr_month_coverage": 0.43
+  },
+  {
+   "npdes_id": "KY0111619",
+   "name": "KROGER L-784",
+   "type": "NON-POTW",
+   "receiving_water": "LFCUG MUNICIPAL STORM SEWER SYSTEM, LFUCG STORM DRAIN (UT TO TOWN BRANCH)",
+   "discharge_huc12": "051002050902",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.066,
+   "dmr_month_coverage": 0.41
+  },
+  {
+   "npdes_id": "KY0021491",
+   "name": "LEXINGTON TOWN BRANCH STP",
+   "type": "POTW",
+   "receiving_water": "TOWN BR",
+   "discharge_huc12": "051002050902",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 20.821,
+   "dmr_month_coverage": 0.78
+  }
+ ],
+ "03350700": [
+  {
+   "npdes_id": "IN0020087",
+   "name": "LAPEL WWTP",
+   "type": "POTW",
+   "receiving_water": "WEST FK WHITE R. VIA STONEY CREEK",
+   "discharge_huc12": "051202010703",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.282,
+   "dmr_month_coverage": 0.61
+  }
+ ],
+ "01408120": [],
+ "01616500": [
+  {
+   "npdes_id": "WV0082759",
+   "name": "BAKER HEIGHTS WWTP",
+   "type": "POTW",
+   "receiving_water": "OPEQUON CREEK",
+   "discharge_huc12": "020700040906",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.355,
+   "dmr_month_coverage": 0.21
+  },
+  {
+   "npdes_id": "WV0005649",
+   "name": "DOI,USGS, EASTERN ECOLOGICAL SCIENCE CENTER",
+   "type": "NON-POTW",
+   "receiving_water": "HOPEWELL RUN",
+   "discharge_huc12": "020700040906",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 1.504,
+   "dmr_month_coverage": 0.07
+  },
+  {
+   "npdes_id": "WV0105830",
+   "name": "FOREST HEIGHTS",
+   "type": "POTW",
+   "receiving_water": "BUZZARD RUN",
+   "discharge_huc12": "020700040908",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.022,
+   "dmr_month_coverage": 0.64
+  }
+ ],
+ "02097314": [
+  {
+   "npdes_id": "NC0047597",
+   "name": "SOUTH DURHAM WRF",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "030202010403",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 9.408,
+   "dmr_month_coverage": 0.98
+  }
+ ],
+ "01408500": [],
+ "07105900": [],
+ "01411000": [],
+ "01546500": [
+  {
+   "npdes_id": "PA0040835",
+   "name": "BELLEFONTE STATE FISH HATCHERY",
+   "type": "NON-POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "020502040106",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 6.738,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "PA0010553",
+   "name": "BENNER SPRING STATE FISH HATCHERY",
+   "type": "NON-POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "020502040106",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 4.867,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "PA0113280",
+   "name": "PENN STATE BREAZEALE REACTOR",
+   "type": "NON-POTW",
+   "receiving_water": "UNNAMED TRIB OF SLAB CABIN RUN, UNT OF SLAB CABIN RUN",
+   "discharge_huc12": "020502040102",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.043,
+   "dmr_month_coverage": 0.49
+  },
+  {
+   "npdes_id": "PA0026239",
+   "name": "UNIV AREA JOINT AUTH SPRING CREEK STP",
+   "type": "POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "020502040106",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 4.176,
+   "dmr_month_coverage": 0.96
+  },
+  {
+   "npdes_id": "PA0044032",
+   "name": "UPPER SPRING CREEK STATE FISH HATCHERY",
+   "type": "NON-POTW",
+   "receiving_water": "SPRING CREEK",
+   "discharge_huc12": "020502040106",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.478,
+   "dmr_month_coverage": 0.06
+  },
+  {
+   "npdes_id": "PA0234028",
+   "name": "WETLAND EXT PROJ",
+   "type": "NON-POTW",
+   "receiving_water": "SLAB CABIN RUN, UNNAMED STREAM, UNNAMED TRIB TO SLAB CABIN RUN, UNNAMED TRIB TO SPRING CREEK",
+   "discharge_huc12": "020502040102",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.776,
+   "dmr_month_coverage": 0.65
+  }
+ ],
+ "01103500": [
+  {
+   "npdes_id": "MA0102598",
+   "name": "CHARLES RIVER PCD",
+   "type": "POTW",
+   "receiving_water": "BLACK SWAMP, CHARLES RIVER",
+   "discharge_huc12": "010900010602",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.706,
+   "dmr_month_coverage": 0.25
+  },
+  {
+   "npdes_id": "MA0100579",
+   "name": "MILFORD W W T F",
+   "type": "POTW",
+   "receiving_water": "CHARLES RIVER",
+   "discharge_huc12": "010900010601",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.811,
+   "dmr_month_coverage": 0.62
+  }
+ ],
+ "01097000": [
+  {
+   "npdes_id": "MA0101788",
+   "name": "HUDSON W W T F",
+   "type": "POTW",
+   "receiving_water": "ASSABET RIVER",
+   "discharge_huc12": "010700050202",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.621,
+   "dmr_month_coverage": 0.47
+  },
+  {
+   "npdes_id": "MA0100480",
+   "name": "MARLBOROUGH WESTERLY W W T F",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "010700050201",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 2.022,
+   "dmr_month_coverage": 0.14
+  },
+  {
+   "npdes_id": "MA0100412",
+   "name": "WESTBOROUGH W W T P",
+   "type": "POTW",
+   "receiving_water": "ASSABET RIVER",
+   "discharge_huc12": "010700050201",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 5.191,
+   "dmr_month_coverage": 0.12
+  }
+ ],
+ "03302000": [
+  {
+   "npdes_id": "KY0100315",
+   "name": "KENTUCKY AIR NATIONAL GUARD",
+   "type": "NON-POTW",
+   "receiving_water": "NORTHERN DITCH / UT, UT OF GREASY CREEK",
+   "discharge_huc12": "051401021201",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.531,
+   "dmr_month_coverage": 0.59
+  },
+  {
+   "npdes_id": "KY0091995",
+   "name": "OUTER LOOP RECYCLING & DISPOSAL FACILITY",
+   "type": "NON-POTW",
+   "receiving_water": "NOTHERN DITCH, SLOP DITCH / NORTHERN DITCH / UT, WALTERS LANE RIGHT OF WAY DITCH, WETWOODS CREEK (DOWNSTREAM), WETWOODS CREEK (SLOP DITCH)",
+   "discharge_huc12": "051401021201",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 1.075,
+   "dmr_month_coverage": 0.14
+  },
+  {
+   "npdes_id": "KY0028801",
+   "name": "SILVER HEIGHTS WQTC MSD",
+   "type": "NON-POTW",
+   "receiving_water": "MUD CRK",
+   "discharge_huc12": "051401021202",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.347,
+   "dmr_month_coverage": 0.04
+  },
+  {
+   "npdes_id": "KY0023078",
+   "name": "WHISPERING OAKS MH COMMUNITY",
+   "type": "NON-POTW",
+   "receiving_water": "BROOKS RUN / UT / FLOYDS CRK / SALT, UT OF UT OF BROOKS RUN",
+   "discharge_huc12": "051401021202",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.106,
+   "dmr_month_coverage": 0.71
+  }
+ ],
+ "05595200": [
+  {
+   "npdes_id": "IL0021873",
+   "name": "BELLEVILLE STP #1, CITY OF",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 5.76,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0046663",
+   "name": "DUTCH HOLLOW VILLAGE MHP - STP",
+   "type": "NON-POTW",
+   "receiving_water": "UNNAMED TRIBUTARY OF SCHOENBURGER CREEK SOUTH",
+   "discharge_huc12": "071401010502",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.046,
+   "dmr_month_coverage": 0.97
+  },
+  {
+   "npdes_id": "IL0032310",
+   "name": "FREEBURG WEST STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "KINNEY BRANCH OF RICHLAND CREEK",
+   "discharge_huc12": "071402040606",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.393,
+   "dmr_month_coverage": 0.38
+  },
+  {
+   "npdes_id": "IL0032514",
+   "name": "MILLSTADT STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "071402040603",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 3.283,
+   "dmr_month_coverage": 0.99
+  },
+  {
+   "npdes_id": "IL0020834",
+   "name": "SMITHTON STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.358,
+   "dmr_month_coverage": 0.97
+  },
+  {
+   "npdes_id": "IL0021181",
+   "name": "SWANSEA STP, VILLAGE OF",
+   "type": "POTW",
+   "receiving_water": "RICHLAND CREEK",
+   "discharge_huc12": "071402040601",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 2.711,
+   "dmr_month_coverage": 0.65
+  }
+ ],
+ "01104200": [
+  {
+   "npdes_id": "MA0102598",
+   "name": "CHARLES RIVER PCD",
+   "type": "POTW",
+   "receiving_water": "BLACK SWAMP, CHARLES RIVER",
+   "discharge_huc12": "010900010602",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.706,
+   "dmr_month_coverage": 0.25
+  },
+  {
+   "npdes_id": "MA0100579",
+   "name": "MILFORD W W T F",
+   "type": "POTW",
+   "receiving_water": "CHARLES RIVER",
+   "discharge_huc12": "010900010601",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.811,
+   "dmr_month_coverage": 0.62
+  }
+ ],
+ "02310000": [],
+ "01673550": [],
+ "02307359": [],
+ "04087204": [],
+ "03353200": [
+  {
+   "npdes_id": "IN0059544",
+   "name": "CITIZENS OF WESTFIELD LLC WWTP",
+   "type": "POTW",
+   "receiving_water": "W FK WHITE R VIA LITTLE EAGLE CREEK",
+   "discharge_huc12": "051202011104",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 17.87,
+   "dmr_month_coverage": 0.65
+  },
+  {
+   "npdes_id": "IN0055760",
+   "name": "TRICO WATER RESOURCE RECOVERY FACILITY",
+   "type": "POTW",
+   "receiving_water": "CEMETERY CREEK, EAGLE CR TO W FK WHITE RIVER",
+   "discharge_huc12": "051202011107",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 2.726,
+   "dmr_month_coverage": 0.7
+  },
+  {
+   "npdes_id": "IN0036951",
+   "name": "ZIONSVILLE WWTP",
+   "type": "POTW",
+   "receiving_water": "EAGLE CREEK, OR/W FK WHITE RIVER/EAGLE CREEK",
+   "discharge_huc12": "051202011107",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.123,
+   "dmr_month_coverage": 0.58
+  }
+ ],
+ "02088000": [
+  {
+   "npdes_id": "NC0064050",
+   "name": "APEX WATER RECLAMATION FACILITY",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "030202010901",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 1.669,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "NC0066150",
+   "name": "BRIGHTON FOREST WWTP",
+   "type": "POTW",
+   "receiving_water": "MIDDLE CREEK",
+   "discharge_huc12": "030202011302",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.043,
+   "dmr_month_coverage": 0.83
+  },
+  {
+   "npdes_id": "NC0062715",
+   "name": "CROOKED CREEK WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "MIDDLE CREEK",
+   "discharge_huc12": "030202011302",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.07,
+   "dmr_month_coverage": 0.77
+  },
+  {
+   "npdes_id": "NC0065102",
+   "name": "SOUTH CARY WRF",
+   "type": "POTW",
+   "receiving_water": "MIDDLE CREEK",
+   "discharge_huc12": "030202010901",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 5.105,
+   "dmr_month_coverage": 0.98
+  },
+  {
+   "npdes_id": "NC0066516",
+   "name": "TERRIBLE CREEK WWTP",
+   "type": "POTW",
+   "receiving_water": "TERRIBLE CREEK",
+   "discharge_huc12": "030202011304",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.92,
+   "dmr_month_coverage": 0.99
+  }
+ ],
+ "02237293": [],
+ "02344350": [
+  {
+   "npdes_id": "GA0038423",
+   "name": "CLAYTON COUNTY WATER AUTHORITY (W.B. CASEY WRF & HUIE CONSTRUCTED WETLANDS)",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "030701030202",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 24.681,
+   "dmr_month_coverage": 0.04
+  },
+  {
+   "npdes_id": "GA0027073",
+   "name": "FLORIDA ROCK INDUSTRIES, INC. (FOREST PARK QUARRY)",
+   "type": "NON-POTW",
+   "receiving_water": "FLINT RIVER",
+   "discharge_huc12": "031300050101",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.044,
+   "dmr_month_coverage": 0.52
+  },
+  {
+   "npdes_id": "GA0000752",
+   "name": "MARTIN MARIETTA MATERIALS - RED OAK QUARRY",
+   "type": "NON-POTW",
+   "receiving_water": "KIMBERLY CREEK",
+   "discharge_huc12": "031300050103",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 1.165,
+   "dmr_month_coverage": 0.02
+  },
+  {
+   "npdes_id": "GA0039373",
+   "name": "STEPHENS INDUSTRIES, LLC - ATLANTA - STEPHENS PLANT",
+   "type": "NON-POTW",
+   "receiving_water": "SULLIVAN CREEK",
+   "discharge_huc12": "031300050101",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 1.62,
+   "dmr_month_coverage": 0.12
+  }
+ ],
+ "02306774": [],
+ "07103990": [],
+ "03428200": [
+  {
+   "npdes_id": "TN0022586",
+   "name": "MURFREESBORO-SINKING CREEK STP",
+   "type": "POTW",
+   "receiving_water": "STONES, WEST FORK STONES RIVER",
+   "discharge_huc12": "051302030206",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 14.2,
+   "dmr_month_coverage": 0.51
+  }
+ ],
+ "03298000": [
+  {
+   "npdes_id": "KY0024724",
+   "name": "ASH AVENUE WWTP",
+   "type": "POTW",
+   "receiving_water": "MSD-MSD, UT / FLOYDS FORK",
+   "discharge_huc12": "051401020804",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.206,
+   "dmr_month_coverage": 0.42
+  },
+  {
+   "npdes_id": "KY0060577",
+   "name": "COUNTRY VILLAGE WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "UT / CURRYS FORK, UT TO CURRYS FORK",
+   "discharge_huc12": "051401020803",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.076,
+   "dmr_month_coverage": 0.48
+  },
+  {
+   "npdes_id": "KY0102784",
+   "name": "FLOYDS FORK WQTC MSD",
+   "type": "POTW",
+   "receiving_water": "",
+   "discharge_huc12": "051401010904",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 3.502,
+   "dmr_month_coverage": 0.78
+  },
+  {
+   "npdes_id": "KY0020001",
+   "name": "LA GRANGE STP",
+   "type": "POTW",
+   "receiving_water": "CURRYS FORK / NORTH FORK / UT, UT TO NORTH FORK TO CURRY'S FORK",
+   "discharge_huc12": "051401020803",
+   "implausible_upstream": false,
+   "major": "M",
+   "mean_mgd": 0.938,
+   "dmr_month_coverage": 0.75
+  },
+  {
+   "npdes_id": "KY0039870",
+   "name": "LAKEWOOD VALLEY SUBDIVISION WWTP",
+   "type": "POTW",
+   "receiving_water": "UT / SOUTH FORK / CURRYS FORK, UT TO SOUTH FORK OF CURRYS FORK",
+   "discharge_huc12": "051401020803",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.057,
+   "dmr_month_coverage": 0.65
+  },
+  {
+   "npdes_id": "KY0054674",
+   "name": "LOCKWOOD ESTATES SUBDIVISION WWTP",
+   "type": "POTW",
+   "receiving_water": "SOUTH FORK / CURRYS FORK / SALT RV, SOUTH FORK CURRYS FORK",
+   "discharge_huc12": "051401020803",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.047,
+   "dmr_month_coverage": 0.66
+  },
+  {
+   "npdes_id": "KY0090956",
+   "name": "PERSIMMON RIDGE WWTF",
+   "type": "NON-POTW",
+   "receiving_water": "FLOYDS FORK",
+   "discharge_huc12": "051401020802",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.157,
+   "dmr_month_coverage": 0.57
+  },
+  {
+   "npdes_id": "KY0112038",
+   "name": "ROGERS GROUP INC - JEFFERSON COUNTY STONE",
+   "type": "NON-POTW",
+   "receiving_water": "SPRAY IRRIGATION, UNT TO CHENOWETH RUN, UT OF CHENOWETH RUN, UT TO CHENOWETH RUN",
+   "discharge_huc12": "051401020804",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.463,
+   "dmr_month_coverage": 0.03
+  },
+  {
+   "npdes_id": "KY0031712",
+   "name": "STARVIEW WQTC MSD",
+   "type": "NON-POTW",
+   "receiving_water": "CHENOWETH RUN",
+   "discharge_huc12": "051401020804",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.093,
+   "dmr_month_coverage": 0.14
+  }
+ ],
+ "01451650": [
+  {
+   "npdes_id": "PA0012203",
+   "name": "ALLEN ORGAN CO LLC",
+   "type": "NON-POTW",
+   "receiving_water": "SWABIA CREEK",
+   "discharge_huc12": "020401060702",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.159,
+   "dmr_month_coverage": 0.18
+  },
+  {
+   "npdes_id": "PA0020711",
+   "name": "TOPTON BORO STP",
+   "type": "POTW",
+   "receiving_water": "UNNAMED TRIB OF LITTLE LEHIGH CREEK, UNT OF LITTLE LEHIGH CREEK",
+   "discharge_huc12": "020401060702",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.21,
+   "dmr_month_coverage": 0.88
+  }
+ ],
+ "02378500": [
+  {
+   "npdes_id": "AL0042234",
+   "name": "SPANISH FORT SEWER WWTP",
+   "type": "NON-POTW",
+   "receiving_water": "BAY BRANCH, FISH RIVER",
+   "discharge_huc12": "031602050201",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 0.847,
+   "dmr_month_coverage": 0.84
+  },
+  {
+   "npdes_id": "AL0060283",
+   "name": "TOWN OF LOXLEY WWTP",
+   "type": "POTW",
+   "receiving_water": "FISH RIVER",
+   "discharge_huc12": "031602050201",
+   "implausible_upstream": false,
+   "major": "N",
+   "mean_mgd": 2.93,
+   "dmr_month_coverage": 0.84
+  }
+ ]
+}
