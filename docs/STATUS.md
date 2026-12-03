@@ -1,5 +1,11 @@
 # Project status: single source of truth
 
+> **Unattended pipeline running since 2026-12-03 15:44 EST.** See `docs/HANDOFF.md`.
+> - Check: `scripts/status.sh`. Resume: `scripts/restart.sh`.
+> - **Hard stop: no training run is launched at or after 2026-12-04T21:43:00-05:00.**
+> - Stages: a item 9 selection → b item 7 → c C stage 1 → (d S final stage if selected) → (e C controls and final
+>   stage if C beats A) → final report in `docs/final/`.
+
 As of 2026-12-02, from the status audit (read-only; branch `docs-sync`). Every entry names its evidence.
 
 - **If another doc disagrees with this file,** this file wins, and the other doc should be corrected.
@@ -158,3 +164,7 @@ assets with restore verified (`docs/DATA_BACKUP.md`).
 3. **Both pre-registrations locked:** tags `prereg-item7-v1` and `prereg-item9-v1` (`dfe729b`), before any training.
 4. **Model C pre-registration locked** (tag `prereg-itemC-v1`), before the item 9 selection or the item 7
    analysis was opened.
+5. **Unattended pipeline started 2026-12-03 15:44 EST** (`experiments/pipeline.py`, `scripts/run_pipeline.sh`).
+   - Cutoff 2026-12-04T21:43:00-05:00.
+   - The user authorized stage d (S final stage, only if S is Selected) and stage e (C controls and final stage, only
+     if C beats A) in advance.
