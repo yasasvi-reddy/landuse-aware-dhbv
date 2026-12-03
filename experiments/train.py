@@ -138,7 +138,7 @@ def make_config(cfg, model, protocol, device, staids, periods, data, dataset_tag
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C", "S", "Ss", "St"])
+    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C", "Cs", "Ct", "S", "Ss", "St"])
     ap.add_argument("--protocol", choices=["full", "validation"], default="full",
                     help="full: train WY1986-2004, evaluate train+test; validation: fit WY1986-1998, evaluate "
                          "fit+validation WY1999-2004 only (docs/phase4/followup_plan.md); the test period is never "

@@ -41,6 +41,12 @@ SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the
 # the NLCD layer that feeds the land-use block that day, max(c - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR). It is z-scored
 # with training-period statistics like any other dynamic input.
 TIME_RAMP = {"Bt": "B"}
+# Model C controls (docs/phase4/preregistration/itemC_change_features.md, tag prereg-itemC-v1). Same blocks and width
+# as C (43 inputs); only the 9 /landuse_lag change features are altered, the land-use level block stays real.
+#   Cs: each catchment's annual rows of the 9 change features are permuted across calendar years (B-shuffled seeds).
+#   Ct: the 9 change features are replaced by the B-time calendar-year ramp, z-scored like every dynamic input.
+SHUFFLED_LAG = {"Cs": "C"}
+TIME_RAMP_LAG = {"Ct": "C"}
 # Model S (docs/phase4/preregistration/item9_structured_fc_k0_scaling.md): Model A's LSTM inputs, plus 2 covariates
 # that do NOT enter the LSTM. They are appended as the last columns of xc_nn and only shift the FC and K0 outputs
 # (models/dhbv.py LandUseScaledLstm). The reference period is the run's training period: the fit period WY1986-1998
@@ -99,7 +105,8 @@ class CatchmentData:
     def __init__(self, staids, model, stats=None, train_period=TRAIN):
         self.staids = list(staids)
         self.model = model
-        blocks = MODEL_BLOCKS["A" if model in SCALED else SHUFFLED.get(model, TIME_RAMP.get(model, model))]
+        base = SHUFFLED.get(model, TIME_RAMP.get(model, SHUFFLED_LAG.get(model, TIME_RAMP_LAG.get(model, model))))
+        blocks = MODEL_BLOCKS["A" if model in SCALED else base]
         extra = ("landuse",) if model in SCALED else ()
         loaded = {s: load_blocks(s, blocks + extra + ("target",)) for s in self.staids}
         self.permutations = {}
@@ -111,6 +118,12 @@ class CatchmentData:
                 seed = SHUFFLE_SEED_BASE + main.index(s)
                 loaded[s]["landuse"], order = _shuffle_years(loaded[s]["landuse"], seed)
                 self.permutations[s] = {"seed": seed, "source_year_for_1980_onward": order}
+        if model in SHUFFLED_LAG:
+            main = main_comparison_staids()
+            for s in self.staids:
+                seed = SHUFFLE_SEED_BASE + main.index(s)
+                loaded[s]["landuse_lag"], order = _shuffle_years(loaded[s]["landuse_lag"], seed)
+                self.permutations[s] = {"seed": seed, "block": "landuse_lag", "source_year_for_1980_onward": order}
         self.dates = loaded[self.staids[0]]["weather"].index
         train = (self.dates >= train_period[0]) & (self.dates <= train_period[1])
 
@@ -121,7 +134,7 @@ class CatchmentData:
         for b in blocks:
             if b == "static":
                 continue
-            if b == "landuse" and model in TIME_RAMP:
+            if (b == "landuse" and model in TIME_RAMP) or (b == "landuse_lag" and model in TIME_RAMP_LAG):
                 ramp = np.maximum(self.dates.year.to_numpy() - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR).astype(float)
                 for v in NN_DYNAMIC[b]:
                     dyn_names.append(f"year_ramp_for_{v}")
