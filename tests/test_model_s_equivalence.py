@@ -17,7 +17,13 @@ Checks (all exact, bitwise):
  5. With beta != 0 only the FC and K0 output channels change (all other parameters identical).
  6. S-shuffled: per catchment, its covariate values are the same 44 yearly values as S's, permuted across years, with
     the B-shuffled seeds (compared within 1e-7: covariates are stored as float32 relative to different references).
-Together, 2-4 imply that training S with beta frozen at 0 follows Model A step for step (same initialization, same
+ 7. S-time (reporting control): its first 28 inputs equal A's; both covariates are the same calendar-year ramp,
+    max(c - 1, 1985), centred and scaled so that over the reference period its mean is 0 and its SD equals the pooled
+    SD of S's urban covariate (checked against S's covariate computed independently); identical across catchments
+    and columns; with beta frozen
+    at 0 it reproduces Model A exactly (same initialization, bit-identical FC, K0 and streamflow on every training
+    water year, identical loss and gradients on the same dropout minibatch).
+Together, 2-4 (and 7 for S-time) imply that training S or S-time with beta frozen at 0 follows Model A step for step (same initialization, same
 minibatches, same losses and gradients, same Adadelta updates, since a frozen parameter has no gradient or state).
 """
 import json
@@ -149,8 +155,67 @@ def test_model_s_equivalence():
             return np.sort(d.xc_nn[first_day, j, -2].astype(np.float64) + d.stats["landuse_reference"][s]["pct_urban"])
         assert np.allclose(yearly(ds), yearly(dss), rtol=0, atol=1e-7), s
         assert dss.permutations[s]["seed"] == 20261115 + st.index(s)
+
+    # 7. S-time
+    dst = CatchmentData(st, "St", stats=json.loads(json.dumps(stats_a)))
+    assert dst.n_scaling_covariates == 2 and np.array_equal(dst.xc_nn[..., :da.n_inputs], da.xc_nn)
+    cov = dst.xc_nn[..., da.n_inputs:]
+    assert np.array_equal(cov[..., 0], cov[..., 1]) and np.array_equal(cov, np.broadcast_to(cov[:, :1, :], cov.shape))
+    r = dst.stats["time_ramp_reference"]
+    ref = (dst.dates >= r["period"][0]) & (dst.dates <= r["period"][1])
+    assert abs(float(cov[ref, 0, 0].astype(np.float64).mean())) < 1e-6
+    s_urban = ds.xc_nn[ref, :, -2].astype(np.float64)                 # S's urban covariate over the same period
+    assert ds.stats["landuse_reference_period"] == r["period"]
+    target = float(s_urban.std())
+    assert np.isclose(r["target_sd_s_urban_covariate"], target, rtol=1e-6, atol=0), (r, target)
+    assert np.isclose(float(cov[ref, 0, 0].astype(np.float64).std()), target, rtol=1e-5, atol=0)
+    yrs = dst.dates.year.to_numpy()
+    for y in (1980, 1985, 1986, 1987, 2004):
+        want = (max(y - 1, 1985) - r["mean"]) / r["sd"] * r["target_sd_s_urban_covariate"]
+        assert np.allclose(cov[yrs == y, 0, 0], want, rtol=1e-6, atol=1e-9), y
+    seed_all(111111)
+    ma0 = dhbv.build(da.n_inputs, cfg)
+    seed_all(111111)
+    mt = dhbv.build(dst.n_inputs, cfg, n_scaling_covariates=2)
+    sa0 = ma0.state_dict()
+    for k, v in mt.state_dict().items():
+        if k.startswith("nn_model.lstm."):
+            assert torch.equal(v, sa0[k.replace("nn_model.lstm.", "nn_model.", 1)]), k
+    load_a_into_s(mt, a_state)
+    mt.nn_model.beta.requires_grad_(False)
+    ma.eval()
+    mt.eval()
+    with torch.no_grad():
+        for wy in range(1986, 2005):
+            s0, e0 = da.idx(f"{wy - 1}-10-01"), da.idx(f"{wy}-09-30")
+            idx = np.arange(s0 - w, e0 + 1)
+            xp = torch.from_numpy(da.x_phy[idx])
+            qa = ma({"x_phy": xp, "xc_nn_norm": torch.from_numpy(da.xc_nn[idx])})["streamflow"]
+            qt = mt({"x_phy": xp, "xc_nn_norm": torch.from_numpy(dst.xc_nn[idx])})["streamflow"]
+            assert torch.equal(qa, qt), f"S-time streamflow differs in WY{wy}"
+            pa = dhbv.descaled_parameters(ma, torch.from_numpy(da.xc_nn[idx]))
+            pt = dhbv.descaled_parameters(mt, torch.from_numpy(dst.xc_nn[idx]))
+            for k in pa:
+                assert np.array_equal(pa[k], pt[k]), f"S-time {k} differs in WY{wy}"
+    ma.train()
+    mt.train()
+    tgrads = []
+    for model, data, rename in ((ma, da, lambda n: n), (mt, dst, lambda n: n.replace("nn_model.lstm.", "nn_model.", 1))):
+        model.zero_grad()
+        xp, xc, y = window(data, starts, basins, cfg)
+        torch.manual_seed(99)
+        loss = loss_fn(model({"x_phy": xp, "xc_nn_norm": xc})["streamflow"][..., 0], y)
+        loss.backward()
+        tgrads.append((loss.detach(), {rename(n): p.grad.clone() for n, p in model.named_parameters()
+                                       if p.grad is not None}))
+    (la2, ga2), (lt, gt) = tgrads
+    assert torch.equal(la2, lt) and ga2.keys() == gt.keys()
+    for k in ga2:
+        assert torch.equal(ga2[k], gt[k]), f"S-time gradient differs: {k}"
+    assert mt.nn_model.beta.grad is None
     return {"n_params_A": sum(p.numel() for p in ma.parameters()), "n_params_S": n_s_params,
-            "loss_A": float(la), "loss_S": float(ls), "n_gradient_tensors_compared": len(ga)}
+            "loss_A": float(la), "loss_S": float(ls), "loss_S_time": float(lt), "n_gradient_tensors_compared": len(ga),
+            "S_time_ramp_reference": r}
 
 
 if __name__ == "__main__":
@@ -160,5 +225,5 @@ if __name__ == "__main__":
     info = test_model_s_equivalence()
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 2 ** 30   # bytes on macOS
     print(json.dumps(info))
-    print(f"PASSED: Model S with beta frozen at 0 reproduces Model A exactly "
+    print(f"PASSED: Model S and S-time with beta frozen at 0 reproduce Model A exactly "
           f"(runtime {time.time() - t:.1f} s, peak memory {rss:.2f} GB)")

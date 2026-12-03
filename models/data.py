@@ -41,13 +41,19 @@ SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the
 # the NLCD layer that feeds the land-use block that day, max(c - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR). It is z-scored
 # with training-period statistics like any other dynamic input.
 TIME_RAMP = {"Bt": "B"}
-# Model S (docs/phase4/preregistration/item9_structured_fc_k0_scaling.md): Model A's LSTM inputs, plus land-use
-# covariates that do NOT enter the LSTM. They are appended as the last columns of xc_nn and only shift the FC and K0
-# outputs (models/dhbv.py LandUseScaledLstm). Covariates are raw fractions minus each catchment's mean over the
-# reference period (the fit period, training data only). "Ss" is the shuffled control (same permutation seeds as Bs).
-SCALED = {"S": False, "Ss": True}          # model -> shuffled?
+# Model S (docs/phase4/preregistration/item9_structured_fc_k0_scaling.md): Model A's LSTM inputs, plus 2 covariates
+# that do NOT enter the LSTM. They are appended as the last columns of xc_nn and only shift the FC and K0 outputs
+# (models/dhbv.py LandUseScaledLstm). The reference period is the run's training period: the fit period WY1986-1998
+# under the validation protocol, WY1986-2004 at the final stage.
+#   S : raw land-use fractions minus each catchment's mean over the reference period.
+#   Ss: as S, with each catchment's annual land-use rows permuted across years (same seeds as Bs).
+#   St: S-time, a reporting control. Both covariates are replaced by the B-time calendar-year ramp,
+#       max(c - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR), centred on its mean over the reference period and scaled so its
+#       SD over that period equals the pooled SD of S's urban covariate (u - u_ref,c) over the same period (all days,
+#       all catchments): one catchment-independent constant from training-period land-use data only.
+SCALED = {"S": False, "Ss": True, "St": False}   # model -> shuffled?
+TIME_SCALED = {"St"}
 SCALING_VARS = ("pct_urban", "pct_developed_open")
-LANDUSE_REFERENCE_PERIOD = FIT
 
 
 # Frozen dataset in force. dataset-v1 (docs/phase3/DATA_FREEZE.md; files kept in data/processed_v1/) had no land-use
@@ -98,6 +104,7 @@ class CatchmentData:
         loaded = {s: load_blocks(s, blocks + extra + ("target",)) for s in self.staids}
         self.permutations = {}
         self.n_scaling_covariates = 0
+        self.train_period = tuple(train_period)
         if model in SHUFFLED or SCALED.get(model, False):
             main = main_comparison_staids()
             for s in self.staids:
@@ -149,13 +156,29 @@ class CatchmentData:
         self.y = self.y.astype(np.float32)
 
     def _append_scaling_covariates(self, loaded):
-        """Model S: append (fraction - reference) for SCALING_VARS as the last columns of xc_nn (not normalized)."""
-        ref_mask = (self.dates >= LANDUSE_REFERENCE_PERIOD[0]) & (self.dates <= LANDUSE_REFERENCE_PERIOD[1])
+        """Model S/Ss/St: append the 2 scaling covariates as the last columns of xc_nn (see SCALED above)."""
+        ref_period = self.train_period
+        ref_mask = (self.dates >= ref_period[0]) & (self.dates <= ref_period[1])
+        if self.model in TIME_SCALED:
+            ramp = np.maximum(self.dates.year.to_numpy() - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR).astype(float)
+            if "time_ramp_reference" not in self.stats:
+                u = np.stack([loaded[s]["landuse"]["pct_urban"].to_numpy() / 100 for s in self.staids], axis=1)
+                u_dev = u[ref_mask] - u[ref_mask].mean(axis=0, keepdims=True)    # S's urban covariate, ref period
+                self.stats["time_ramp_reference"] = {
+                    "period": list(ref_period), "mean": float(ramp[ref_mask].mean()),
+                    "sd": float(ramp[ref_mask].std()), "target_sd_s_urban_covariate": float(u_dev.std())}
+            r = self.stats["time_ramp_reference"]
+            z = ((ramp - r["mean"]) / r["sd"] * r["target_sd_s_urban_covariate"]).astype(np.float32)
+            cov = np.repeat(np.repeat(z[:, None, None], len(self.staids), axis=1), len(SCALING_VARS), axis=2)
+            self.scaling_names = [f"year_ramp_scaled_for_{v}" for v in SCALING_VARS]
+            self.n_scaling_covariates = cov.shape[-1]
+            self.xc_nn = np.concatenate([self.xc_nn, cov], axis=-1)
+            return
         if "landuse_reference" not in self.stats:
             self.stats["landuse_reference"] = {
                 s: {v: float(loaded[s]["landuse"][v].to_numpy()[ref_mask].mean() / 100) for v in SCALING_VARS}
                 for s in self.staids}
-            self.stats["landuse_reference_period"] = list(LANDUSE_REFERENCE_PERIOD)
+            self.stats["landuse_reference_period"] = list(ref_period)
         ref = self.stats["landuse_reference"]
         cov = np.stack([np.stack([loaded[s]["landuse"][v].to_numpy() / 100 - ref[s][v] for s in self.staids], axis=1)
                         for v in SCALING_VARS], axis=-1).astype(np.float32)          # [T, B, 2]

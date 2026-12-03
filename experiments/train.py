@@ -1,4 +1,4 @@
-"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, Bt = B-time control, C, S = land-use-scaled FC/K0, Ss = S-shuffled) on the main-comparison catchments.
+"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, Bt = B-time control, C, S = land-use-scaled FC/K0, Ss = S-shuffled, St = S-time) on the main-comparison catchments.
 
     python experiments/train.py --model A [--tag run1] [--epochs N] [--device cpu]
 
@@ -121,9 +121,24 @@ def evaluate(data, sim, periods=PERIODS):
     return pd.DataFrame(rows)
 
 
+def make_config(cfg, model, protocol, device, staids, periods, data, dataset_tag):
+    """Run configuration written to config.json. "protocol" and "landuse_scaling" were added 2026-12-03; every other
+    field is as before (tests/test_default_path_unchanged.py)."""
+    scaling = None
+    if data.n_scaling_covariates:
+        ref = data.stats.get("time_ramp_reference", {}).get("period") or data.stats.get("landuse_reference_period")
+        scaling = {"covariates": data.scaling_names, "reference_period": ref, "beta_init": 0.0}
+    return {**cfg, "model": model, "staids": staids, "periods": periods, "protocol": protocol,
+            "dynamic_params": dhbv.DYNAMIC_PARAMS, "nn_dynamic_inputs": data.dyn_names,
+            "nn_static_inputs": data.static_names, "n_inputs": data.n_inputs,
+            "target": "q_mm_measured (USGS-estimated days masked)", "device": device, "dataset": dataset_tag,
+            "landuse_shuffle_permutations": data.permutations or None, "landuse_scaling": scaling,
+            "torch": torch.__version__}
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C", "S", "Ss"])
+    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C", "S", "Ss", "St"])
     ap.add_argument("--protocol", choices=["full", "validation"], default="full",
                     help="full: train WY1986-2004, evaluate train+test; validation: fit WY1986-1998, evaluate "
                          "fit+validation WY1999-2004 only (docs/phase4/followup_plan.md); the test period is never "
@@ -147,14 +162,8 @@ def main():
     periods = PERIODS_VALIDATION if a.protocol == "validation" else PERIODS
     data = CatchmentData(staids, a.model, train_period=periods["train"])
     data.save_stats(out / "norm_stats.json")
-    (out / "config.json").write_text(json.dumps({
-        **cfg, "model": a.model, "staids": staids, "periods": periods, "protocol": a.protocol, "dynamic_params": dhbv.DYNAMIC_PARAMS,
-        "nn_dynamic_inputs": data.dyn_names, "nn_static_inputs": data.static_names, "n_inputs": data.n_inputs,
-        "target": "q_mm_measured (USGS-estimated days masked)", "device": a.device, "dataset": dataset_tag,
-        "landuse_shuffle_permutations": data.permutations or None,
-        "landuse_scaling": ({"covariates": data.scaling_names, "reference": data.stats.get("landuse_reference_period"),
-                             "beta_init": 0.0} if data.n_scaling_covariates else None),
-        "torch": torch.__version__}, indent=1))
+    (out / "config.json").write_text(json.dumps(make_config(cfg, a.model, a.protocol, a.device, staids, periods,
+                                                            data, dataset_tag), indent=1))
 
     model, log = train(data, cfg, out, a.device, periods)
     sim = simulate(model, data, cfg, a.device, periods)
