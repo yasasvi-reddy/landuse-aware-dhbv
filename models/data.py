@@ -19,7 +19,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "preprocessing"))
 from blocks import load_blocks  # noqa: E402
-from definitions import LANDUSE_TIMING_LAG, MODEL_BLOCKS, NLCD_FIRST_YEAR, TEST, TRAIN, WARMUP  # noqa: E402
+from definitions import FIT, LANDUSE_TIMING_LAG, MODEL_BLOCKS, NLCD_FIRST_YEAR, TEST, TRAIN, VAL, WARMUP  # noqa: E402
 
 PHYS_VARS = ("prcp", "tmean", "pet")
 # NN dynamic inputs per block. Weather follows dPLHBV (P, T, PET); land-use blocks are added for Models B and C.
@@ -41,6 +41,13 @@ SHUFFLE_SEED_BASE = 20261115  # permutation seed = base + catchment index in the
 # the NLCD layer that feeds the land-use block that day, max(c - LANDUSE_TIMING_LAG, NLCD_FIRST_YEAR). It is z-scored
 # with training-period statistics like any other dynamic input.
 TIME_RAMP = {"Bt": "B"}
+# Model S (docs/phase4/preregistration/item9_structured_fc_k0_scaling.md): Model A's LSTM inputs, plus land-use
+# covariates that do NOT enter the LSTM. They are appended as the last columns of xc_nn and only shift the FC and K0
+# outputs (models/dhbv.py LandUseScaledLstm). Covariates are raw fractions minus each catchment's mean over the
+# reference period (the fit period, training data only). "Ss" is the shuffled control (same permutation seeds as Bs).
+SCALED = {"S": False, "Ss": True}          # model -> shuffled?
+SCALING_VARS = ("pct_urban", "pct_developed_open")
+LANDUSE_REFERENCE_PERIOD = FIT
 
 
 # Frozen dataset in force. dataset-v1 (docs/phase3/DATA_FREEZE.md; files kept in data/processed_v1/) had no land-use
@@ -83,20 +90,22 @@ def _transform(name, x):
 
 
 class CatchmentData:
-    def __init__(self, staids, model, stats=None):
+    def __init__(self, staids, model, stats=None, train_period=TRAIN):
         self.staids = list(staids)
         self.model = model
-        blocks = MODEL_BLOCKS[SHUFFLED.get(model, TIME_RAMP.get(model, model))]
-        loaded = {s: load_blocks(s, blocks + ("target",)) for s in self.staids}
+        blocks = MODEL_BLOCKS["A" if model in SCALED else SHUFFLED.get(model, TIME_RAMP.get(model, model))]
+        extra = ("landuse",) if model in SCALED else ()
+        loaded = {s: load_blocks(s, blocks + extra + ("target",)) for s in self.staids}
         self.permutations = {}
-        if model in SHUFFLED:
+        self.n_scaling_covariates = 0
+        if model in SHUFFLED or SCALED.get(model, False):
             main = main_comparison_staids()
             for s in self.staids:
                 seed = SHUFFLE_SEED_BASE + main.index(s)
                 loaded[s]["landuse"], order = _shuffle_years(loaded[s]["landuse"], seed)
                 self.permutations[s] = {"seed": seed, "source_year_for_1980_onward": order}
         self.dates = loaded[self.staids[0]]["weather"].index
-        train = (self.dates >= TRAIN[0]) & (self.dates <= TRAIN[1])
+        train = (self.dates >= train_period[0]) & (self.dates <= train_period[1])
 
         self.x_phy = np.stack([loaded[s]["weather"][list(PHYS_VARS)].to_numpy() for s in self.staids], axis=1)
         self.y = np.stack([loaded[s]["target"]["q_mm_measured"].to_numpy() for s in self.staids], axis=1)
@@ -123,7 +132,7 @@ class CatchmentData:
             stats = {"dynamic": {n: [float(np.nanmean(dtr[..., i])), float(np.nanstd(dtr[..., i]))]
                                  for i, n in enumerate(dyn_names)},
                      "static": {n: [float(static[n].mean()), float(static[n].std(ddof=0))] for n in static.columns},
-                     "train_staids": self.staids, "train_period": list(TRAIN)}
+                     "train_staids": self.staids, "train_period": list(train_period)}
         self.stats = stats
 
         def z(x, mu_sd):
@@ -134,8 +143,25 @@ class CatchmentData:
         st_n = np.stack([z(static[n].to_numpy(), stats["static"][n]) for n in self.static_names], axis=-1)
         st_n = np.broadcast_to(st_n[None], (len(self.dates),) + st_n.shape)
         self.xc_nn = np.nan_to_num(np.concatenate([dyn_n, st_n], axis=-1)).astype(np.float32)
+        if model in SCALED:
+            self._append_scaling_covariates(loaded)
         self.x_phy = self.x_phy.astype(np.float32)
         self.y = self.y.astype(np.float32)
+
+    def _append_scaling_covariates(self, loaded):
+        """Model S: append (fraction - reference) for SCALING_VARS as the last columns of xc_nn (not normalized)."""
+        ref_mask = (self.dates >= LANDUSE_REFERENCE_PERIOD[0]) & (self.dates <= LANDUSE_REFERENCE_PERIOD[1])
+        if "landuse_reference" not in self.stats:
+            self.stats["landuse_reference"] = {
+                s: {v: float(loaded[s]["landuse"][v].to_numpy()[ref_mask].mean() / 100) for v in SCALING_VARS}
+                for s in self.staids}
+            self.stats["landuse_reference_period"] = list(LANDUSE_REFERENCE_PERIOD)
+        ref = self.stats["landuse_reference"]
+        cov = np.stack([np.stack([loaded[s]["landuse"][v].to_numpy() / 100 - ref[s][v] for s in self.staids], axis=1)
+                        for v in SCALING_VARS], axis=-1).astype(np.float32)          # [T, B, 2]
+        self.scaling_names = [f"{v}_minus_reference" for v in SCALING_VARS]
+        self.n_scaling_covariates = cov.shape[-1]
+        self.xc_nn = np.concatenate([self.xc_nn, cov], axis=-1)
 
     def idx(self, date):
         return int(self.dates.get_loc(pd.Timestamp(date)))
@@ -149,3 +175,5 @@ class CatchmentData:
 
 
 PERIODS = {"warmup": WARMUP, "train": TRAIN, "test": TEST}
+# Validation protocol (docs/phase4/followup_plan.md): "train" is the fit period; "val" the validation period.
+PERIODS_VALIDATION = {"warmup": WARMUP, "train": FIT, "val": VAL}

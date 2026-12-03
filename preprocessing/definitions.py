@@ -33,6 +33,10 @@ GRIDMET_VAR = "daily_mean_reference_evapotranspiration_grass"
 WARMUP = ("1980-01-01", "1985-09-30")
 TRAIN = ("1985-10-01", "2004-09-30")   # WY1986-2004
 TEST = ("2004-10-01", "2023-09-30")    # WY2005-2023
+# Validation protocol for variant selection (docs/phase4/followup_plan.md): fit WY1986-1998, validate WY1999-2004.
+# The test period is never used under this protocol.
+FIT = ("1985-10-01", "1998-09-30")     # WY1986-1998
+VAL = ("1998-10-01", "2004-09-30")     # WY1999-2004
 
 # Section 6: discharge conversion
 CFS_TO_M3S = 0.0283168

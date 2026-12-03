@@ -34,10 +34,22 @@
   - At β = 0, S is exactly A.
   - Bounds are respected by construction.
 - **Unchanged:** all other HBV parameters stay as in A (static, from the last LSTM step).
-- **Implementation (to be written after approval):** a thin wrapper that adds the shift to the LSTM output channels
-  of FC and K0 before hydrodl2's sigmoid.
-  - **Acceptance test before any real run:** with the β frozen at 0, S must reproduce A bit for bit (same seed, same
-    data). Frozen β add no randomness and no optimizer interaction.
+- **Implementation (written 2026-12-03, reviewed by the equivalence test; not yet used for any training):**
+  - `models/dhbv.py` `LandUseScaledLstm`: Model A's `LstmModel` sees only A's 28 input columns. β (2 × 2, rows
+    FC and K0, columns urban and developed open) shifts the raw outputs of the 16 FC channels and the 16 K0 channels
+    before hydrodl2's sigmoid.
+  - `models/data.py` `SCALED`: models `S` and `Ss` append the 2 covariates (fraction − fit-period mean) as the last
+    input columns. `experiments/train.py`: `--model S|Ss`, `--protocol validation` (fit WY1986-1998, evaluate
+    WY1999-2004; the test period is never simulated), and the learned β saved to `beta.json`.
+  - **Acceptance test:** `tests/test_model_s_equivalence.py` **passed** (2026-12-03; 20.8 s, peak memory 1.46 GB).
+    - With β frozen at 0 and Model A's trained weights, S gives bit-identical FC, K0 and streamflow for every
+      training water year.
+    - The same seed gives identical initialization.
+    - One minibatch with dropout gives an identical loss and identical gradients for all 8 LSTM weight tensors.
+    - β ≠ 0 changes only FC and K0.
+    - S-shuffled permutes S's yearly covariate values with the B-shuffled seeds.
+    - **Consequence:** training S with β frozen at 0 would follow Model A step for step. That isn't run, because it
+      would be training.
 
 ## Control: S-shuffled
 
@@ -106,4 +118,4 @@
   **about 7.5 h**.
 - **Final stage, only if selected:** 10 S runs plus 5 extra A runs on the full training period, about 23 min elapsed
   each: **about 6 h**.
-- **Code:** the wrapper, the β = 0 acceptance test and the controls, reviewed before any run.
+- **Code:** written and tested (see "Model S (definition)"). The diff is reviewed before any run.

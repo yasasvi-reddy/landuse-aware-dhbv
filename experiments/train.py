@@ -1,4 +1,4 @@
-"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, Bt = B-time control, or C) on the main-comparison catchments.
+"""Train and evaluate one δHBV model variant (A, B, Bs = B-shuffled control, Bt = B-time control, C, S = land-use-scaled FC/K0, Ss = S-shuffled) on the main-comparison catchments.
 
     python experiments/train.py --model A [--tag run1] [--epochs N] [--device cpu]
 
@@ -27,7 +27,7 @@ from dmg.models.criterion.rmse_comb_loss import RmseCombLoss
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "models"))
 import dhbv  # noqa: E402
-from data import PERIODS, CatchmentData, main_comparison_staids, verify_frozen_dataset  # noqa: E402
+from data import PERIODS, PERIODS_VALIDATION, CatchmentData, main_comparison_staids, verify_frozen_dataset  # noqa: E402
 from metrics import all_metrics  # noqa: E402
 
 
@@ -47,11 +47,11 @@ def window(data, starts, basins, cfg):
     return xp, xc, y
 
 
-def train(data, cfg, out, device):
-    model = dhbv.build(data.n_inputs, cfg, device)
+def train(data, cfg, out, device, periods=PERIODS):
+    model = dhbv.build(data.n_inputs, cfg, device, n_scaling_covariates=data.n_scaling_covariates)
     opt = torch.optim.Adadelta(model.parameters())
     loss_fn = RmseCombLoss({}, device=device, alpha=cfg["loss_alpha"])
-    t0, t1 = data.idx(PERIODS["train"][0]), data.idx(PERIODS["train"][1])
+    t0, t1 = data.idx(periods["train"][0]), data.idx(periods["train"][1])
     nb, n_train_days = len(data.staids), t1 - t0 + 1
     n_iter = int(np.ceil(np.log(0.01) / np.log(1 - cfg["batch_size"] * cfg["rho"] / nb / n_train_days)))
     log = []
@@ -80,16 +80,19 @@ def train(data, cfg, out, device):
         print(rec, flush=True)
         pd.DataFrame(log).to_csv(out / "train_log.csv", index=False)
     torch.save(model.state_dict(), out / "model.pt")
+    if hasattr(model.nn_model, "beta"):  # Model S: learned global land-use shifts (rows FC, K0; columns covariates)
+        (out / "beta.json").write_text(json.dumps({"rows": ["parFC", "parK0"], "columns": data.scaling_names,
+                                                   "beta": model.nn_model.beta.detach().cpu().tolist()}, indent=1))
     return model, pd.DataFrame(log)
 
 
-def simulate(model, data, cfg, device):
+def simulate(model, data, cfg, device, periods=PERIODS):
     """Daily simulated streamflow [T, B] (NaN outside simulated water years), one water year at a time."""
     model.eval()
     sim = np.full(data.y.shape, np.nan, dtype=np.float32)
     basins = np.arange(len(data.staids))
-    first_wy = pd.Timestamp(PERIODS["train"][0]).year + 1
-    last_wy = pd.Timestamp(PERIODS["test"][1]).year
+    first_wy = pd.Timestamp(periods["train"][0]).year + 1
+    last_wy = pd.Timestamp(periods[eval_periods(periods)[-1]][1]).year    # never beyond the last evaluated period
     w = cfg["warmup"]
     with torch.no_grad():
         for wy in range(first_wy, last_wy + 1):
@@ -102,10 +105,14 @@ def simulate(model, data, cfg, device):
     return sim
 
 
-def evaluate(data, sim):
+def eval_periods(periods):
+    return [p for p in ("train", "val", "test") if p in periods]
+
+
+def evaluate(data, sim, periods=PERIODS):
     rows = []
-    for period in ("train", "test"):
-        a, b = data.idx(PERIODS[period][0]), data.idx(PERIODS[period][1])
+    for period in eval_periods(periods):
+        a, b = data.idx(periods[period][0]), data.idx(periods[period][1])
         for j, s in enumerate(data.staids):
             rows.append({"STAID": s, "period": period, **all_metrics(sim[a:b + 1, j], data.y[a:b + 1, j]),
                          "obs_mean_mm_d": float(np.nanmean(data.y[a:b + 1, j])),
@@ -116,7 +123,11 @@ def evaluate(data, sim):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C"])
+    ap.add_argument("--model", required=True, choices=["A", "B", "Bs", "Bt", "C", "S", "Ss"])
+    ap.add_argument("--protocol", choices=["full", "validation"], default="full",
+                    help="full: train WY1986-2004, evaluate train+test; validation: fit WY1986-1998, evaluate "
+                         "fit+validation WY1999-2004 only (docs/phase4/followup_plan.md); the test period is never "
+                         "simulated")
     ap.add_argument("--tag", default="run1")
     ap.add_argument("--epochs", type=int)
     ap.add_argument("--device", default="cpu")
@@ -133,20 +144,23 @@ def main():
 
     dataset_tag = verify_frozen_dataset()
     staids = main_comparison_staids()
-    data = CatchmentData(staids, a.model)
+    periods = PERIODS_VALIDATION if a.protocol == "validation" else PERIODS
+    data = CatchmentData(staids, a.model, train_period=periods["train"])
     data.save_stats(out / "norm_stats.json")
     (out / "config.json").write_text(json.dumps({
-        **cfg, "model": a.model, "staids": staids, "periods": PERIODS, "dynamic_params": dhbv.DYNAMIC_PARAMS,
+        **cfg, "model": a.model, "staids": staids, "periods": periods, "protocol": a.protocol, "dynamic_params": dhbv.DYNAMIC_PARAMS,
         "nn_dynamic_inputs": data.dyn_names, "nn_static_inputs": data.static_names, "n_inputs": data.n_inputs,
         "target": "q_mm_measured (USGS-estimated days masked)", "device": a.device, "dataset": dataset_tag,
         "landuse_shuffle_permutations": data.permutations or None,
+        "landuse_scaling": ({"covariates": data.scaling_names, "reference": data.stats.get("landuse_reference_period"),
+                             "beta_init": 0.0} if data.n_scaling_covariates else None),
         "torch": torch.__version__}, indent=1))
 
-    model, log = train(data, cfg, out, a.device)
-    sim = simulate(model, data, cfg, a.device)
-    pd.DataFrame(sim, index=data.dates, columns=data.staids).loc[PERIODS["train"][0]:PERIODS["test"][1]] \
+    model, log = train(data, cfg, out, a.device, periods)
+    sim = simulate(model, data, cfg, a.device, periods)
+    pd.DataFrame(sim, index=data.dates, columns=data.staids).loc[periods["train"][0]:periods[eval_periods(periods)[-1]][1]] \
         .to_csv(out / "simulated_q_mm.csv", float_format="%.4f")
-    res = evaluate(data, sim)
+    res = evaluate(data, sim, periods)
     res.to_csv(out / "metrics.csv", index=False, float_format="%.4f")
     print(res.groupby("period")[["nse", "kge", "rmse"]].median())
 

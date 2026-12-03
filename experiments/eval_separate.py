@@ -41,7 +41,7 @@ def main():
             run = ROOT / "experiments" / "runs" / f"{prefix.get(m, f'model_{m}_seed')}{s}"
             cfg = json.loads((run / "config.json").read_text())
             data = CatchmentData(list(SEPARATE), m, stats=json.loads((run / "norm_stats.json").read_text()))
-            model = dhbv.build(data.n_inputs, cfg)
+            model = dhbv.build(data.n_inputs, cfg, n_scaling_covariates=data.n_scaling_covariates)
             model.load_state_dict(torch.load(run / "model.pt", map_location="cpu"))
             rows.append(evaluate(data, simulate(model, data, cfg, "cpu")).assign(model=m, seed=s))
     d = pd.concat(rows)

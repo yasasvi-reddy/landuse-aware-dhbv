@@ -29,7 +29,7 @@ BOUND_FRAC = 0.02           # parameter within 2% of its range edge for >50% of 
 
 
 def parameter_check(run, cfg, data):
-    model = dhbv.build(data.n_inputs, cfg)
+    model = dhbv.build(data.n_inputs, cfg, n_scaling_covariates=data.n_scaling_covariates)
     model.load_state_dict(torch.load(run / "model.pt", map_location="cpu"))
     model.eval()
     a, b = data.idx(PERIODS["train"][0]), data.idx(PERIODS["test"][1])
