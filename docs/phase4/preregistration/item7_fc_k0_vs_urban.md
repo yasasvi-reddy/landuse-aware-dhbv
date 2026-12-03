@@ -22,7 +22,12 @@
   and K0 mean and time-SD over WY1986-2023, including the test period, plus a bound-pinning flag.
   - These were generated but never related to urban fraction.
   - They are not used here.
-- **No FC or K0 trajectory has been plotted or correlated with land use.**
+- **The exploratory, in-sample pre-step (2026-12-03, `docs/phase4/exploratory/`) has plotted and correlated FC and
+  K0 with urban fraction** for the existing v2 models over WY1986-2004. Those results were seen before this test
+  was approved:
+  - B lowers FC and raises K0 with urban fraction in 18/18 catchments;
+  - B-time raises K0 just as strongly;
+  - the cross-catchment relations are in the hypothesized direction but not significant.
 
 ## Data and runs (protocol of `docs/phase4/followup_plan.md`)
 
