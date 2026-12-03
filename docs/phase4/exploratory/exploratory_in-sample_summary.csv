@@ -1,0 +1,9 @@
+model,param,median_within_catchment_spearman,n_catchments_positive_slope,median_slope_per_10pp,median_seeds_agreeing_on_sign,cross_catchment_spearman_delta_param_vs_delta_urban,cross_catchment_p_two_sided
+A,parFC,0.1035,12,2.1774,5.0000,-0.0134,0.9579
+A,parK0,0.0053,11,0.0000,4.0000,-0.0795,0.7540
+B,parFC,-0.7377,0,-20.9707,5.0000,-0.3416,0.1653
+B,parK0,0.9833,18,0.0055,5.0000,0.3829,0.1168
+Bs,parFC,0.0096,10,1.5159,4.5000,-0.2074,0.4089
+Bs,parK0,0.0447,10,0.0000,4.0000,-0.0836,0.7416
+Bt,parFC,0.7009,12,23.0535,4.0000,-0.2528,0.3114
+Bt,parK0,0.9982,18,0.0237,5.0000,-0.2405,0.3365
