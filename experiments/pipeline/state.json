@@ -20,6 +20,13 @@
    "start": "2026-12-04T01:16:24-05:00",
    "end": "2026-12-04T03:29:29-05:00",
    "final": true
+  },
+  "d_S_final": {
+   "status": "skipped: S Not selected (prereg-item9-v1: no test-period evaluation of S)",
+   "description": "only if S is Selected: 10 S + 5 A full-period runs; test period evaluated once (prereg-item9-v1)",
+   "start": "2026-12-04T03:29:44-05:00",
+   "end": "2026-12-04T03:29:44-05:00",
+   "final": true
   }
  },
  "cutoff": "2026-12-04T21:43:00-05:00",
@@ -106,6 +113,6 @@
   "e_C_controls_final",
   "f_final_report"
  ],
- "current": "c_C_stage1",
- "heartbeat": "2026-12-04T03:29:29-05:00"
+ "current": "d_S_final",
+ "heartbeat": "2026-12-04T03:29:44-05:00"
 }
