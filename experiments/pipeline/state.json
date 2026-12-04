@@ -27,6 +27,13 @@
    "start": "2026-12-04T03:29:44-05:00",
    "end": "2026-12-04T03:29:44-05:00",
    "final": true
+  },
+  "e_C_controls_final": {
+   "status": "skipped: C does not beat A (prereg-itemC-v1: Not selected; no controls, no test period)",
+   "description": "only if C beats A: control tests, C-shuffled + C-time, stage 2; final stage if selected (prereg-itemC-v1)",
+   "start": "2026-12-04T03:29:45-05:00",
+   "end": "2026-12-04T03:29:45-05:00",
+   "final": true
   }
  },
  "cutoff": "2026-12-04T21:43:00-05:00",
@@ -113,6 +120,6 @@
   "e_C_controls_final",
   "f_final_report"
  ],
- "current": "d_S_final",
- "heartbeat": "2026-12-04T03:29:44-05:00"
+ "current": "e_C_controls_final",
+ "heartbeat": "2026-12-04T03:29:45-05:00"
 }
