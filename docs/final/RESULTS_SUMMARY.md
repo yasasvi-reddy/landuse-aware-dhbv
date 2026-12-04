@@ -11,10 +11,10 @@ How to read: every comparison is an effect size (difference in NSE, higher is be
 - S vs S-shuffled: Δ median NSE +0.005, median paired difference -0.001 (95% CI -0.001 to +0.002), Wilcoxon p = 0.899, better in 7/18 catchments: does not pass criteria (a)-(c).
 - S vs S-time (reporting control): Δ median NSE +0.004, median paired difference -0.000 (95% CI -0.001 to +0.002), Wilcoxon p = 1.000, better in 8/18 catchments: does not pass criteria (a)-(c). Attribution: S-time matches S: any gain of S is attributed to a time trend, not to land use.
 - Learned β in S (10 fit-period seeds; mean, range, seeds > 0):
-  - parFC × pct_developed_open_minus_reference: mean -0.103 (range -0.112 to -0.089), positive in 0.0/10
-  - parFC × pct_urban_minus_reference: mean -0.467 (range -0.495 to -0.431), positive in 0.0/10
-  - parK0 × pct_developed_open_minus_reference: mean +0.009 (range +0.009 to +0.010), positive in 10.0/10
-  - parK0 × pct_urban_minus_reference: mean +0.025 (range +0.020 to +0.029), positive in 10.0/10
+  - parFC × pct_developed_open_minus_reference: mean -0.103 (range -0.112 to -0.089), positive in 0/10
+  - parFC × pct_urban_minus_reference: mean -0.467 (range -0.495 to -0.431), positive in 0/10
+  - parK0 × pct_developed_open_minus_reference: mean +0.009 (range +0.009 to +0.010), positive in 10/10
+  - parK0 × pct_urban_minus_reference: mean +0.025 (range +0.020 to +0.029), positive in 10/10
 
 **Item 7, do B's FC and K0 respond to urban fraction beyond time or shuffled land use?** Outcome: **Not land-use specific** (Partial is a union over FC and K0; nominal false-positive rate up to about 0.10 where relevant).
 - FC slope, B minus B-shuffled: median -1.882, 95% CI -2.031 to -1.587, one-sided p = 0.000: passes.
@@ -32,10 +32,11 @@ Pipeline stages finished:
 - c_C_stage1: done
 - d_S_final: skipped: S Not selected (prereg-item9-v1: no test-period evaluation of S)
 - e_C_controls_final: skipped: C does not beat A (prereg-itemC-v1: Not selected; no controls, no test period)
+- f_final_report: done
 
 ## Not completed
 
-- f_final_report: running
+- nothing: every pipeline stage reached a final status.
 - Not part of this pipeline (still open): item 8 graph test; item 11 dataset-v3 (effluent screen done, needs attribution review); item 12 status-quo baseline; Model D (not specified).
 
 ## Exploratory (not confirmatory, listed so it is not mistaken for a result)

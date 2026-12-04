@@ -101,6 +101,8 @@ def build(out):
     stages = state.get("stages", {})
     for name in state.get("stage_order", []):
         st = stages.get(name, {}).get("status", "not started")
+        if name == "f_final_report" and st == "running":     # this report is that stage: it is being written now
+            st = "done (this report)"
         (notdone if st.startswith("not completed") or st in ("not started", "running") else done).append((name, st))
 
     L = ["# Results summary (pre-registered work run by the unattended pipeline)", "",
@@ -123,7 +125,7 @@ def build(out):
                                                                       lambda x: int((x > 0).sum())])
                 L += ["- Learned β in S (10 fit-period seeds; mean, range, seeds > 0):"] + [
                     f"  - {p} × {c}: mean {r['mean']:+.3f} (range {r['min']:+.3f} to {r['max']:+.3f}), "
-                    f"positive in {r['<lambda_0>']}/10" for (p, c), r in g.iterrows()]
+                    f"positive in {int(r['<lambda_0>'])}/10" for (p, c), r in g.iterrows()]
         L.append("")
     if f9:
         L += [f"**Item 9 final stage (test period, evaluated once).** S vs A: {fmt(f9['comparisons']['candidate_vs_A'])}.",
