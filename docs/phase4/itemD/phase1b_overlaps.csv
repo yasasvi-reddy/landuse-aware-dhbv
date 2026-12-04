@@ -1,0 +1,9 @@
+smaller,larger,intersection_km2,share_of_smaller,relation,is_traced_edge_path
+03361850,03362500,200.29,0.9902,nested,True
+03362000,03362500,255.77,0.993,nested,True
+05527800,05528000,318.43,1.0,nested,True
+05527800,05529000,318.43,1.0,nested,True
+05528000,05529000,606.53,1.0,nested,True
+05528500,05529000,50.45,0.999,nested,True
+05536255,05539000,0.06,0.001,partial overlap,False
+04087220,04087240,130.86,1.0,nested,True

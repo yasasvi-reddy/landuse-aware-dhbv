@@ -1,0 +1,64 @@
+{
+ "current_18": {
+  "n_nodes": 18,
+  "n_direct_edges": 6,
+  "n_receivers": 4,
+  "n_connected": 9,
+  "n_clusters": 3,
+  "chains_3plus": [
+   [
+    "05527800",
+    "05528000",
+    "05529000"
+   ]
+  ],
+  "new_gauges_in_edges": [],
+  "new_gauges_in_edges_with_hr_trace": []
+ },
+ "18_plus_83_new": {
+  "n_nodes": 101,
+  "n_direct_edges": 10,
+  "n_receivers": 8,
+  "n_connected": 17,
+  "n_clusters": 7,
+  "chains_3plus": [
+   [
+    "05527800",
+    "05528000",
+    "05529000"
+   ]
+  ],
+  "new_gauges_in_edges": [
+   "01103500",
+   "01104200",
+   "01390500",
+   "01391500",
+   "02306774",
+   "02307000",
+   "03118000",
+   "03118500"
+  ],
+  "new_gauges_in_edges_with_hr_trace": []
+ },
+ "18_plus_core_effluent_ok": {
+  "n_nodes": 67,
+  "n_direct_edges": 8,
+  "n_receivers": 6,
+  "n_connected": 13,
+  "n_clusters": 5,
+  "chains_3plus": [
+   [
+    "05527800",
+    "05528000",
+    "05529000"
+   ]
+  ],
+  "new_gauges_in_edges": [
+   "01103500",
+   "01104200",
+   "02306774",
+   "02307000"
+  ],
+  "new_gauges_in_edges_with_hr_trace": []
+ }
+}

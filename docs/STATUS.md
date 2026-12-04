@@ -1,6 +1,14 @@
 # Project status: single source of truth
 
-> **Unattended pipeline running since 2026-12-03 15:44 EST.** See `docs/HANDOFF.md`.
+> **The unattended pipeline finished 2026-12-04 03:29** (all stages final; `docs/final/RESULTS_SUMMARY.md`):
+> - S: not selected;
+> - item 7: not land-use specific;
+> - C: not selected;
+> - no test-period stage ran.
+>
+> **Stage D1 (2026-12-04):** Model D is untestable on the current 18 (`docs/phase4/itemD/PHASE1B.md`).
+>
+> *Earlier note:* **Unattended pipeline running since 2026-12-03 15:44 EST.** See `docs/HANDOFF.md`.
 > - Check: `scripts/status.sh`. Resume: `scripts/restart.sh`.
 > - **Hard stop: no training run is launched at or after 2026-12-04T21:43:00-05:00.**
 > - Stages: a item 9 selection → b item 7 → c C stage 1 → (d S final stage if selected) → (e C controls and final
@@ -24,7 +32,7 @@ As of 2026-12-02, from the status audit (read-only; branch `docs-sync`). Every e
 | 7 | Diagnose why B does not beat A | **pre-registered, not run** | confirmatory test locked: `docs/phase4/preregistration/item7_fc_k0_vs_urban.md`, tag `prereg-item7-v1` (`dfe729b`), analysis code `experiments/prereg_item7_analysis.py`. Exploratory only so far: `experiments/diagnose_v2.py`, `README_v2.md` §9, in-sample pre-step `docs/phase4/exploratory/` |
 | 8 | Graph test: real edges vs no-edge control | **not started** | edges exist as data only (`docs/phase1/cluster_metrics.csv`) |
 | 9 | Structured FC/K0 scaling by land use + shuffled control | **pre-registered, code tested, not trained** | `docs/phase4/preregistration/item9_structured_fc_k0_scaling.md`, tag `prereg-item9-v1` (`dfe729b`); Model S / S-shuffled / S-time in `models/dhbv.py`, `models/data.py`, `experiments/train.py`; analysis `experiments/prereg_item9_analysis.py`; tests `tests/test_model_s_equivalence.py`, `tests/test_default_path_unchanged.py`, `tests/test_prereg_analysis.py` (all passed) |
-| 10 | Models C, D, D-no-edges | **C pre-registered (tag `prereg-itemC-v1`), not run; D not specified** | C: `/landuse_lag` in `dataset-v2`, `definitions.MODEL_BLOCKS["C"]`, `experiments/train.py --model C`. D: "to be specified" in `docs/phase4/analysis_plan.md` |
+| 10 | Models C, D, D-no-edges | **C: not selected (pipeline, 2026-12-04). D: untestable on the current 18 (stage D1)** | C: `docs/final/RESULTS_SUMMARY.md`, `docs/phase4/itemC/`. D: `docs/phase4/itemD/PHASE1B.md`. There are 6 edges but only 4 receivers; under the pre-registered rule a Wilcoxon test on n = 4 cannot reach p < 0.05; no D draft was written |
 | 11 | Larger, more varied catchment pool | **scoped only** | `docs/phase1/item11_scoping.md` (83 new candidates, 55 in the core set; no downloads) |
 | 12 | Status-quo land-use baseline | **not started** | no evidence found |
 
@@ -173,3 +181,7 @@ assets with restore verified (`docs/DATA_BACKUP.md`).
    - A standalone `caffeinate -dims -w <pipeline pid>` now covers the running pipeline.
    - New launches (`run_pipeline.sh`, `run_queue.py`) use `-dims`.
    - Keep the Mac on AC power with the lid open: `-s` holds only on AC power, and a closed lid can still force sleep.
+7. **2026-12-04, stage D1 (read-only):** Model D is untestable on the current 18.
+   - There are 6 edges and 1 three-level chain (Des Plaines), but only 4 receiving catchments.
+   - No D draft was written. Adding the 83 item-11 candidates gives at most 8 receivers and no new chain.
+   - Next is a user decision: drop D, redesign the test, or build a larger, differently screened network pool.

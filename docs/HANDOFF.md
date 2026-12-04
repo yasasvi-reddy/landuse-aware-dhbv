@@ -1,4 +1,13 @@
-# Handoff: unattended pipeline (written 2026-12-03)
+# Handoff (written 2026-12-03; updated 2026-12-04)
+
+> **Current state (2026-12-04):**
+> - **The pipeline finished 03:29** with all six stages final, and `docs/final/` has been written. Nothing is
+>   running; `scripts/status.sh` reports NOT RUNNING, finished.
+> - **Stage D1 (Model D feasibility) is done:** D is untestable on the current 18 (`docs/phase4/itemD/PHASE1B.md`).
+>   No D pre-registration exists.
+> - **The next step is a user decision on D** (drop, redesign the test, or build a larger network pool). The other
+>   open items are 8, 11 and 12.
+> - Sections 1-2 below describe the pipeline as it ran.
 
 This is for a fresh session with no memory of the project. Read this file, then `docs/STATUS.md` (the single source
 of truth for results and decisions).
