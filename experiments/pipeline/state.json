@@ -13,6 +13,13 @@
    "start": "2026-12-03T15:50:45-05:00",
    "end": "2026-12-04T01:14:27-05:00",
    "final": true
+  },
+  "c_C_stage1": {
+   "status": "done",
+   "description": "10 C runs (validation protocol); C vs A (gate) and C vs B",
+   "start": "2026-12-04T01:16:24-05:00",
+   "end": "2026-12-04T03:29:29-05:00",
+   "final": true
   }
  },
  "cutoff": "2026-12-04T21:43:00-05:00",
@@ -99,6 +106,6 @@
   "e_C_controls_final",
   "f_final_report"
  ],
- "current": "b_item7",
- "heartbeat": "2026-12-04T01:14:27-05:00"
+ "current": "c_C_stage1",
+ "heartbeat": "2026-12-04T03:29:29-05:00"
 }

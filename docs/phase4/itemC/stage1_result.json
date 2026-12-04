@@ -1,0 +1,49 @@
+{
+ "margin": 0.021,
+ "C_vs_A": {
+  "diff_of_medians": 0.014290000000000136,
+  "median_paired_diff": 0.009444999999999981,
+  "n_improved": 13,
+  "wilcoxon_p_two_sided": 0.22875213623046875,
+  "ci95_median_paired_diff": [
+   -0.0023949999999999805,
+   0.021760000000000113
+  ],
+  "ci95_diff_of_medians": [
+   -0.035640000000000005,
+   0.02793000000000001
+  ],
+  "crit1_margin": false,
+  "crit2_wilcoxon": false,
+  "crit3_ci": false,
+  "passes_1_3": false
+ },
+ "C_vs_B": {
+  "diff_of_medians": -0.005434999999999857,
+  "median_paired_diff": -0.005689999999999917,
+  "n_improved": 7,
+  "wilcoxon_p_two_sided": 0.04827880859375,
+  "ci95_median_paired_diff": [
+   -0.020325000000000037,
+   0.0017049999999999566
+  ],
+  "ci95_diff_of_medians": [
+   -0.053404999999999925,
+   0.007870000000000044
+  ],
+  "crit1_margin": false,
+  "crit2_wilcoxon": false,
+  "crit3_ci": false,
+  "passes_1_3": false
+ },
+ "C_beats_A": false,
+ "C_beats_B": false,
+ "outcome": "Not selected (no gain over A)",
+ "next": "stop: no controls, no test-period evaluation",
+ "primary_metric": {
+  "A": 0.69461,
+  "B": 0.7143349999999999,
+  "C": 0.7089000000000001
+ },
+ "reporting_note": "Every comparison is reported as an effect size with its bootstrap 95% CI; failing to pass is not evidence of no effect."
+}

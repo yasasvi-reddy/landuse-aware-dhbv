@@ -1,0 +1,73 @@
+training: 18 catchments, 4748 train days, 9 iterations/epoch, 50 epochs
+{'epoch': 1, 'loss': 1.541001319885254, 'nan_batches': 0, 'seconds': 31.8}
+{'epoch': 2, 'loss': 1.359992225964864, 'nan_batches': 0, 'seconds': 31.8}
+{'epoch': 3, 'loss': 1.265977833006117, 'nan_batches': 0, 'seconds': 31.3}
+{'epoch': 4, 'loss': 1.162545018725925, 'nan_batches': 0, 'seconds': 31.3}
+{'epoch': 5, 'loss': 1.095669362280104, 'nan_batches': 0, 'seconds': 33.4}
+{'epoch': 6, 'loss': 1.105355395211114, 'nan_batches': 0, 'seconds': 30.8}
+{'epoch': 7, 'loss': 1.0859168900383844, 'nan_batches': 0, 'seconds': 30.6}
+{'epoch': 8, 'loss': 1.033908228079478, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 9, 'loss': 1.0128828949398465, 'nan_batches': 0, 'seconds': 31.0}
+{'epoch': 10, 'loss': 1.0080011751916673, 'nan_batches': 0, 'seconds': 31.6}
+{'epoch': 11, 'loss': 1.0281315975719028, 'nan_batches': 0, 'seconds': 32.0}
+{'epoch': 12, 'loss': 0.993976526790195, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 13, 'loss': 0.9662007821930779, 'nan_batches': 0, 'seconds': 31.3}
+{'epoch': 14, 'loss': 0.9175582925478617, 'nan_batches': 0, 'seconds': 30.0}
+{'epoch': 15, 'loss': 0.9624806377622817, 'nan_batches': 0, 'seconds': 29.5}
+{'epoch': 16, 'loss': 0.9154568182097541, 'nan_batches': 0, 'seconds': 31.5}
+{'epoch': 17, 'loss': 0.936517059803009, 'nan_batches': 0, 'seconds': 32.8}
+{'epoch': 18, 'loss': 0.9124171601401435, 'nan_batches': 0, 'seconds': 30.8}
+{'epoch': 19, 'loss': 0.9374149574173821, 'nan_batches': 0, 'seconds': 31.6}
+{'epoch': 20, 'loss': 0.9302902221679688, 'nan_batches': 0, 'seconds': 32.3}
+{'epoch': 21, 'loss': 0.8732240597407023, 'nan_batches': 0, 'seconds': 31.6}
+{'epoch': 22, 'loss': 0.8942280411720276, 'nan_batches': 0, 'seconds': 30.3}
+{'epoch': 23, 'loss': 0.9175922009680006, 'nan_batches': 0, 'seconds': 30.3}
+{'epoch': 24, 'loss': 0.9728079835573832, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 25, 'loss': 0.9336966541078355, 'nan_batches': 0, 'seconds': 30.0}
+{'epoch': 26, 'loss': 0.9046463039186265, 'nan_batches': 0, 'seconds': 30.1}
+{'epoch': 27, 'loss': 0.9104979700512357, 'nan_batches': 0, 'seconds': 31.5}
+{'epoch': 28, 'loss': 0.9161440398957994, 'nan_batches': 0, 'seconds': 30.7}
+{'epoch': 29, 'loss': 0.9075837930043539, 'nan_batches': 0, 'seconds': 31.1}
+{'epoch': 30, 'loss': 0.8864142166243659, 'nan_batches': 0, 'seconds': 30.9}
+{'epoch': 31, 'loss': 0.960197197066413, 'nan_batches': 0, 'seconds': 30.1}
+{'epoch': 32, 'loss': 0.9096768697102865, 'nan_batches': 0, 'seconds': 30.6}
+{'epoch': 33, 'loss': 0.9178522957695855, 'nan_batches': 0, 'seconds': 30.8}
+{'epoch': 34, 'loss': 0.9065199891726176, 'nan_batches': 0, 'seconds': 31.1}
+{'epoch': 35, 'loss': 0.8961256212658353, 'nan_batches': 0, 'seconds': 32.0}
+{'epoch': 36, 'loss': 0.9197536044650607, 'nan_batches': 0, 'seconds': 30.7}
+{'epoch': 37, 'loss': 0.9062005745040046, 'nan_batches': 0, 'seconds': 31.7}
+{'epoch': 38, 'loss': 0.92779098616706, 'nan_batches': 0, 'seconds': 32.1}
+{'epoch': 39, 'loss': 0.9408411648538377, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 40, 'loss': 0.9360911978615655, 'nan_batches': 0, 'seconds': 32.9}
+{'epoch': 41, 'loss': 0.8641071716944376, 'nan_batches': 0, 'seconds': 30.0}
+{'epoch': 42, 'loss': 0.8813028004434373, 'nan_batches': 0, 'seconds': 32.0}
+{'epoch': 43, 'loss': 0.9341770609219869, 'nan_batches': 0, 'seconds': 30.1}
+{'epoch': 44, 'loss': 0.8959851728545295, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 45, 'loss': 0.9426605767673917, 'nan_batches': 0, 'seconds': 30.0}
+{'epoch': 46, 'loss': 0.9048669271998935, 'nan_batches': 0, 'seconds': 30.8}
+{'epoch': 47, 'loss': 0.9111783703168234, 'nan_batches': 0, 'seconds': 29.8}
+{'epoch': 48, 'loss': 0.9410983191596137, 'nan_batches': 0, 'seconds': 30.5}
+{'epoch': 49, 'loss': 0.8902870284186469, 'nan_batches': 0, 'seconds': 30.1}
+{'epoch': 50, 'loss': 0.9214496745003594, 'nan_batches': 0, 'seconds': 30.5}
+             nse      kge      rmse
+period                             
+train   0.741115  0.79807  0.855908
+val     0.701324  0.75583  0.898650
+     1564.22 real      1787.66 user       550.05 sys
+          1691467776  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            65590954  page reclaims
+                2770  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 675  voluntary context switches
+            38427664  involuntary context switches
+       9575233013497  instructions retired
+       6239907690626  cycles elapsed
+          1577999936  peak memory footprint
