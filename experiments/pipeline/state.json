@@ -46,7 +46,7 @@
  "cutoff": "2026-12-04T21:43:00-05:00",
  "pid": 42540,
  "last_start": "2026-12-03T15:44:19-05:00",
- "finished": null,
+ "finished": "2026-12-04T03:29:48-05:00",
  "planned_runs": [
   "model_S_fit_seed111111",
   "model_S_fit_seed222222",
@@ -127,6 +127,6 @@
   "e_C_controls_final",
   "f_final_report"
  ],
- "current": "f_final_report",
- "heartbeat": "2026-12-04T03:29:47-05:00"
+ "current": null,
+ "heartbeat": "2026-12-04T03:29:48-05:00"
 }
