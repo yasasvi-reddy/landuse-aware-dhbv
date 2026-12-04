@@ -6,6 +6,13 @@
    "start": "2026-12-03T15:44:19-05:00",
    "end": "2026-12-03T15:50:21-05:00",
    "final": true
+  },
+  "b_item7": {
+   "status": "done",
+   "description": "finish B, B-shuffled, B-time; item 7 analysis",
+   "start": "2026-12-03T15:50:45-05:00",
+   "end": "2026-12-04T01:14:27-05:00",
+   "final": true
   }
  },
  "cutoff": "2026-12-04T21:43:00-05:00",
@@ -87,8 +94,11 @@
  "stage_order": [
   "a_item9_selection",
   "b_item7",
-  "c_C_stage1"
+  "c_C_stage1",
+  "d_S_final",
+  "e_C_controls_final",
+  "f_final_report"
  ],
- "current": "a_item9_selection",
- "heartbeat": "2026-12-03T15:50:21-05:00"
+ "current": "b_item7",
+ "heartbeat": "2026-12-04T01:14:27-05:00"
 }
