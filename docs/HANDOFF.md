@@ -1,12 +1,19 @@
 # Handoff (written 2026-12-03; updated 2026-12-04)
 
-> **Current state (2026-12-04):**
-> - **The pipeline finished 03:29** with all six stages final, and `docs/final/` has been written. Nothing is
->   running; `scripts/status.sh` reports NOT RUNNING, finished.
-> - **Stage D1 (Model D feasibility) is done:** D is untestable on the current 18 (`docs/phase4/itemD/PHASE1B.md`).
->   No D pre-registration exists.
-> - **The next step is a user decision on D** (drop, redesign the test, or build a larger network pool). The other
->   open items are 8, 11 and 12.
+> **Current state (2026-12-04, final for now): nothing is running and nothing new is planned.**
+> - **The pipeline finished 03:29** with all six stages final; `docs/final/RESULTS_SUMMARY.md` has the results.
+>   - S: not selected.
+>   - Item 7: not land-use specific.
+>   - C: not selected.
+>   - No test-period stage ran.
+> - **Model D is closed as untestable on the current 18 catchments** (user decision; `docs/phase4/itemD/PHASE1B.md`).
+>   There are 6 directed edges, but only 4 receiving catchments and one three-level chain (Des Plaines). With n = 4
+>   the minimum possible two-sided Wilcoxon p is 0.125, so the pre-registered rule cannot pass. No D
+>   pre-registration exists.
+> - **Not started:** item 8 (graph test), item 11 (larger pool; on hold, with scoping and an unreviewed effluent
+>   screen in `docs/phase1/`), item 12 (status-quo baseline).
+> - **Proposed future work (not planned):** a connected-network catchment pool, screened differently, on which a
+>   message-passing model could be tested.
 > - Sections 1-2 below describe the pipeline as it ran.
 
 This is for a fresh session with no memory of the project. Read this file, then `docs/STATUS.md` (the single source

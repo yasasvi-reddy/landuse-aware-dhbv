@@ -6,7 +6,13 @@
 > - C: not selected;
 > - no test-period stage ran.
 >
-> **Stage D1 (2026-12-04):** Model D is untestable on the current 18 (`docs/phase4/itemD/PHASE1B.md`).
+> **Model D is closed as untestable on the current 18** (user decision 2026-12-04;
+> `docs/phase4/itemD/PHASE1B.md`):
+> - 6 edges, 4 receivers, one three-level chain;
+> - the minimum possible Wilcoxon p is 0.125.
+>
+> **Not started:** items 8, 11 (on hold) and 12. **Proposed future work:** a connected-network catchment pool. **No
+> work is running or planned.**
 >
 > *Earlier note:* **Unattended pipeline running since 2026-12-03 15:44 EST.** See `docs/HANDOFF.md`.
 > - Check: `scripts/status.sh`. Resume: `scripts/restart.sh`.
@@ -30,10 +36,10 @@ As of 2026-12-02, from the status audit (read-only; branch `docs-sync`). Every e
 | 5 | Model B (annual land use, NLCD(*c* − 1)), 5 seeds | **done** | `experiments/runs/model_B_v2_seed*` (`2374010`); `docs/phase4/README_v2.md` |
 | 6 | Controls B-shuffled and B-time, 5 seeds | **done** | `model_Bs_v2_seed*`, `model_Bt_v2_seed*` (`2374010`); B-time seed 333333 flagged (`README_v2.md` §5) |
 | 7 | Diagnose why B does not beat A | **pre-registered, not run** | confirmatory test locked: `docs/phase4/preregistration/item7_fc_k0_vs_urban.md`, tag `prereg-item7-v1` (`dfe729b`), analysis code `experiments/prereg_item7_analysis.py`. Exploratory only so far: `experiments/diagnose_v2.py`, `README_v2.md` §9, in-sample pre-step `docs/phase4/exploratory/` |
-| 8 | Graph test: real edges vs no-edge control | **not started** | edges exist as data only (`docs/phase1/cluster_metrics.csv`) |
+| 8 | Graph test: real edges vs no-edge control | **not started** | edges exist as data only (`docs/phase1/cluster_metrics.csv`, `docs/phase4/itemD/phase1b_trace.csv`) |
 | 9 | Structured FC/K0 scaling by land use + shuffled control | **pre-registered, code tested, not trained** | `docs/phase4/preregistration/item9_structured_fc_k0_scaling.md`, tag `prereg-item9-v1` (`dfe729b`); Model S / S-shuffled / S-time in `models/dhbv.py`, `models/data.py`, `experiments/train.py`; analysis `experiments/prereg_item9_analysis.py`; tests `tests/test_model_s_equivalence.py`, `tests/test_default_path_unchanged.py`, `tests/test_prereg_analysis.py` (all passed) |
-| 10 | Models C, D, D-no-edges | **C: not selected (pipeline, 2026-12-04). D: untestable on the current 18 (stage D1)** | C: `docs/final/RESULTS_SUMMARY.md`, `docs/phase4/itemC/`. D: `docs/phase4/itemD/PHASE1B.md`. There are 6 edges but only 4 receivers; under the pre-registered rule a Wilcoxon test on n = 4 cannot reach p < 0.05; no D draft was written |
-| 11 | Larger, more varied catchment pool | **scoped only** | `docs/phase1/item11_scoping.md` (83 new candidates, 55 in the core set; no downloads) |
+| 10 | Models C, D, D-no-edges | **C: not selected. D: closed as untestable on the current 18 (user decision 2026-12-04)** | C: `docs/final/RESULTS_SUMMARY.md`. D: `docs/phase4/itemD/PHASE1B.md`. There are 6 edges and one three-level chain (Des Plaines), but only 4 receivers; with n = 4 the minimum possible two-sided Wilcoxon p is 0.125, so the pre-registered rule cannot pass. No D pre-registration, no D runs |
+| 11 | Larger, more varied catchment pool | **not started, on hold (user decision 2026-12-04)** | scoping only: `docs/phase1/item11_scoping.md`; automatic effluent screen, unreviewed: `docs/phase1/item11_effluent_screen.csv` |
 | 12 | Status-quo land-use baseline | **not started** | no evidence found |
 
 ## Screening funnel (summary; full version in `docs/phase1/screening_funnel_full.md`)
@@ -185,3 +191,9 @@ assets with restore verified (`docs/DATA_BACKUP.md`).
    - There are 6 edges and 1 three-level chain (Des Plaines), but only 4 receiving catchments.
    - No D draft was written. Adding the 83 item-11 candidates gives at most 8 receivers and no new chain.
    - Next is a user decision: drop D, redesign the test, or build a larger, differently screened network pool.
+8. **2026-12-04, user decisions:**
+   - Model D is closed as untestable on the current 18 catchments (6 edges, 4 receivers, one three-level chain,
+     minimum possible Wilcoxon p = 0.125). No new pre-registration and no downloads.
+   - Item 11 is on hold. Items 8 and 12 are not started. Nothing new is started.
+   - **Proposed future work, not planned:** a connected-network catchment pool, screened differently (for example
+     relaxed area and dam filters), so that a message-passing model could be tested on enough receiving catchments.
