@@ -34,6 +34,13 @@
    "start": "2026-12-04T03:29:45-05:00",
    "end": "2026-12-04T03:29:45-05:00",
    "final": true
+  },
+  "f_final_report": {
+   "status": "done",
+   "description": "docs/final/: results tables, beta values, RESULTS_SUMMARY.md",
+   "start": "2026-12-04T03:29:47-05:00",
+   "end": "2026-12-04T03:29:47-05:00",
+   "final": true
   }
  },
  "cutoff": "2026-12-04T21:43:00-05:00",
@@ -120,6 +127,6 @@
   "e_C_controls_final",
   "f_final_report"
  ],
- "current": "e_C_controls_final",
- "heartbeat": "2026-12-04T03:29:45-05:00"
+ "current": "f_final_report",
+ "heartbeat": "2026-12-04T03:29:47-05:00"
 }

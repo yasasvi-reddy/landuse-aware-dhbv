@@ -1,0 +1,8 @@
+registration,period,model,median_of_10seed_mean_NSE
+prereg-item9-v1,validation,A,0.6946
+prereg-item9-v1,validation,S,0.7053
+prereg-item9-v1,validation,Ss,0.7007
+prereg-item9-v1,validation,St,0.7017
+prereg-itemC-v1,validation (stage 1),A,0.6946
+prereg-itemC-v1,validation (stage 1),B,0.7143
+prereg-itemC-v1,validation (stage 1),C,0.7089
